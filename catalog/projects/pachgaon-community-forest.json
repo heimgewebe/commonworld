@@ -31,7 +31,9 @@
         "source_ids": [
           "pachgaon-atree-cfr",
           "maharashtra-fra"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

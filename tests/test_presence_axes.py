@@ -61,6 +61,13 @@ class PresenceAxesTests(unittest.TestCase):
             errors = validate_presence_axes(root)
         self.assertTrue(any("five kilometres" in error for error in errors))
 
+    def test_orientation_anchor_cannot_be_promoted_to_site(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            root = self.copy_slice(tmp_dir)
+            self.mutate(root, "freifunk-hamburg", lambda record: record["presence"]["geographic"][0].update({"geometry_status": "site_anchor", "spatial_role": "practice_site"}))
+            errors = validate_presence_axes(root)
+        self.assertTrue(any("orientation anchor" in error or "reference-only navigation" in error for error in errors))
+
     def test_evidenced_parent_relation_is_required(self) -> None:
         with tempfile.TemporaryDirectory() as tmp_dir:
             root = self.copy_slice(tmp_dir)

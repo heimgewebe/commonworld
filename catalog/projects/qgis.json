@@ -18,7 +18,8 @@
         "qgis-home"
       ],
       "reach": "network",
-      "label": "Gemeinschaftlich entwickeltes Geoinformationssystem"
+      "label": "Gemeinschaftlich entwickeltes Geoinformationssystem",
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

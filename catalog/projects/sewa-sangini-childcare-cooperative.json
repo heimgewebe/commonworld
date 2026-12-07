@@ -24,7 +24,9 @@
         "source_ids": [
           "sangini-social-security-2026",
           "sangini-childcare-2024"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

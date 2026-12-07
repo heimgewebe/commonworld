@@ -198,7 +198,10 @@ try {
       }
       let runtimeCatalogBoundary = null;
       if (pageName === `${candidate.locale}.html`) {
-        runtimeCatalogBoundary = await page.evaluate(async () => {
+        const preRenderedHtml = await readFile(path.join(ROOT, pageName), 'utf8');
+        runtimeCatalogBoundary = await page.evaluate(async (preRenderedHtml) => {
+          const preRendered = new DOMParser().parseFromString(preRenderedHtml, 'text/html');
+          const preRenderedPresence = preRendered.querySelector('.catalog-card[data-commonproject-id="aflaj-irrigation-systems-oman"] .catalog-kind')?.textContent ?? '';
           const card = document.querySelector('#catalog .catalog-card[data-commonproject-id="aflaj-irrigation-systems-oman"]');
           if (!card) throw new Error('candidate dual-presence fixture card is missing');
           const button = card.querySelector('.catalog-select');
@@ -348,6 +351,7 @@ try {
             staticTitleDir,
             staticSummaryDir,
             expectedPresence,
+            preRenderedPresence,
             focusTitle,
             focusSummary,
             focusTitleLang,
@@ -396,7 +400,7 @@ try {
               return (lang === 'en' && direction === 'ltr') || (lang === '' && direction === 'auto');
             }),
           };
-        });
+        }, preRenderedHtml);
       }
       const shellLayouts = [];
       if (pageName === `${candidate.locale}.html`) {
@@ -614,15 +618,19 @@ try {
         }
         assert(placeBoundary?.buttonsBound, `${pageName}: place-search accessible labels do not separate interface action and localized place title`);
         const focusPresence = runtimeCatalogBoundary?.focusPresence ?? '';
-        const staticPresence = runtimeCatalogBoundary?.expectedPresence ?? '';
-        const expectsGeographic = staticPresence.includes(candidatePack.ui.presence_geographic)
-          || staticPresence.includes(candidatePack.ui.presence_both);
-        const expectsDigital = staticPresence.includes(candidatePack.ui.presence_digital)
-          || staticPresence.includes(candidatePack.ui.presence_both);
-        if (expectsGeographic) assert(focusPresence.includes(candidatePack.ui.presence_geographic), `${pageName}: runtime geographic presence is not candidate-localized: ${focusPresence}`);
-        if (expectsDigital) assert(focusPresence.includes(candidatePack.ui.presence_digital), `${pageName}: runtime digital presence is not candidate-localized: ${focusPresence}`);
+        const listPresence = runtimeCatalogBoundary?.expectedPresence ?? '';
+        const staticPresence = runtimeCatalogBoundary?.preRenderedPresence ?? '';
+        // Aflaj is a regional orientation reference with a digital presence,
+        // not an on-site practice geometry. The compact interactive list
+        // omits taxonomy; the pre-rendered fallback and focus include it.
+        assert(focusPresence === staticPresence, `${pageName}: static/runtime presence parity mismatch: ${staticPresence} / ${focusPresence}`);
+        const presenceParts = focusPresence.split(' · ');
+        assert(listPresence === presenceParts.slice(0, 2).join(' · '), `${pageName}: compact list/focus presence mismatch: ${listPresence} / ${focusPresence}`);
+        assert(presenceParts[0] === candidatePack.ui.spatial_regional_reference, `${pageName}: regional reference role is not candidate-localized: ${focusPresence}`);
+        assert(presenceParts[1] === candidatePack.ui.presence_digital, `${pageName}: digital presence is not candidate-localized: ${focusPresence}`);
         const taxonomyLabels = new Set(Object.values(candidatePack.taxonomy));
-        const taxonomyPath = focusPresence.split(' · ').slice((expectsGeographic ? 1 : 0) + (expectsDigital ? 1 : 0)).join(' · ');
+        const taxonomyPath = presenceParts.slice(2).join(' · ');
+        assert(taxonomyPath.length > 0, `${pageName}: runtime taxonomy path is missing`);
         for (const label of taxonomyPath.split(' › ').filter(Boolean)) {
           assert(taxonomyLabels.has(label), `${pageName}: runtime taxonomy label is not candidate-localized: ${label} / ${focusPresence}`);
         }

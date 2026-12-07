@@ -35,7 +35,9 @@
         "source_ids": [
           "bosco-about",
           "gulu-wikidata"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "bosco-network-sites",
@@ -44,7 +46,9 @@
         "privacy_note": "Konkrete Netz- und Anschlussstandorte werden nicht aus Karten, Bildern oder Organisationsangaben in Commonworld übernommen.",
         "source_ids": [
           "bosco-connectivity"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "unverified_geometry"
       }
     ],
     "digital": {

@@ -32,7 +32,9 @@
         "source_ids": [
           "source-namena-wcs",
           "source-kubulau-geonames"
-        ]
+        ],
+        "spatial_role": "bioregional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

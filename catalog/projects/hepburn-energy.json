@@ -32,7 +32,9 @@
         "source_ids": [
           "source-hepburn-official",
           "source-daylesford-wikidata"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

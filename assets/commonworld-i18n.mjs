@@ -42,7 +42,7 @@ export function shouldLoadWave1LocalePack(locale, isNodeRuntime = nodeRuntime) {
 export const WAVE1_LOCALE_PACK_TIMEOUT_MS = 2_500;
 
 export async function loadWave1LocalePacks({
-  importer = () => import('./commonworld-wave1-locales.mjs?v=4ddc9b85b01b'),
+  importer = () => import('./commonworld-wave1-locales.mjs?v=3d8fede2432f'),
   timeoutMs = nodeRuntime ? 0 : WAVE1_LOCALE_PACK_TIMEOUT_MS,
 } = {}) {
   const importPromise = Promise.resolve().then(importer);
@@ -105,6 +105,19 @@ export function documentDirection(locale = DEFAULT_LOCALE) {
 }
 
 const UI_EN = Object.freeze({
+  spatial_practice_site: 'Practice site',
+  spatial_organization_site: 'Organization site',
+  spatial_regional_reference: 'Regional context',
+  spatial_bioregional_reference: 'Bioregional context',
+  spatial_distributed_network: 'Distributed network',
+  spatial_location_independent_digital: 'Location-independent digital commons',
+  spatial_practice_site_reference: 'Practice context (orientation)',
+  spatial_organization_site_reference: 'Organization context (orientation)',
+  spatial_reference_only: 'Context without public geometry',
+  spatial_withheld: 'Location details not published',
+  spatial_unverified_geometry: 'No verified geometry',
+  spatial_orientation_only: 'Orientation anchor, not a verified site',
+  spatial_geographic_context: 'Geographic context',
   map_degraded: 'The basemap is temporarily unavailable; the globe state and text view remain available.',
   globe_ready: 'Globe ready. Drag to rotate; pinch or use keys to zoom.',
   globe_loading: 'Loading globe. The text view remains available.',
@@ -489,9 +502,16 @@ function hostLabel(url) {
   }
 }
 
+function searchableLocationLabel(location) {
+  if (location?.mode !== 'hidden') return Boolean(location?.geometry);
+  return location.geometry_status === 'reference_only'
+    && ['regional_reference', 'bioregional_reference', 'distributed_network'].includes(location.spatial_role)
+    && !location.geometry && !location.uncertainty_meters_min;
+}
+
 function canonicalSearchAlias(record) {
   const locations = Array.isArray(record?.presence?.geographic)
-    ? record.presence.geographic.filter((location) => location?.mode !== 'hidden' && Boolean(location?.geometry))
+    ? record.presence.geographic.filter(searchableLocationLabel)
     : [];
   const links = Array.isArray(record?.links) ? record.links : [];
   const sources = Array.isArray(record?.provenance?.sources) ? record.provenance.sources : [];
@@ -509,7 +529,7 @@ function canonicalSearchAlias(record) {
 function englishTranslationSearchAlias(record, translation = {}) {
   const locations = Array.isArray(record?.presence?.geographic) ? record.presence.geographic : [];
   const publicLocationLabels = locations.flatMap((location) => (
-    location?.mode !== 'hidden' && Boolean(location?.geometry)
+    searchableLocationLabel(location)
       ? [translation.geographic_labels?.[location?.id] ?? location?.label]
       : []
   ));

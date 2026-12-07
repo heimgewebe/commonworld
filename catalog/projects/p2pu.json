@@ -25,7 +25,8 @@
       "source_ids": [
         "p2pu-about",
         "p2pu-home"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

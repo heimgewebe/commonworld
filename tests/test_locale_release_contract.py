@@ -47,7 +47,8 @@ class LocaleReleaseContractTests(unittest.TestCase):
 
         entry = self.contract["locale_registry"]["es"]
         original = validator._sha256
-        receipt = ROOT / "docs/evidence/locale-releases/receipts/shared/independent-language-review.json"
+        evidence = json.loads((ROOT / entry["release_evidence"]["path"]).read_text())
+        receipt = ROOT / evidence["evidence_receipts"]["independent_language_review"]["source"]
         with patch.object(validator, "_sha256", side_effect=lambda path: "0" * 64 if path == receipt else original(path)):
             errors = validator._release_evidence_errors(
                 "es", entry, self.contract, ROOT,
@@ -68,7 +69,7 @@ class LocaleReleaseContractTests(unittest.TestCase):
         self.assertIn("release evidence UI source digest is stale: scripts/render_public_shell.py", errors)
 
     def test_independent_review_inputs_match_the_exact_wave1_pack(self) -> None:
-        """Old independent review stays immutable; only the newly reviewed warning may differ."""
+        """Historical reviews remain immutable; only independently reviewed deltas may differ."""
         import hashlib
 
         from scripts.locale_review_evidence import (
@@ -83,10 +84,40 @@ class LocaleReleaseContractTests(unittest.TestCase):
         incremental = json.loads(incremental_path.read_text(encoding="utf-8"))
         review = incremental["review"]
         current_digest = hashlib.sha256(pack_path.read_bytes()).hexdigest()
-        self.assertEqual(incremental["source_pack_sha256"], current_digest)
+        entry = self.contract["locale_registry"]["es"]
+        evidence = json.loads((ROOT / entry["release_evidence"]["path"]).read_text())
+        receipt = json.loads((ROOT / evidence["evidence_receipts"]["independent_language_review"]["source"]).read_text())
+        binding = receipt["spatial_delta_review"]
+        source = ROOT / binding["source"]
+        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), binding["sha256"])
+        delta = json.loads(source.read_text())
+        self.assertEqual(delta["source_pack_sha256"], current_digest)
+        self.assertEqual(delta["reviewed_source_pack_sha256"], reviewed_digest)
+        self.assertEqual(binding["source_pack_sha256"], current_digest)
+        self.assertEqual(binding["reviewed_source_pack_sha256"], reviewed_digest)
+        self.assertEqual(delta["verdicts"], {locale: "PASS" for locale in pack["locales"]})
+        self.assertEqual(binding["verdicts"], delta["verdicts"])
+
+        # Reconstruct the prior reviewed pack using only the reviewed delta.
+        # The exact prior byte digest rejects any other change, including
+        # changes to pre-existing spatial fields.
+        for locale, payload in pack["locales"].items():
+            old = json.loads((ROOT / f"docs/evidence/locale-review-inputs/{locale}.json").read_text())["payload"]
+            for key in delta["initial_review"]["reviewed_keys_by_locale"][locale]:
+                if key.startswith("spatial_"):
+                    self.assertEqual(payload["ui"][key], payload["static"][key])
+                    self.assertNotIn(key, old["ui"])
+                    self.assertNotIn(key, old["static"])
+                    del payload["ui"][key]
+                    del payload["static"][key]
+                else:
+                    self.assertIn(key, ("shell_046", "shell_058", "shell_102"))
+                    payload["shell"][key] = old["shell"][key]
+        prior_digest = hashlib.sha256((json.dumps(pack, ensure_ascii=False, indent=2) + "\n").encode()).hexdigest()
+        self.assertEqual(incremental["source_pack_sha256"], prior_digest)
         self.assertEqual(incremental["source_pack_path"], "assets/locales/wave1-locales.json")
         self.assertEqual(incremental["reviewed_key"], "ui.curation_stale")
-        self.assertEqual(review["reviewed_source_sha256"], current_digest)
+        self.assertEqual(review["reviewed_source_sha256"], prior_digest)
         self.assertEqual(review["verdict"], "PASS")
         self.assertEqual(review["blocking_findings"], [])
         self.assertTrue(review["model_assisted"])

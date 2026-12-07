@@ -1,0 +1,505 @@
+{
+  "kind": "commonworld_local_spatial_language_delta_review",
+  "scope": "local source candidate; independent model-assisted editorial review only",
+  "source_pack_sha256": "d243d6d1f6e16522eca3e08242e1c1673f665021279c65bb1d2f1599bf7e081c",
+  "reviewed_source_pack_sha256": "fe38f5a9998cf7d867dff1cef673d2f6f1a6a53dfbf792eed31e7020234d693f",
+  "baseline_git_head": "fcc9461d3b8bf8547ed2eb33b582408dae93594c",
+  "initial_review": {
+    "source_pack_sha256": "2de9f9cfc3229d6955c16a4338c2bb33909de0516db4d27d8e80396f0a727efc",
+    "reviewed_source_pack_sha256": "50df5070359d1f122881d4c7313c3160e47e51b64b2e7277b8e676f28b30d337",
+    "overall_verdict": "NEEDS_CHANGE",
+    "release_approval": false,
+    "locale_verdicts": {
+      "es": "NEEDS_CHANGE",
+      "fr": "NEEDS_CHANGE",
+      "pt-BR": "NEEDS_CHANGE",
+      "ar": "NEEDS_CHANGE",
+      "zh-Hans": "PASS",
+      "hi": "NEEDS_CHANGE"
+    },
+    "reviewed_keys_by_locale": {
+      "es": [
+        "spatial_practice_site",
+        "spatial_organization_site",
+        "spatial_regional_reference",
+        "spatial_bioregional_reference",
+        "spatial_distributed_network",
+        "spatial_location_independent_digital",
+        "spatial_practice_site_reference",
+        "spatial_organization_site_reference",
+        "spatial_reference_only",
+        "spatial_withheld",
+        "spatial_unverified_geometry",
+        "spatial_orientation_only",
+        "spatial_geographic_context",
+        "shell_046",
+        "shell_058",
+        "shell_102"
+      ],
+      "fr": [
+        "spatial_practice_site",
+        "spatial_organization_site",
+        "spatial_regional_reference",
+        "spatial_bioregional_reference",
+        "spatial_distributed_network",
+        "spatial_location_independent_digital",
+        "spatial_practice_site_reference",
+        "spatial_organization_site_reference",
+        "spatial_reference_only",
+        "spatial_withheld",
+        "spatial_unverified_geometry",
+        "spatial_orientation_only",
+        "spatial_geographic_context",
+        "shell_046",
+        "shell_058",
+        "shell_102"
+      ],
+      "pt-BR": [
+        "spatial_practice_site",
+        "spatial_organization_site",
+        "spatial_regional_reference",
+        "spatial_bioregional_reference",
+        "spatial_distributed_network",
+        "spatial_location_independent_digital",
+        "spatial_practice_site_reference",
+        "spatial_organization_site_reference",
+        "spatial_reference_only",
+        "spatial_withheld",
+        "spatial_unverified_geometry",
+        "spatial_orientation_only",
+        "spatial_geographic_context",
+        "shell_046",
+        "shell_058",
+        "shell_102"
+      ],
+      "ar": [
+        "spatial_practice_site",
+        "spatial_organization_site",
+        "spatial_regional_reference",
+        "spatial_bioregional_reference",
+        "spatial_distributed_network",
+        "spatial_location_independent_digital",
+        "spatial_practice_site_reference",
+        "spatial_organization_site_reference",
+        "spatial_reference_only",
+        "spatial_withheld",
+        "spatial_unverified_geometry",
+        "spatial_orientation_only",
+        "spatial_geographic_context",
+        "shell_046",
+        "shell_058",
+        "shell_102"
+      ],
+      "zh-Hans": [
+        "spatial_practice_site",
+        "spatial_organization_site",
+        "spatial_regional_reference",
+        "spatial_bioregional_reference",
+        "spatial_distributed_network",
+        "spatial_location_independent_digital",
+        "spatial_practice_site_reference",
+        "spatial_organization_site_reference",
+        "spatial_reference_only",
+        "spatial_withheld",
+        "spatial_unverified_geometry",
+        "spatial_orientation_only",
+        "spatial_geographic_context",
+        "shell_046",
+        "shell_058",
+        "shell_102"
+      ],
+      "hi": [
+        "spatial_practice_site",
+        "spatial_organization_site",
+        "spatial_regional_reference",
+        "spatial_bioregional_reference",
+        "spatial_distributed_network",
+        "spatial_location_independent_digital",
+        "spatial_practice_site_reference",
+        "spatial_organization_site_reference",
+        "spatial_reference_only",
+        "spatial_withheld",
+        "spatial_unverified_geometry",
+        "spatial_orientation_only",
+        "spatial_geographic_context",
+        "shell_046",
+        "shell_058",
+        "shell_102"
+      ]
+    },
+    "findings": [
+      {
+        "severity": "minor",
+        "locale": "es",
+        "key": "spatial_organization_site_reference",
+        "explanation": "'organizativo' reads as abstract (relating to how something is organized) rather than the context of an organization's site, and breaks the parallel with 'Contexto de práctica'.",
+        "current": "Contexto organizativo (orientación)",
+        "proposed_replacement": "Contexto de la organización (orientación)"
+      },
+      {
+        "severity": "minor",
+        "locale": "es",
+        "key": "spatial_withheld",
+        "explanation": "Drops 'details'. 'Ubicación no publicada' can be read as 'no location information at all'. That blurs withheld-location records with records that still have a coarse orientation anchor.",
+        "current": "Ubicación no publicada",
+        "proposed_replacement": "Detalles de ubicación no publicados"
+      },
+      {
+        "severity": "minor",
+        "locale": "es",
+        "key": "shell_058",
+        "explanation": "'lugares y áreas de práctica' can be read as 'fields of practice' (a common meaning of 'áreas de práctica') rather than practice sites plus map areas.",
+        "current": "El país y el radio son mutuamente excluyentes. La búsqueda por radio incluye lugares y áreas de práctica verificados; para lugares aproximados se mide la distancia al punto de referencia publicado.",
+        "proposed_replacement": "El país y el radio son mutuamente excluyentes. La búsqueda por radio incluye lugares de práctica y áreas verificados; para lugares aproximados se mide la distancia al punto de referencia publicado."
+      },
+      {
+        "severity": "minor",
+        "locale": "es",
+        "key": "shell_102",
+        "explanation": "There are three issues. (1) 'Catalog' is omitted from the final sentence, which weakens the disclaimer that separates catalog coverage from real Commons density. (2) 'cuadrados de contorno' is unidiomatic for outlined/hollow squares. (3) 'Los textos' is vague for text labels.",
+        "current": "Los colores indican el tipo de común. Los círculos marcan lugares de práctica y los cuadrados de contorno, sedes de organizaciones. Las áreas solo muestran geometrías publicadas. Los textos indican contextos espaciales, no límites territoriales. No se evalúan la cobertura ni la densidad.",
+        "proposed_replacement": "Los colores indican el tipo de común. Los círculos marcan lugares de práctica y los cuadrados sin relleno, sedes de organizaciones. Las áreas solo muestran geometrías publicadas. Las etiquetas de texto indican contextos espaciales, no límites territoriales. No se evalúan la cobertura ni la densidad del catálogo."
+      },
+      {
+        "severity": "minor",
+        "locale": "fr",
+        "key": "spatial_organization_site",
+        "explanation": "'Siège' strongly implies head office or registered office (siège social). That is narrower than 'organization site' and may suggest a legal address. 'Siège d’organisation' without an article is also slightly unidiomatic.",
+        "current": "Siège d’organisation",
+        "proposed_replacement": "Site de l’organisation"
+      },
+      {
+        "severity": "minor",
+        "locale": "fr",
+        "key": "spatial_organization_site_reference",
+        "explanation": "'Contexte organisationnel' reads as an abstract management term rather than the spatial context of an organization.",
+        "current": "Contexte organisationnel (repère)",
+        "proposed_replacement": "Contexte de l’organisation (repère)"
+      },
+      {
+        "severity": "minor",
+        "locale": "fr",
+        "key": "spatial_withheld",
+        "explanation": "Drops 'details' and can be read as no location information at all, blurring withheld-location records with anchored ones.",
+        "current": "Localisation non publiée",
+        "proposed_replacement": "Détails de localisation non publiés"
+      },
+      {
+        "severity": "minor",
+        "locale": "fr",
+        "key": "spatial_orientation_only",
+        "explanation": "The English uses 'verified' consistently. This label uses 'attesté' while spatial_unverified_geometry uses 'vérifiée', which suggests two different verification statuses.",
+        "current": "Repère d’orientation, pas un lieu attesté",
+        "proposed_replacement": "Repère d’orientation, pas un lieu vérifié"
+      },
+      {
+        "severity": "minor",
+        "locale": "fr",
+        "key": "shell_058",
+        "explanation": "'attestés' should match the 'vérifié' term used elsewhere. 'surfaces de pratique' is awkward, and the source sense is practice sites plus map areas.",
+        "current": "Le pays et le rayon sont mutuellement exclusifs. La recherche par rayon inclut les lieux et surfaces de pratique attestés ; pour les lieux approximatifs, la distance est mesurée jusqu’au repère publié.",
+        "proposed_replacement": "Le pays et le rayon sont mutuellement exclusifs. La recherche par rayon inclut les lieux de pratique et les surfaces vérifiés ; pour les lieux approximatifs, la distance est mesurée jusqu’au repère publié."
+      },
+      {
+        "severity": "minor",
+        "locale": "fr",
+        "key": "shell_102",
+        "explanation": "There are four issues. (1) 'Catalog' is omitted from the coverage/density disclaimer. (2) 'sièges' should match the revised organization-site term. (3) 'Les textes' is vague for text labels. (4) 'territorial' is dropped.",
+        "current": "Les couleurs indiquent le type de commun. Les cercles marquent les lieux de pratique, les carrés évidés les sièges d’organisation. Les surfaces montrent uniquement les géométries publiées. Les textes indiquent des contextes spatiaux, pas des frontières. La couverture et la densité ne sont pas évaluées.",
+        "proposed_replacement": "Les couleurs indiquent le type de commun. Les cercles marquent les lieux de pratique, les carrés évidés les sites des organisations. Les surfaces montrent uniquement les géométries publiées. Les étiquettes textuelles indiquent des contextes spatiaux, pas des frontières territoriales. La couverture et la densité du catalogue ne sont pas évaluées."
+      },
+      {
+        "severity": "minor",
+        "locale": "pt-BR",
+        "key": "spatial_organization_site_reference",
+        "explanation": "'organizacional' reads as abstract (organizational structure) rather than the context of an organization's site, and breaks the parallel with 'Contexto de prática'.",
+        "current": "Contexto organizacional (orientação)",
+        "proposed_replacement": "Contexto da organização (orientação)"
+      },
+      {
+        "severity": "minor",
+        "locale": "pt-BR",
+        "key": "spatial_withheld",
+        "explanation": "Drops 'details' and can be read as no location information at all, blurring withheld-location records with anchored ones.",
+        "current": "Localização não publicada",
+        "proposed_replacement": "Detalhes de localização não publicados"
+      },
+      {
+        "severity": "minor",
+        "locale": "pt-BR",
+        "key": "shell_058",
+        "explanation": "'comprovados' is inconsistent with 'verificada' in spatial_unverified_geometry and spatial_orientation_only. 'áreas de prática' can also be read as fields of practice rather than map areas.",
+        "current": "País e raio são mutuamente exclusivos. A busca por raio inclui locais e áreas de prática comprovados; para locais aproximados, mede-se a distância até a referência publicada.",
+        "proposed_replacement": "País e raio são mutuamente exclusivos. A busca por raio inclui locais de prática e áreas verificados; para locais aproximados, mede-se a distância até a referência publicada."
+      },
+      {
+        "severity": "minor",
+        "locale": "pt-BR",
+        "key": "shell_102",
+        "explanation": "'Catalog' is omitted from the coverage/density disclaimer, 'Textos' is vague for text labels, and 'territorial' is dropped.",
+        "current": "As cores indicam o tipo de comum. Círculos marcam locais de prática e quadrados vazados, sedes organizacionais. Áreas mostram apenas geometrias publicadas. Textos indicam contextos espaciais, não fronteiras. Cobertura e densidade não são avaliadas.",
+        "proposed_replacement": "As cores indicam o tipo de comum. Círculos marcam locais de prática e quadrados vazados, sedes de organizações. Áreas mostram apenas geometrias publicadas. Rótulos de texto indicam contextos espaciais, não fronteiras territoriais. A cobertura e a densidade do catálogo não são avaliadas."
+      },
+      {
+        "severity": "minor",
+        "locale": "ar",
+        "key": "spatial_organization_site_reference",
+        "explanation": "'تنظيمي' reads as abstract (organizational or regulatory) rather than the context of a specific organization's site.",
+        "current": "سياق تنظيمي (للاسترشاد)",
+        "proposed_replacement": "سياق المنظمة (للاسترشاد)"
+      },
+      {
+        "severity": "minor",
+        "locale": "ar",
+        "key": "spatial_reference_only",
+        "explanation": "'عامة' is ambiguous between 'public' and 'general'. 'هندسة جغرافية عامة' can read as 'general geographic geometry', which loses the publication meaning.",
+        "current": "سياق دون هندسة جغرافية عامة",
+        "proposed_replacement": "سياق دون هندسة جغرافية منشورة"
+      },
+      {
+        "severity": "minor",
+        "locale": "ar",
+        "key": "shell_102",
+        "explanation": "'Catalog' is omitted from the coverage/density disclaimer, which weakens the distinction between missing catalog data and low Commons density. 'النصوص' is vague for text labels.",
+        "current": "تشير الألوان إلى نوع المشاع. تحدد الدوائر مواقع الممارسة والمربعات المفرغة مقار المنظمات. تعرض المساحات الأشكال الجغرافية المنشورة فقط. تشير النصوص إلى السياقات المكانية لا الحدود الإقليمية. لم تُقيَّم التغطية والكثافة.",
+        "proposed_replacement": "تشير الألوان إلى نوع المشاع. تحدد الدوائر مواقع الممارسة والمربعات المفرغة مقار المنظمات. تعرض المساحات الأشكال الجغرافية المنشورة فقط. تشير التسميات النصية إلى السياقات المكانية لا الحدود الإقليمية. لم تُقيَّم تغطية الكتالوج وكثافته."
+      },
+      {
+        "severity": "minor",
+        "locale": "hi",
+        "key": "spatial_organization_site_reference",
+        "explanation": "'संगठनात्मक' reads as abstract (organizational nature) rather than the context of an organization, and breaks the parallel with 'अभ्यास संदर्भ'.",
+        "current": "संगठनात्मक संदर्भ (दिशा-संकेत)",
+        "proposed_replacement": "संगठन संदर्भ (दिशा-संकेत)"
+      },
+      {
+        "severity": "minor",
+        "locale": "hi",
+        "key": "spatial_orientation_only",
+        "explanation": "'Anchor' is lost. 'दिशा-संकेत' alone reads as a direction sign, and it does not match the 'प्रकाशित संदर्भ बिंदु' used for the same anchor in shell_058.",
+        "current": "दिशा-संकेत, सत्यापित स्थल नहीं",
+        "proposed_replacement": "दिशा-बोध हेतु संदर्भ बिंदु, सत्यापित स्थल नहीं"
+      },
+      {
+        "severity": "minor",
+        "locale": "hi",
+        "key": "shell_058",
+        "explanation": "'प्रमाणित' is inconsistent with 'सत्यापित' (verified) in spatial_unverified_geometry and spatial_orientation_only, which suggests a different status.",
+        "current": "देश और त्रिज्या का चयन एक साथ नहीं किया जा सकता। त्रिज्या खोज में प्रमाणित अभ्यास स्थल और क्षेत्र शामिल हैं; अनुमानित स्थानों के लिए दूरी प्रकाशित संदर्भ बिंदु तक मापी जाती है।",
+        "proposed_replacement": "देश और त्रिज्या का चयन एक साथ नहीं किया जा सकता। त्रिज्या खोज में सत्यापित अभ्यास स्थल और क्षेत्र शामिल हैं; अनुमानित स्थानों के लिए दूरी प्रकाशित संदर्भ बिंदु तक मापी जाती है।"
+      },
+      {
+        "severity": "minor",
+        "locale": "hi",
+        "key": "shell_102",
+        "explanation": "There are two issues. (1) 'पाठ ... दर्शाता है' (singular 'text') is vague for text labels. (2) 'क्षेत्रीय सीमाएँ' reuses the word that spatial_regional_reference uses for 'regional', so it can be read as 'regional boundaries'; 'प्रादेशिक' conveys 'territorial'.",
+        "current": "रंग कॉमन्स का प्रकार बताते हैं। वृत्त अभ्यास स्थल और खाली वर्ग संगठन के स्थल दर्शाते हैं। क्षेत्र केवल प्रकाशित ज्यामिति दिखाते हैं। पाठ स्थानिक संदर्भ दर्शाता है, क्षेत्रीय सीमाएँ नहीं। कैटलॉग कवरेज और घनत्व का आकलन नहीं किया गया है।",
+        "proposed_replacement": "रंग कॉमन्स का प्रकार बताते हैं। वृत्त अभ्यास स्थल और खाली वर्ग संगठन के स्थल दर्शाते हैं। क्षेत्र केवल प्रकाशित ज्यामिति दिखाते हैं। पाठ लेबल स्थानिक संदर्भ दर्शाते हैं, प्रादेशिक सीमाएँ नहीं। कैटलॉग कवरेज और घनत्व का आकलन नहीं किया गया है।"
+      }
+    ],
+    "checks_passed": {
+      "shell_046_markup": "All six locales keep the leading '> ' and the closing '</label>' intact. The inner text matches each locale's spatial_geographic_context exactly. No stray or translated markup.",
+      "no_blockers_or_majors": "No translation turns a withheld, orientation-only or unverified-geometry state into a verified or exact location. No translation assigns coordinates to location-independent digital commons, and no translation inverts the meaning of the country/radius exclusivity.",
+      "geometry_sense": "All locales render 'geometry' as map/spatial geometry: geometría, géométrie, geometria, هندسة جغرافية/الأشكال الجغرافية, 几何信息, ज्यामिति."
+    },
+    "limitations": [
+      "This is a model-assisted editorial review only. It is not a native-speaker or human linguistic approval and not a release approval.",
+      "There was no physical-device, rendering, RTL layout (ar), font or screen-reader verification.",
+      "The review covers only the supplied strings. I did not inspect surrounding UI, control labels (for example, whether the radius control label matches 'نطاق' in ar shell_058) or the remaining locale files.",
+      "The static_ui_parity claim ('all 13 new keys byte identical within each locale') was not independently verified. Any accepted replacement for a spatial_* key must also be applied to its static UI copy to keep parity.",
+      "The input contained both source_pack_sha256 and reviewed_source_pack_sha256. Both are copied verbatim. Neither hash was recomputed or checked against the content.",
+      "Commons terminology choices (común, commun, comum, مشاع, 共有资源, कॉमन्स) were accepted as reasonable but not checked against an established project glossary."
+    ]
+  },
+  "follow_up": {
+    "reviewed_source_pack_sha256": "fe38f5a9998cf7d867dff1cef673d2f6f1a6a53dfbf792eed31e7020234d693f",
+    "source_pack_sha256": "d243d6d1f6e16522eca3e08242e1c1673f665021279c65bb1d2f1599bf7e081c",
+    "review_scope": "21 corrected strings across es, fr, pt-BR, ar and hi, each checked against its English source and its prior finding. zh-Hans was not re-reviewed because it had no changes; its prior verdict was PASS.",
+    "locale_verdicts": {
+      "es": "PASS",
+      "fr": "PASS",
+      "pt-BR": "PASS",
+      "ar": "PASS",
+      "hi": "PASS"
+    },
+    "resolved_findings": {
+      "es": [
+        {
+          "key": "spatial_organization_site_reference",
+          "note": "The phrase now refers to a specific organization, not the abstract sense. Grammar is correct."
+        },
+        {
+          "key": "spatial_withheld",
+          "note": "'Detalles' is restored. Masculine plural agreement with 'no publicados' is correct."
+        },
+        {
+          "key": "shell_058",
+          "note": "The 'fields of practice' reading is removed. Masculine plural 'verificados' correctly covers the mixed-gender pair (lugares m. + áreas f.) and cannot be read as modifying only 'áreas'."
+        },
+        {
+          "key": "shell_102",
+          "note": "'sin relleno' is idiomatic. 'Las etiquetas de texto' is precise. 'del catálogo' restores the catalog-coverage disclaimer. The elliptical comma after 'sin relleno' is correct. 'No se evalúan … ni …' agrees correctly."
+        }
+      ],
+      "fr": [
+        {
+          "key": "spatial_organization_site",
+          "note": "The head-office/legal-address implication is removed. 'Site de l’organisation' is idiomatic."
+        },
+        {
+          "key": "spatial_organization_site_reference",
+          "note": "The abstract management-term reading is removed."
+        },
+        {
+          "key": "spatial_withheld",
+          "note": "'Détails' is restored. Agreement 'non publiés' is correct."
+        },
+        {
+          "key": "spatial_orientation_only",
+          "note": "'vérifié' now matches spatial_unverified_geometry."
+        },
+        {
+          "key": "shell_058",
+          "note": "Terminology is aligned to 'vérifié'. Practice sites and areas are separated. Masculine plural 'vérifiés' for the mixed pair is grammatically correct. 'surfaces' matches shell_102."
+        },
+        {
+          "key": "shell_102",
+          "note": "'sites des organisations' matches the revised label. 'étiquettes textuelles' is precise. 'territoriales' is restored. 'du catalogue' is restored."
+        }
+      ],
+      "pt-BR": [
+        {
+          "key": "spatial_organization_site_reference",
+          "note": "The abstract reading is removed. The phrase now parallels the practice-context label."
+        },
+        {
+          "key": "spatial_withheld",
+          "note": "'Detalhes' is restored. Agreement is correct."
+        },
+        {
+          "key": "shell_058",
+          "note": "'verificados' matches the other verified labels. The 'fields of practice' reading is removed. Mixed-gender masculine plural is correct."
+        },
+        {
+          "key": "shell_102",
+          "note": "'Rótulos de texto' is precise. 'territoriais' and 'do catálogo' are restored. 'sedes de organizações' is grammatical."
+        }
+      ],
+      "ar": [
+        {
+          "key": "spatial_organization_site_reference",
+          "note": "'سياق المنظمة' refers to a specific organization. The regulatory/abstract reading is removed."
+        },
+        {
+          "key": "spatial_reference_only",
+          "note": "'منشورة' removes the public/general ambiguity and conveys publication status."
+        },
+        {
+          "key": "shell_102",
+          "note": "'التسميات النصية' is the standard UI term for text labels. In 'تغطية الكتالوج وكثافته', the pronoun binds both coverage and density to the catalog, which restores the disclaimer."
+        }
+      ],
+      "hi": [
+        {
+          "key": "spatial_organization_site_reference",
+          "note": "'संगठन संदर्भ' parallels 'अभ्यास संदर्भ'. The abstract reading is removed."
+        },
+        {
+          "key": "spatial_orientation_only",
+          "note": "The anchor is restored as 'संदर्भ बिंदु', matching shell_058. The 'direction sign' reading is removed. Grammar is correct."
+        },
+        {
+          "key": "shell_058",
+          "note": "'सत्यापित' now matches the other verified labels."
+        },
+        {
+          "key": "shell_102",
+          "note": "Plural 'पाठ लेबल … दर्शाते हैं' agrees correctly. 'प्रादेशिक' is the established term for 'territorial' (compare प्रादेशिक जल) and no longer collides with the regional label."
+        }
+      ]
+    },
+    "remaining_findings": {
+      "substantive": [],
+      "optional_stylistic": [
+        {
+          "locale": "fr",
+          "key": "shell_102",
+          "severity": "optional",
+          "issue": "The clause with an elided verb ('les carrés évidés les sites des organisations') reads more smoothly with an elliptical comma, as in the es version.",
+          "replacement": "Les couleurs indiquent le type de commun. Les cercles marquent les lieux de pratique, les carrés évidés, les sites des organisations. Les surfaces montrent uniquement les géométries publiées. Les étiquettes textuelles indiquent des contextes spatiaux, pas des frontières territoriales. La couverture et la densité du catalogue ne sont pas évaluées."
+        },
+        {
+          "locale": "fr",
+          "key": "shell_058",
+          "severity": "optional",
+          "issue": "'les surfaces vérifiés' is grammatically correct because masculine plural is required for a mixed-gender pair. However, the masculine adjective sitting next to a feminine noun may look like an error to some readers. No change is required.",
+          "replacement": null
+        },
+        {
+          "locale": "hi",
+          "key": "spatial_organization_site_reference",
+          "severity": "optional",
+          "issue": "The parenthetical '(दिशा-संकेत)' renders 'orientation' differently from the corrected spatial_orientation_only ('दिशा-बोध हेतु'), and that correction's own rationale was that 'दिशा-संकेत' reads as 'direction sign'. If changed, the same change must be applied to spatial_practice_site_reference.",
+          "replacement": "संगठन संदर्भ (दिशा-बोध हेतु)"
+        },
+        {
+          "locale": "hi",
+          "key": "spatial_orientation_only",
+          "severity": "optional",
+          "issue": "'हेतु' is formal/Sanskritized. A plainer register is available.",
+          "replacement": "दिशा-बोध के लिए संदर्भ बिंदु, सत्यापित स्थल नहीं"
+        },
+        {
+          "locale": "ar",
+          "key": "shell_102",
+          "severity": "optional",
+          "issue": "'لم تُقيَّم' is past tense, while the English is present ('are not assessed'). Present tense is slightly more accurate. This wording was not introduced by this round.",
+          "replacement": "تشير الألوان إلى نوع المشاع. تحدد الدوائر مواقع الممارسة والمربعات المفرغة مقار المنظمات. تعرض المساحات الأشكال الجغرافية المنشورة فقط. تشير التسميات النصية إلى السياقات المكانية لا الحدود الإقليمية. لا تُقيَّم تغطية الكتالوج وكثافته."
+        },
+        {
+          "locale": "es, pt-BR, ar",
+          "key": "shell_102",
+          "severity": "optional_consistency_check",
+          "issue": "These strings still use 'sedes' (es, pt-BR) and 'مقار' (ar) for organization sites. Each carries a head-office connotation similar to the French 'siège' that was corrected. This was not introduced by this round. Change it only if the locale's spatial_organization_site label is changed in the same way; otherwise the legend and the label would diverge. Candidate terms are 'sitios de organizaciones' (es), 'locais de organizações' (pt-BR) and 'مواقع المنظمات' (ar).",
+          "replacement": null
+        }
+      ]
+    },
+    "limitations": [
+      "This is a model-based editorial review of the supplied text only. It is not a native-speaker or human linguistic review, it involved no physical-device or rendering review, and it is not release approval.",
+      "Neither hash was recomputed. The reviewed_source_pack_sha256 value is echoed exactly from the input.",
+      "I could not independently confirm that each corrected string matches a previously proposed replacement, because no prior output was available in this turn.",
+      "Consistency checks against keys outside the 21 changes (for example spatial_organization_site in es, pt-BR and ar, spatial_practice_site_reference, and spatial_unverified_geometry) rely only on the descriptions in the findings, not on their actual text.",
+      "Invisible or typographic code points could not be verified. These include the U+2019 apostrophes in fr, the (narrow) no-break space before ';' in fr shell_058, Arabic diacritic encoding, and Devanagari normalization.",
+      "Bidirectional rendering of Arabic parentheses, line breaking, and truncation in the UI were not assessed."
+    ]
+  },
+  "job_evidence": [
+    {
+      "job_id": "8fe19e2d961f",
+      "stdout_sha256": "f3cd195046488b4dcc4292e8f45bbc25ae00254d517143b8ae52af54c6c0727c",
+      "finalization_payload_sha256": "bf41ae982bad855ae0433ffcc69c27e3b2862ad8de16f2c7c3282f3dd6ec0a5f"
+    },
+    {
+      "job_id": "d2a6277307e5",
+      "stdout_sha256": "c7e3d49bf258b2c9c2a5a9d391a98d280ea62897da9cfe6e3decca641d3b65ca",
+      "finalization_payload_sha256": "4da2abee58f755bfc13840a4831c03bf18079e2e5a38d62ad586f4345df0b9bb"
+    }
+  ],
+  "verified_changed_keys": 96,
+  "resolved_findings_count": 21,
+  "verdicts": {
+    "es": "PASS",
+    "fr": "PASS",
+    "pt-BR": "PASS",
+    "ar": "PASS",
+    "hi": "PASS",
+    "zh-Hans": "PASS"
+  },
+  "does_not_establish": [
+    "human or native review",
+    "physical device testing",
+    "published revision or release authorization",
+    "production deployment"
+  ]
+}

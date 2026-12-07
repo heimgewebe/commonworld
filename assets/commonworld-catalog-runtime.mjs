@@ -329,6 +329,43 @@ function validateDetailDescriptor(value, label, identifier, generation) {
   return descriptor;
 }
 
+
+const SPATIAL_ROLES = new Set(['practice_site', 'organization_site', 'regional_reference', 'bioregional_reference', 'distributed_network']);
+const DIGITAL_SPATIAL_ROLES = new Set(['location_independent_digital', 'distributed_network', 'regional_reference']);
+const GEOMETRY_STATUSES = new Set(['site_anchor', 'orientation_only', 'reference_only', 'withheld', 'unverified_geometry']);
+
+function spatialRoleProjection(location, label, hidden = false) {
+  const hasRole = 'spatial_role' in location;
+  const hasStatus = 'geometry_status' in location;
+  if (!hasRole && !hasStatus) return {};
+  if (!SPATIAL_ROLES.has(location.spatial_role) || !GEOMETRY_STATUSES.has(location.geometry_status)) throw new Error(label + ' invalid spatial role or geometry status');
+  const status = location.geometry_status;
+  const expectedHidden = ['reference_only', 'withheld', 'unverified_geometry'].includes(status);
+  if (expectedHidden !== hidden) throw new Error(label + ' spatial geometry status mismatch');
+  if (status === 'site_anchor' && !['practice_site', 'organization_site'].includes(location.spatial_role)) throw new Error(label + ' invalid site role');
+  if (status === 'orientation_only' && location.geometry?.type !== 'Point') throw new Error(label + ' orientation must be a point');
+  const result = { spatial_role: location.spatial_role, geometry_status: status };
+  if (!hidden && location.mode === 'approximate') {
+    if (location.geometry?.type !== 'Point') throw new Error(label + ' approximate location must be a point');
+    if (!Number.isSafeInteger(location.uncertainty_meters_min) || location.uncertainty_meters_min < 1) throw new Error(label + ' invalid precision floor');
+    result.uncertainty_meters_min = location.uncertainty_meters_min;
+  }
+  return result;
+}
+
+function validateSpatialPresenceExtras(presence, label) {
+  if ('digital_spatial_role' in presence && (!presence.digital || !DIGITAL_SPATIAL_ROLES.has(presence.digital_spatial_role))) throw new Error(label + ' invalid digital spatial role');
+  if ('non_geometric' in presence) {
+    if (!Array.isArray(presence.non_geometric) || !presence.non_geometric.length) throw new Error(label + ' invalid non-geometric relationships');
+    for (const value of presence.non_geometric) {
+      const rel = assertObject(value, label + ' non-geometric relationship');
+      assertExactKeys(rel, new Set(['spatial_role', 'geometry_status']), label);
+      if (!('spatial_role' in rel) || !('geometry_status' in rel)) throw new Error(label + ' missing non-geometric role');
+      spatialRoleProjection(rel, label, true);
+    }
+  }
+}
+
 function validateCompactRecord(value, label, generation) {
   const record = assertObject(value, label);
   assertExactKeys(record, new Set(['id', 'title', 'themes', 'actions', 'languages', 'access', 'presence', 'activity', 'detail']), label);
@@ -341,16 +378,19 @@ function validateCompactRecord(value, label, generation) {
   if (!ACTIVITY_VALUES.has(record.activity)) throw new Error(`${label} has invalid activity status`);
   validateDetailDescriptor(record.detail, `${label} detail`, record.id, generation);
   const presence = assertObject(record.presence, `${label} presence`);
-  assertExactKeys(presence, new Set(['geographic', 'digital']), `${label} presence`);
+  assertExactKeys(presence, new Set(['geographic', 'digital', 'digital_spatial_role', 'non_geometric']), `${label} presence`);
   if (typeof presence.digital !== 'boolean') throw new Error(`${label} digital presence is not boolean`);
   if (!Array.isArray(presence.geographic)) throw new Error(`${label} geographic presence is not an array`);
   for (const [index, locationValue] of presence.geographic.entries()) {
     const locationLabel = `${label} geographic presence ${index}`;
     const location = assertObject(locationValue, locationLabel);
-    assertExactKeys(location, new Set(['mode', 'geometry']), locationLabel);
+    assertExactKeys(location, new Set(['mode', 'geometry', 'spatial_role', 'geometry_status', 'uncertainty_meters_min']), locationLabel);
     if (!['exact', 'approximate'].includes(location.mode)) throw new Error(`${locationLabel} has invalid mode`);
     validateCompactGeometry(location.geometry, `${locationLabel} geometry`);
+    const role = spatialRoleProjection(location, locationLabel);
+    if ('uncertainty_meters_min' in location && !('uncertainty_meters_min' in role)) throw new Error(locationLabel + ' unexpected precision floor');
   }
+  validateSpatialPresenceExtras(presence, label);
   return record;
 }
 
@@ -372,18 +412,21 @@ function validateCatalogShard(value, descriptor, key, manifest) {
 
 function publicGeographicProjection(value, label) {
   if (!Array.isArray(value)) throw new Error(`${label} is not an array`);
-  const result = [];
+  const geographic = [];
+  const nonGeometric = [];
   for (const [index, locationValue] of value.entries()) {
     const location = assertObject(locationValue, `${label} ${index}`);
     if (!['exact', 'approximate', 'hidden'].includes(location.mode)) throw new Error(`${label} ${index} has invalid mode`);
+    const role = spatialRoleProjection(location, label, location.mode === 'hidden');
     if (location.mode === 'hidden') {
-      if ('geometry' in location) throw new Error(`${label} ${index} exposes hidden geometry`);
+      if ('geometry' in location || 'uncertainty_meters_min' in location) throw new Error(`${label} ${index} exposes hidden geometry`);
+      if (Object.keys(role).length) nonGeometric.push(role);
       continue;
     }
     validateCompactGeometry(location.geometry, `${label} ${index} geometry`);
-    result.push({ mode: location.mode, geometry: location.geometry });
+    geographic.push({ mode: location.mode, geometry: location.geometry, ...role });
   }
-  return result;
+  return { geographic, ...(nonGeometric.length ? { non_geometric: nonGeometric } : {}) };
 }
 
 function detailProjection(record, label) {
@@ -407,8 +450,9 @@ function detailProjection(record, label) {
     languages,
     access,
     presence: {
-      geographic: publicGeographicProjection(presence.geographic, `${label} geographic presence`),
+      ...publicGeographicProjection(presence.geographic, `${label} geographic presence`),
       digital: digital.available,
+      ...('spatial_role' in digital ? { digital_spatial_role: digital.spatial_role } : {}),
     },
     activity: activity.status,
   };

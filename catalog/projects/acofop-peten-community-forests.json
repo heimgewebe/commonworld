@@ -33,7 +33,9 @@
           "acofop-about",
           "acofop-territorial",
           "conap-extensions"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

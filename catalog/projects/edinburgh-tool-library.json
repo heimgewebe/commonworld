@@ -34,7 +34,9 @@
         "privacy_note": "Der Punkt bezeichnet den öffentlich beworbenen Hub nur angenähert und keine privaten Adressen.",
         "source_ids": [
           "etl-locations"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       },
       {
         "id": "etl-portobello",
@@ -51,7 +53,9 @@
         "privacy_note": "Der Punkt bezeichnet den öffentlich beworbenen Standort nur angenähert und keine privaten Adressen.",
         "source_ids": [
           "etl-locations"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       }
     ],
     "digital": {

@@ -23,7 +23,9 @@
         "privacy_note": "Das Programm umfasst zahlreiche dorfbezogene Fischerei- und Schutzräume. Commonworld rekonstruiert weder Dorflagen noch Reservatsgrenzen, Fanggründe oder Überwachungsräume aus Programmdaten.",
         "source_ids": [
           "samoa-cbfmp-maf"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

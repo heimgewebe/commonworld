@@ -24,7 +24,8 @@
       "source_ids": [
         "musicbrainz-home",
         "musicbrainz-about"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

@@ -110,10 +110,11 @@
         "coverage_fields",
         "density_fields",
         "theme_distributions",
-        "digital_sphere_summary"
+        "digital_sphere_summary",
+        "published_site_anchor_markers"
       ],
       "forbidden": [
-        "individual_markers",
+        "invented_individual_markers",
         "individual_threads",
         "full_records",
         "raw_anchor_counts"
@@ -123,7 +124,8 @@
         "coverage_field",
         "density_field",
         "theme_distribution",
-        "digital_coverage_summary"
+        "digital_coverage_summary",
+        "public_representation"
       ]
     },
     {
@@ -154,7 +156,7 @@
       "outputs": [
         "unique_identity_clusters",
         "public_extent_geometries",
-        "approximate_zones",
+        "approximate_anchors",
         "evidenced_relation_summaries",
         "selected_identity_labels"
       ],
@@ -178,7 +180,7 @@
         "identity_summaries",
         "public_anchor_markers",
         "public_extent_geometries",
-        "approximate_zones",
+        "approximate_anchors",
         "evidenced_threads",
         "transient_collision_groups"
       ],
@@ -301,16 +303,17 @@
     "no_geographic_area_denominator": true
   },
   "geographic_impressions_v1": {
-    "status": "implemented_land_first_country_to_local_semantic_zoom_from_public_geometry",
+    "status": "implemented_role_aware_site_markers_and_separate_orientation_references",
     "source_geometry": {
       "allowed": [
-        "validated_public_exact_point",
-        "validated_public_approximate_point_with_uncertainty",
-        "validated_public_polygon_or_multipolygon"
+        "source_bound_site_exact_point",
+        "source_bound_site_approximate_point_with_minimum_uncertainty",
+        "source_bound_site_polygon_or_multipolygon"
       ],
       "hidden_locations": "excluded_before_representative_point_country_lookup_and_bucket_derivation",
       "representative_point": "deterministic_public_geometry_derivative_per_published_geometry_component_for_bucket_assignment_only",
-      "aggregate_coordinates": "regional_grid_display_centers_retained_for_derived_logic_and_text_only_not_rendered_as_map_locations"
+      "aggregate_coordinates": "regional_grid_display_centers_retained_for_derived_logic_and_text_only_not_rendered_as_map_locations",
+      "orientation_references": "excluded_from_site_geometry_and_spatial_bucket_counts"
     },
     "spatial_buckets": {
       "planet": {
@@ -331,32 +334,29 @@
     },
     "visual_semantics": {
       "hue": "exclusive_commons_type",
-      "map_point_markers": "aggregate_grid_points_are_not_rendered; only exact_public_anchors use visible location markers at local zoom, with a larger invisible hit target that changes interaction ergonomics but never geographic meaning",
+      "map_point_markers": "only_published_site_anchors_with_pixel_sized_hit_targets; aggregate_grid_points_are_not_rendered",
       "number": "not_rendered_on_the_geographic_map; identity_counts_remain_available_only_to_derived_logic_and_textual_context_where_explicitly_allowed",
       "coverage": "explicit_unassessed_text_without_density_or_zero_claim; colour_is_not_coverage",
       "precision": {
-        "exact": "point",
-        "approximate": "uncertainty_area_with_dashed_outline",
+        "exact": "solid_point_marker",
+        "approximate": "hollow_or_dashed_point_marker_without_invented_area",
         "extent": "public_area_with_solid_outline"
       },
       "privacy_notice": "aggregate_privacy_notices_remain_available_to_derived_logic_and_text_context_but_are_not_rendered_as_map_markers",
-      "country_composition": "discrete_commons_type_hues_as_proportional_stripes_without_hue_blending, layered over a dominant-type base tint so small/mobile globe views never lose the country signal when fine patterns become visually sub-pixel",
+      "country_composition": "not_rendered; country_boundaries_are_navigation_only",
       "map_abbreviations": "forbidden",
-      "accessible_equivalent": "full Commons-type labels in legend and text surfaces"
+      "accessible_equivalent": "full Commons-type labels in legend and text surfaces",
+      "spatial_role": "practice_circle_organization_square_reference_text"
     },
     "semantic_zoom": {
-      "country_compositions": {
-        "min_zoom": 0,
-        "max_zoom_exclusive": 5.5,
-        "fade_starts_at_zoom": 3.4
-      },
       "regional_aggregate_points": {
         "map_rendering": "not_rendered_because_grid_centers_can_fall_on_water_and_do_not_represent_project_locations",
         "derived_data": "retained_for_privacy_safe_aggregation_and_textual_context"
       },
-      "public_extents_and_approximate_zones_min_zoom": 3.4,
-      "exact_anchors_min_zoom": 5.0,
-      "principle": "far_and_mid_views_use_land_aligned_country_composition_which_fades_only_as_published_local_geometry_becomes_legible; synthetic_regional_point_centers_are_never_drawn"
+      "principle": "published_site_anchors_at_world_scale_and_local_detail; reference_labels_do_not_establish_territory; no_country_tints_or_synthetic_grid_markers",
+      "public_extents_min_zoom": 3.4,
+      "site_anchors_min_zoom": 0,
+      "orientation_labels": "regional_or_selected_context_with_no_site_geometry"
     },
     "interaction": {
       "aggregate_features_are_noninteractive": true,
@@ -379,8 +379,9 @@
       "latitude_longitude_grid_is_not_equal_area",
       "dateline_spanning_extents_need_future_geodesic_refinement",
       "eleven_type_hues_require_full_text_labels_and_accessible_text_equivalents",
-      "country_assignment_uses_representative_points; approximate coastal points may use a bounded nearest-country fallback within published uncertainty, while border-spanning public extents still need future intersection refinement",
-      "regional_grid_aggregates_are_retained_for_privacy_safe_derived_logic_but_intentionally_not_rendered_as_point_locations"
+      "regional_grid_aggregates_are_retained_for_privacy_safe_derived_logic_but_intentionally_not_rendered_as_point_locations",
+      "country_lookup_is_cartographic_not_source_backed; no_inferred_coastal_assignment",
+      "orientation_only_references_never_count_as_site_geometry"
     ],
     "future_aggregate_only_region_context": {
       "requires": [
@@ -390,8 +391,8 @@
         "reviewed_small_count_rule"
       ],
       "hidden_labels_do_not_authorize_aggregation": true,
-      "projection_location": "derived_editorial_projection_outside_commonproject_schema",
-      "schema_extension_now": false,
+      "projection_location": "source_role_and_publication_status_on_relationship; separate_reviewed_camera_views_only_for_explicit_examples",
+      "schema_extension_now": true,
       "purpose": "allow source-backed country_or_region aggregation for records without publishable local geometry while preserving privacy"
     },
     "privacy_release": {
@@ -408,14 +409,14 @@
     },
     "country_compositions": {
       "boundary_dataset": "Natural Earth Admin 0 Countries 1:110m public-domain cartographic geometry",
-      "assignment_basis": "deterministic representative points derived only from validated published public geometry",
+      "assignment_basis": "representative_points_from_validated_site_geometry_excluding_orientation_references",
       "identity_rule": "one_commonproject_id_at_most_once_per_country_even_when_multiple_public_locations_match",
       "multi_country_rule": "one identity may contribute to multiple countries only when distinct published geometry components resolve into those countries",
-      "output": "one noninteractive country polygon with discrete Commons-type hues distributed as proportional repeating stripes",
+      "output": "derived_diagnostic_summary_only_not_a_rendered_country_polygon",
       "proportion_basis": "documented unique visible CommonProject identities per Commons type within the derived country assignment",
       "not_a_claim": "derived cartographic lookup is not an explicit source-backed country assertion in the CommonProject record",
       "hidden_locations": "never_used_for_country_assignment",
-      "approximate_coast_rule": "if an approximate published point falls outside simplified country geometry, snap only to the single nearest country boundary when its distance is within the published uncertainty radius and within a 150 km hard cap; exact locations are never snapped"
+      "approximate_coast_rule": "no_snap_from_uncertainty; minimum_uncertainty_is_not_a_maximum_radius"
     }
   },
   "output_shapes": {
@@ -489,7 +490,7 @@
     "public_representation": {
       "variants": [
         "exact_anchor",
-        "approximate_zone",
+        "approximate_anchor",
         "public_extent",
         "digital_presence"
       ],
@@ -510,7 +511,9 @@
       "forbidden": [
         "hidden_geometry",
         "invented_coordinate",
-        "separate_dual_presence_identity"
+        "separate_dual_presence_identity",
+        "orientation_anchor_as_site_geometry",
+        "invented_uncertainty_area"
       ]
     },
     "relation_summary": {

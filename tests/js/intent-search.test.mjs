@@ -21,7 +21,7 @@ const records = [
     access: { type: 'public' },
     presence: {
       geographic: [
-        { id: 'community', mode: 'approximate', label: 'Community Hamburg', geometry: {type: 'Point', coordinates: [10, 53]}, uncertainty_meters_min: 5000 },
+        { id: 'community', mode: 'approximate', spatial_role: 'distributed_network', geometry_status: 'orientation_only', label: 'Community Hamburg', geometry: {type: 'Point', coordinates: [10, 53]}, uncertainty_meters_min: 5000 },
         { id: 'private', mode: 'hidden', label: 'Private Heimrouter' },
       ],
       digital: { available: true, reach: 'regional', label: 'Hamburger Community-Netz' },
@@ -37,7 +37,7 @@ const records = [
     themes: ['housing', 'community-land', 'shared-space'],
     actions: ['visit', 'learn', 'contact', 'replicate'],
     presence: {
-      geographic: [{ id: 'entrance', mode: 'exact', label: 'Rue Verheyden 121, Anderlecht', geometry: {type: 'Point', coordinates: [4.3, 50.8]} }],
+      geographic: [{ id: 'entrance', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', label: 'Rue Verheyden 121, Anderlecht', geometry: {type: 'Point', coordinates: [4.3, 50.8]} }],
       digital: { available: false },
     },
     activity: { status: 'active' },
@@ -50,7 +50,7 @@ const records = [
     summary: 'Freies Betriebssystem.',
     themes: ['free-software', 'infrastructure'],
     actions: ['use', 'learn', 'contribute', 'donate'],
-    presence: { geographic: [], digital: { available: true, reach: 'global', label: 'Weltweite Projektinfrastruktur' } },
+    presence: { geographic: [], digital: { available: true, reach: 'global', spatial_role: 'location_independent_digital', label: 'Weltweite Projektinfrastruktur' } },
     activity: { status: 'active' },
     curation: { state: 'listed', next_review_at: '2026-01-01' },
     links: [{ type: 'homepage', label: 'Offizielle Seite', url: 'https://example.test' }],
@@ -69,7 +69,9 @@ test('derived intent index finds German actions, themes and public places withou
   assert.deepEqual(index.search({ query: 'Anderlecht' }).map(({ id }) => id), ['le-nid']);
   assert.deepEqual(index.search({ query: 'private heimrouter' }).map(({ id }) => id), []);
   assert.deepEqual(index.search({ query: 'beides' }).map(({ id }) => id), ['freifunk-hamburg']);
-  assert.deepEqual(index.search({ query: 'vor ort und digital' }).map(({ id }) => id), ['freifunk-hamburg']);
+  assert.deepEqual(index.search({ query: 'vor ort und digital' }).map(({ id }) => id), []);
+  assert.deepEqual(index.search({ query: 'vor ort' }).map(({ id }) => id), ['le-nid']);
+  assert.deepEqual(index.search({ query: 'ortsunabhängig' }).map(({ id }) => id), ['debian']);
   assert.deepEqual(index.search({ query: 'hybrid' }).map(({ id }) => id), []);
   assert.deepEqual(index.search({ query: 'wiki' }).map(({ id }) => id), []);
   assert.deepEqual(index.search({ query: 'quantenbanane-xyz' }).map(({ id }) => id), []);

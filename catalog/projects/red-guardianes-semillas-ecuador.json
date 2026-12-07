@@ -25,7 +25,8 @@
       "label": "Digitale Lern-, Publikations- und Beteiligungsoberfläche eines landesweiten Saatgutnetzwerks",
       "source_ids": [
         "redsemillas-home"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

@@ -252,6 +252,11 @@ def validate_semantic_zoom(root: Path = ROOT) -> list[str]:
         errors.append("relation summaries must forbid internal source ids and editorial notes")
     if output_shapes.get("public_representation", {}).get("approximate_requires") != ["public_geometry", "uncertainty_meters_min"]:
         errors.append("approximate public representations must carry geometry and minimum uncertainty")
+    representation = output_shapes.get("public_representation", {})
+    if representation.get("variants") != ["exact_anchor", "approximate_anchor", "public_extent", "digital_presence"]:
+        errors.append("public representation kinds must distinguish approximate anchors from public extents")
+    if not {"orientation_anchor_as_site_geometry", "invented_uncertainty_area"}.issubset(representation.get("forbidden", [])):
+        errors.append("orientation and uncertainty geometry must not become site geometry")
     if output_shapes.get("focus_record", {}).get("exactly_one_identity") is not True:
         errors.append("focus output shape must contain exactly one identity")
     digital_shape = output_shapes.get("digital_coverage_summary", {})
@@ -272,7 +277,7 @@ def validate_semantic_zoom(root: Path = ROOT) -> list[str]:
         errors.append("semantic zoom levels must be planet, macroregion, region, local and focus")
     by_level = {level.get("id"): level for level in levels}
     expected_level_shapes = {
-        "planet": ["coverage_field", "density_field", "theme_distribution", "digital_coverage_summary"],
+        "planet": ["coverage_field", "density_field", "theme_distribution", "digital_coverage_summary", "public_representation"],
         "macroregion": ["coverage_field", "density_field", "theme_distribution", "network_summary"],
         "region": ["identity_cluster", "public_representation", "relation_summary", "identity_summary"],
         "local": ["identity_summary", "public_representation", "relation_summary", "collision_group"],
@@ -281,8 +286,8 @@ def validate_semantic_zoom(root: Path = ROOT) -> list[str]:
     for level_id, shape_refs in expected_level_shapes.items():
         if by_level.get(level_id, {}).get("shape_refs") != shape_refs:
             errors.append(f"semantic zoom level {level_id} must bind to its canonical output shapes")
-    if "individual_markers" not in by_level.get("planet", {}).get("forbidden", []):
-        errors.append("planet level must forbid individual markers")
+    if "invented_individual_markers" not in by_level.get("planet", {}).get("forbidden", []):
+        errors.append("planet level must forbid invented individual markers")
     if "semantic_clusters" not in by_level.get("local", {}).get("forbidden", []):
         errors.append("local level must forbid semantic clusters")
     if by_level.get("focus", {}).get("identity_detail") != "exactly_one_complete_record":

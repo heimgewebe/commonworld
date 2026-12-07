@@ -4,7 +4,7 @@
   "project_id": "open-food-network-australia",
   "classification": "commons-infrastructure",
   "decision": "include",
-  "reviewed_at": "2026-08-24",
+  "reviewed_at": "2026-12-07",
   "reviewer": "Commonworld editorial review",
   "criteria": {
     "shared_resource": {
@@ -53,7 +53,8 @@
   "limitations": [
     "Die australische Instanz wird von der Open Food Foundation mit Board-Aufsicht betrieben; zentrale Betreiber-, Marken- und Infrastrukturentscheidungen sind daher nicht vollständig gemeinschaftlich verteilt.",
     "Die Plattform vermittelt reale Markttransaktionen und die Organisation umfasst mit Open Food Services auch eine Social-Enterprise-Beratung; kommerzielle Nutzung ist möglich und wird nur durch Lizenz-, Beitrags- und Governance-Regeln vom Commons-Kern abgegrenzt.",
-    "Die aktuelle australische About-Seite verlinkt weiterhin den Community-Pledge v1 von 2017, während im offiziellen Community-Forum eine neuere v2-Fassung von 2019/2020 vorliegt; diese Dokumentationsdrift begrenzt die Sicherheit über den heute maßgeblichen Detailprozess."
+    "Die aktuelle australische About-Seite verlinkt weiterhin den Community-Pledge v1 von 2017, während im offiziellen Community-Forum eine neuere v2-Fassung von 2019/2020 vorliegt; diese Dokumentationsdrift begrenzt die Sicherheit über den heute maßgeblichen Detailprozess.",
+    "Der Community-Pledge v2 benennt ausdrücklich, dass Beiträge nicht durchgesetzt werden können. Öffentliche Selbstverpflichtung und Transparenz belegen die dokumentierte Governance, nicht die tatsächliche Erfüllung jeder einzelnen Zusage. Die erneute Prüfung bestätigt weiterhin den Verweis der australischen About-Seite auf v1; kein aktuellerer allgemein verbindlicher Detailprozess wurde nachgewiesen."
   ],
-  "notes": "Die Aufnahme stützt sich auf die gemeinsam entwickelte Infrastruktur und die dokumentierten Beitrags- und Governance-Pflichten, nicht allein auf Gemeinnützigkeit, Open Source oder Plattformnutzung."
+  "notes": "Die Aufnahme stützt sich auf die gemeinsam entwickelte Infrastruktur und die dokumentierten Beitrags- und Governance-Pflichten, nicht allein auf Gemeinnützigkeit, Open Source oder Plattformnutzung. Quellenneubewertung 2026-11-25 (modellgestützt): fünf unterschiedliche offizielle URLs erreichbar; Inhalt und Governance anhand der australischen About-, Software- und Mitwirkungsseiten sowie des veröffentlichten Pledge v2 erneut geprüft. Einstufung beibehalten, keine Erhöhung der Konfidenz. Modellgestützte Quellenprüfung 07.12.2026: Fortlaufend öffentlich dokumentierte Plattform- und Community-Arbeit, keine Aussage über einzelne Transaktionen, tatsächliche Beitragsleistungen oder Abschluss des diskutierten Piloten. Quellenqualität und Abrufgrenzen sind im redaktionellen Nachweis dokumentiert; Konfidenz unverändert."
 }

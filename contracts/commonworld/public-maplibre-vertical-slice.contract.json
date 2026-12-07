@@ -305,18 +305,37 @@
         "representation_kind": "public_extent"
       },
       {
-        "id": "commonworld-approximate-zones",
-        "type": "fill",
+        "id": "commonworld-public-extents-outline",
+        "type": "line",
         "minimum_zoom": 3.4,
-        "representation_kind": "approximate_zone",
-        "uncertainty_radius_source": "uncertainty_meters_min",
-        "local_zoom_selectable": true
+        "representation_kind": "public_extent"
       },
       {
-        "id": "commonworld-exact-anchors",
+        "id": "commonworld-site-anchor-hit-targets",
         "type": "circle",
-        "minimum_zoom": 5.5,
-        "representation_kind": "exact_anchor"
+        "representation_kinds": [
+          "exact_anchor",
+          "approximate_anchor"
+        ],
+        "screen_pixels_only": true
+      },
+      {
+        "id": "commonworld-practice-anchors",
+        "type": "circle",
+        "spatial_role": "practice_site",
+        "representation_kinds": [
+          "exact_anchor",
+          "approximate_anchor"
+        ]
+      },
+      {
+        "id": "commonworld-organization-anchors",
+        "type": "symbol",
+        "spatial_role": "organization_site",
+        "representation_kinds": [
+          "exact_anchor",
+          "approximate_anchor"
+        ]
       }
     ],
     "hidden_locations_excluded": true,
@@ -333,6 +352,9 @@
     "semantic_zoom_catalog_assignment_forbidden": true,
     "location_line": true,
     "feature_count_source": "derived_public_geometry",
-    "project_identity_count_source": "derived_public_geometry"
+    "project_identity_count_source": "derived_public_geometry",
+    "country_boundaries_navigation_only": true,
+    "orientation_references_separate_from_site_geojson": true,
+    "overlap_selection_deduplicated_by_identity": true
   }
 }

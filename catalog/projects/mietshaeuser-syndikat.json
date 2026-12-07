@@ -34,7 +34,9 @@
             47.9931815
           ]
         },
-        "uncertainty_meters_min": 500
+        "uncertainty_meters_min": 500,
+        "spatial_role": "organization_site",
+        "geometry_status": "site_anchor"
       },
       {
         "id": "mietshaeuser-residences",
@@ -43,7 +45,9 @@
         "privacy_note": "Bewohneradressen und nicht einzeln redaktionell geprüfte Immobilien werden nicht aus der Standortkarte oder Verbundangaben rekonstruiert.",
         "source_ids": [
           "syndikat-network"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

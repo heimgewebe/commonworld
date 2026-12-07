@@ -21,7 +21,8 @@
       "label": "Freie Community-Netze und Beteiligungsinformationen",
       "source_ids": [
         "freifunk-overview"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

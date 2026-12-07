@@ -33,7 +33,9 @@
         "privacy_note": "Der Punkt ist eine grobe regionale Orientierung und weder Netzabdeckung noch Standort einzelner Knoten.",
         "source_ids": [
           "guifi-commons"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "guifi-private-nodes",
@@ -42,7 +44,9 @@
         "privacy_note": "Einzelne private Anschlüsse und nicht öffentlich geprüfte Knoten werden nicht aus der Netzplattform rekonstruiert.",
         "source_ids": [
           "guifi-network-guide"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

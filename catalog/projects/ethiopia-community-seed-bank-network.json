@@ -32,7 +32,9 @@
         "source_ids": [
           "source-ethiopia-csb-moa",
           "source-ethiopia-geonames"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

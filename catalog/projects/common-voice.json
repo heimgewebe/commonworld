@@ -26,7 +26,8 @@
         "common-voice-home",
         "common-voice-datasets",
         "common-voice-playbook"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

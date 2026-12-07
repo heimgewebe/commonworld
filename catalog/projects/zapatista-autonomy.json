@@ -24,7 +24,9 @@
         "source_ids": [
           "zapatista-reorganisation-2023",
           "zapatista-structure-2026"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

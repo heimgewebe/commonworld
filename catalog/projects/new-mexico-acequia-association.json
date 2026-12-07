@@ -34,7 +34,9 @@
             35.6876096
           ]
         },
-        "uncertainty_meters_min": 16000
+        "uncertainty_meters_min": 16000,
+        "spatial_role": "organization_site",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "nmaa-acequias",
@@ -43,7 +45,9 @@
         "privacy_note": "Einzelne Kanäle, Parzellen, Tore und private Nutzungsorte werden nicht aus Verbandsmaterial rekonstruiert.",
         "source_ids": [
           "nmaa-home"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

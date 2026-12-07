@@ -24,7 +24,9 @@
         "source_ids": [
           "nuwua-ilc",
           "kyrgyz-water-wua"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

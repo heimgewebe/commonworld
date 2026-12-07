@@ -645,9 +645,9 @@ test('serialized state roundtrips selection, view, surface, query and filters', 
 
 test('record sorting is stable, transparent and separate from filtering', () => {
   const records = [
-    { id: 'zulu', title: 'Zulu', curation: { catalogued_at: '2026-07-10', reviewed_at: '2026-07-27' }, presence: { geographic: [{ id: 'z', mode: 'exact', geometry: { type: 'Point', coordinates: [10, 0] } }], digital: { available: false } } },
-    { id: 'alpha', title: 'Alpha', curation: { catalogued_at: '2026-07-20', reviewed_at: '2026-07-21' }, presence: { geographic: [{ id: 'a', mode: 'exact', geometry: { type: 'Point', coordinates: [1, 0] } }], digital: { available: false } } },
-    { id: 'beta', title: 'Beta', curation: { catalogued_at: '2026-07-20', reviewed_at: '2026-07-26' }, presence: { geographic: [{ id: 'b', mode: 'exact', geometry: { type: 'Point', coordinates: [2, 0] } }], digital: { available: false } } },
+    { id: 'zulu', title: 'Zulu', curation: { catalogued_at: '2026-07-10', reviewed_at: '2026-07-27' }, presence: { geographic: [{ id: 'z', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [10, 0] } }], digital: { available: false } } },
+    { id: 'alpha', title: 'Alpha', curation: { catalogued_at: '2026-07-20', reviewed_at: '2026-07-21' }, presence: { geographic: [{ id: 'a', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [1, 0] } }], digital: { available: false } } },
+    { id: 'beta', title: 'Beta', curation: { catalogued_at: '2026-07-20', reviewed_at: '2026-07-26' }, presence: { geographic: [{ id: 'b', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [2, 0] } }], digital: { available: false } } },
     { id: 'digital', title: 'Digital', curation: { catalogued_at: '2026-07-30', reviewed_at: '2026-07-30' }, presence: { geographic: [], digital: { available: true } } },
   ];
   assert.deepEqual(SORT_VALUES, ['auto', 'catalogued', 'reviewed', 'title']);
@@ -834,7 +834,7 @@ test('public geographic truth rejects malformed, hidden and privacy-breaking geo
   const validExact = { mode: 'exact', geometry: { type: 'Point', coordinates: [8, 50] } };
   const validApproximate = { mode: 'approximate', geometry: { type: 'Point', coordinates: [8, 50] }, uncertainty_meters_min: 1000 };
   assert.equal(publicGeographicRepresentationKind(validExact), 'exact_anchor');
-  assert.equal(publicGeographicRepresentationKind(validApproximate), 'approximate_zone');
+  assert.equal(publicGeographicRepresentationKind(validApproximate), 'approximate_anchor');
   assert.equal(publicGeographicRepresentationKind({ mode: 'hidden', geometry: validExact.geometry }), null);
   assert.equal(publicGeographicRepresentationKind({ mode: 'exact', geometry: { type: 'Point', coordinates: [181, 50] } }), null);
   assert.equal(publicGeographicRepresentationKind({ mode: 'exact', geometry: { type: 'Point', coordinates: ['8', 50] } }), null);
@@ -938,7 +938,7 @@ test('locationMatchesCountryGeometry detects crossing polygons with no contained
   assert.equal(locationMatchesCountryGeometry(disjointBar, verticalBar), false);
 });
 
-test('country matching uses the published uncertainty zone for approximate locations', () => {
+test('country matching does not treat minimum uncertainty as a cross-border extent', () => {
   const country = { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]] };
   const approximateNearBorder = {
     id: 'approx-border',
@@ -950,7 +950,7 @@ test('country matching uses the published uncertainty zone for approximate locat
       uncertainty_meters_min: 10000,
     }] },
   };
-  assert.equal(recordMatchesCountryGeometry(approximateNearBorder, country), true, 'an approximate public zone crossing the country border must match');
+  assert.equal(recordMatchesCountryGeometry(approximateNearBorder, country), false, 'a minimum uncertainty cannot establish presence across a border');
 
   const approximateFarAway = {
     id: 'approx-far',
@@ -965,9 +965,9 @@ test('country matching uses the published uncertainty zone for approximate locat
   assert.equal(recordMatchesCountryGeometry(approximateFarAway, country), false);
 });
 
-test('nearby matching handles public point, polygon and approximate-uncertainty geometries', () => {
+test('nearby matching uses practice anchors and actual polygon distance, not uncertainty', () => {
   const origin = [8, 50];
-  const nearPoint = { id: 'near', title: 'Near exact point', presence: { geographic: [{ id: 'loc', mode: 'exact', geometry: { type: 'Point', coordinates: [8.01, 50] } }] } };
+  const nearPoint = { id: 'near', title: 'Near exact point', presence: { geographic: [{ id: 'loc', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [8.01, 50] } }] } };
   const nearDistance = geodesicDistanceMeters(origin, [8.01, 50]);
   assert.equal(recordMatchesNearby(nearPoint, origin, nearDistance + 10), true);
   assert.equal(recordMatchesNearby(nearPoint, origin, Math.max(0, nearDistance - 10)), false);
@@ -975,7 +975,7 @@ test('nearby matching handles public point, polygon and approximate-uncertainty 
   const insidePolygon = {
     id: 'poly',
     title: 'Origin inside public extent',
-    presence: { geographic: [{ id: 'loc', mode: 'exact', geometry: { type: 'Polygon', coordinates: [[[7, 49], [9, 49], [9, 51], [7, 51], [7, 49]]] } }] },
+    presence: { geographic: [{ id: 'loc', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Polygon', coordinates: [[[7, 49], [9, 49], [9, 51], [7, 51], [7, 49]]] } }] },
   };
   assert.equal(recordMatchesNearby(insidePolygon, origin, 0), true, 'origin inside a public polygon must match at zero radius');
 
@@ -986,21 +986,21 @@ test('nearby matching handles public point, polygon and approximate-uncertainty 
   const approximate = {
     id: 'approx',
     title: 'Approximate location',
-    presence: { geographic: [{ id: 'loc', mode: 'approximate', geometry: { type: 'Point', coordinates: [8, 50] }, uncertainty_meters_min: 5000 }] },
+    presence: { geographic: [{ id: 'loc', mode: 'approximate', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [8, 50] }, uncertainty_meters_min: 5000 }] },
   };
   const centerDistance = geodesicDistanceMeters(origin, [8.05, 50]);
-  const approximateFromNearby = { id: 'approx2', title: 'Approximate offset', presence: { geographic: [{ id: 'loc', mode: 'approximate', geometry: { type: 'Point', coordinates: [8.05, 50] }, uncertainty_meters_min: 5000 }] } };
-  assert.equal(recordMatchesNearby(approximateFromNearby, origin, Math.max(0, centerDistance - 5000) - 1), false);
-  assert.equal(recordMatchesNearby(approximateFromNearby, origin, Math.max(0, centerDistance - 5000) + 1), true);
-  assert.equal(recordMatchesNearby(approximate, origin, 0), true, 'origin at the approximate center is within its uncertainty radius');
+  const approximateFromNearby = { id: 'approx2', title: 'Approximate offset', presence: { geographic: [{ id: 'loc', mode: 'approximate', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [8.05, 50] }, uncertainty_meters_min: 5000 }] } };
+  assert.equal(recordMatchesNearby(approximateFromNearby, origin, centerDistance - 1), false);
+  assert.equal(recordMatchesNearby(approximateFromNearby, origin, centerDistance + 1), true);
+  assert.equal(recordMatchesNearby(approximate, origin, 0), true, 'origin at the approximate site anchor has zero anchor distance');
 });
 
 test('country and nearby filters AND-compose with existing intent filters', () => {
   const westland = { type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]] };
   const records = [
-    { id: 'match', title: 'Software in Westland', themes: ['free-software'], presence: { geographic: [{ id: 'loc', mode: 'exact', geometry: { type: 'Point', coordinates: [5, 5] } }] } },
-    { id: 'wrong-type', title: 'Culture in Westland', themes: ['culture'], presence: { geographic: [{ id: 'loc', mode: 'exact', geometry: { type: 'Point', coordinates: [5, 5] } }] } },
-    { id: 'wrong-country', title: 'Software elsewhere', themes: ['free-software'], presence: { geographic: [{ id: 'loc', mode: 'exact', geometry: { type: 'Point', coordinates: [50, 50] } }] } },
+    { id: 'match', title: 'Software in Westland', themes: ['free-software'], presence: { geographic: [{ id: 'loc', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [5, 5] } }] } },
+    { id: 'wrong-type', title: 'Culture in Westland', themes: ['culture'], presence: { geographic: [{ id: 'loc', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [5, 5] } }] } },
+    { id: 'wrong-country', title: 'Software elsewhere', themes: ['free-software'], presence: { geographic: [{ id: 'loc', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [50, 50] } }] } },
   ];
   const byCountryAndType = filterRecords(records, { commons_type: 'software', countryGeometry: westland });
   assert.deepEqual(byCountryAndType.map(({ id }) => id), ['match']);
@@ -1015,8 +1015,8 @@ test('country and nearby filters AND-compose with existing intent filters', () =
 
 test('prepareIntentSearchIndex nearbyOrigin cache key preserves sub-millidegree precision', () => {
   const records = [
-    { id: 'near-a', title: 'Close to origin A', presence: { geographic: [{ id: 'loc', mode: 'exact', geometry: { type: 'Point', coordinates: [5, 5] } }] } },
-    { id: 'near-b', title: 'Close to origin B', presence: { geographic: [{ id: 'loc', mode: 'exact', geometry: { type: 'Point', coordinates: [5.0009, 5] } }] } },
+    { id: 'near-a', title: 'Close to origin A', presence: { geographic: [{ id: 'loc', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [5, 5] } }] } },
+    { id: 'near-b', title: 'Close to origin B', presence: { geographic: [{ id: 'loc', mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', geometry: { type: 'Point', coordinates: [5.0009, 5] } }] } },
   ];
   const index = prepareIntentSearchIndex(records);
   const originA = [5, 5];
@@ -1125,9 +1125,7 @@ test('country compositions derive proportional type segments only from published
     },
   ];
   const coastal = countryCompositionFeatureCollection(coastalRecords, boundaries);
-  assert.equal(coastal.features.length, 1);
-  assert.equal(coastal.features[0].properties.country_id, 'WST');
-  assert.equal(coastal.features[0].properties.composition_key, 'water:1');
+  assert.equal(coastal.features.length, 0, 'uncertainty cannot assign a point to another country');
 });
 
 test('public map derivation preserves local identity and emits non-interactive unassessed aggregates', () => {
@@ -1137,7 +1135,7 @@ test('public map derivation preserves local identity and emits non-interactive u
   const localFeatures = collection.features.filter(({ properties }) => properties.project_id);
   assert.equal(localFeatures.length, 3);
   assert.deepEqual(localFeatures.map(({ properties }) => properties.project_id), ['cltb-le-nid', 'cltb-le-nid', 'freifunk-hamburg']);
-  assert.deepEqual(localFeatures.map(({ properties }) => properties.representation_kind), ['exact_anchor', 'public_extent', 'approximate_zone']);
+  assert.deepEqual(localFeatures.map(({ properties }) => properties.representation_kind), ['exact_anchor', 'public_extent', 'approximate_anchor']);
   assert.deepEqual(localFeatures.map(({ properties }) => properties.commons_type), ['housing-land', 'housing-land', 'community-network']);
   assert.deepEqual(localFeatures.map(({ properties }) => properties.commons_type_label), ['Boden und Wohnen', 'Boden und Wohnen', 'Gemeinschaftsnetz']);
 
@@ -1163,17 +1161,10 @@ test('public map derivation preserves local identity and emits non-interactive u
   assert(privacyNotices.every(({ properties }) => properties.project_id === undefined));
   assert.equal(collection.features.some(({ properties }) => properties.location_id === 'private-routers'), false);
 
-  const approximate = localFeatures.find(({ properties }) => properties.representation_kind === 'approximate_zone');
+  const approximate = localFeatures.find(({ properties }) => properties.representation_kind === 'approximate_anchor');
   assert.equal(approximate.properties.uncertainty_meters_min, 5000);
-  assert.equal(approximate.geometry.type, 'Polygon');
-  const uncertaintyRing = approximate.geometry.coordinates[0];
-  assert.equal(uncertaintyRing.length, 65);
-  assert.deepEqual(uncertaintyRing[0], uncertaintyRing.at(-1));
-  const center = [9.9445, 53.5583];
-  for (const coordinate of uncertaintyRing.slice(0, -1)) {
-    const distance = geodesicDistanceMeters(center, coordinate);
-    assert(Math.abs(distance - 5000) <= 1, 'uncertainty zone radius drifted: ' + distance);
-  }
+  assert.equal(approximate.geometry.type, 'Point');
+  assert.deepEqual(approximate.geometry.coordinates, [9.9445, 53.5583]);
 });
 
 test('separate MultiPolygon components contribute to each spatial bucket without multiplying identity inside one bucket', () => {
@@ -1272,9 +1263,9 @@ test('public project navigation targets use only published geometry and keep dig
   assert.equal(leNid.kind, 'bounds');
   assert.deepEqual(leNid.bounds, [[4.31, 50.84], [4.32, 50.85]]);
   const hamburg = publicProjectNavigationTarget(collection, 'freifunk-hamburg');
-  assert.equal(hamburg.kind, 'bounds');
-  assert(hamburg.bounds[0][0] < 9.9445);
-  assert(hamburg.bounds[1][0] > 9.9445);
+  assert.equal(hamburg.kind, 'point');
+  assert.deepEqual(hamburg.center, [9.9445, 53.5583]);
+  assert.equal(hamburg.zoom, 10);
   assert.equal(publicProjectNavigationTarget(collection, 'freifunk'), null);
   assert.equal(publicProjectNavigationTarget(collection, 'private-routers'), null);
   const aggregateOnly = { features: collection.features.filter(({ properties }) => properties.aggregate_only) };

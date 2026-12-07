@@ -32,7 +32,9 @@
         "source_ids": [
           "park-slope-membership",
           "park-slope-agreements"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

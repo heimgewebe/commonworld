@@ -61,7 +61,7 @@
     "feature_location_property": "location_id",
     "representation_kinds": [
       "exact_anchor",
-      "approximate_zone",
+      "approximate_anchor",
       "public_extent"
     ],
     "hidden_locations_excluded": true,
@@ -69,12 +69,14 @@
     "dual_presence_duplication_forbidden": true,
     "runtime_projection": {
       "catalog_snapshot_frozen_after_install": true,
-      "approximate_zones_precomputed_per_catalog_install": true,
       "relations_precomputed_per_catalog_install": true,
       "feature_collection_cache_entries_max": 64,
       "identical_projection_reuses_object_identity": true,
-      "unchanged_geojson_must_not_call_set_data": true
-    }
+      "unchanged_geojson_must_not_call_set_data": true,
+      "site_features_precomputed_per_catalog_install": true
+    },
+    "orientation_references_excluded_from_site_geojson": true,
+    "approximate_geometry_is_point_not_area": true
   },
   "semantic_zoom": {
     "levels": [

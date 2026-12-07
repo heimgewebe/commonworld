@@ -1642,7 +1642,7 @@ async function normalScenario() {
   const focusOnlyState = await primaryOverlayState(run.page);
   assert(focusOnlyState.focusVisible && !focusOnlyState.discoveryVisible && !focusOnlyState.settingsVisible && !focusOnlyState.focusInert && focusOnlyState.focusAriaHidden === null, 'normal: visible project focus kept suppressed accessibility state ' + JSON.stringify(focusOnlyState));
   assert((await run.page.evaluate(() => document.activeElement?.id)) === 'project-focus', 'normal: project focus did not receive focus');
-  assert(((await run.page.locator('#semantic-summary').textContent()) ?? '') === 'Digital · Location-independent digital presence', 'normal: digital-only focus lost its location-independent truth');
+  assert(((await run.page.locator('#semantic-summary').textContent()) ?? '') === 'Location-independent digital commons · Digital', 'normal: digital-only focus lost its location-independent truth');
   await run.page.locator('#filter-toggle').click();
   assert(await run.page.locator('#discovery-panel').isVisible(), 'normal: discovery did not open over a selected project');
   assert(await run.page.locator('#project-focus').isHidden(), 'normal: selected project obscured discovery results');
@@ -2321,7 +2321,7 @@ async function dualPresenceAxesScenario() {
     const map = window.__commonworldTestMap;
     return stage?.dataset.countryMapState === 'ready'
       && Number(stage?.dataset.countryMapFeatures ?? 0) > 0
-      && Boolean(map?.getSource('commonworld-country-compositions'));
+      && Boolean(map?.getLayer('commonworld-country-navigation-hit'));
   });
 
   const initial = await run.page.evaluate(() => {
@@ -2346,7 +2346,7 @@ async function dualPresenceAxesScenario() {
       legendSwatchText: [...document.querySelectorAll('#commons-type-legend .legend-color')].map((node) => node.textContent.trim()),
       countryMapState: stage.dataset.countryMapState ?? '',
       countryMapFeatures: Number(stage.dataset.countryMapFeatures ?? -1),
-      countrySourceType: style.sources?.['commonworld-country-compositions']?.type ?? null,
+      countrySourceType: style.sources?.['commonworld-country-navigation']?.type ?? null,
       legendLabels: [...document.querySelectorAll('#commons-type-legend .legend-item')].map((node) => node.textContent.trim()),
       sourceType: style.sources?.['commonworld-public-representations']?.type ?? null,
       layers: style.layers
@@ -2372,26 +2372,22 @@ async function dualPresenceAxesScenario() {
   const reviewedFeatureIds = [
     'cltb-le-nid:cltb-le-nid-entrance',
     'cltb-le-nid:cltb-le-nid-building',
-    'freifunk-hamburg:freifunk-hamburg-community-area',
   ];
   assert(initial.featureIds.length === expectedDigitalProjection.publicFeatureCount, 'dual presence: public map feature count differs from the catalog: ' + JSON.stringify(initial));
   assert(reviewedFeatureIds.every((identifier) => initial.featureIds.includes(identifier)), 'dual presence: reviewed public map features are missing: ' + JSON.stringify(initial));
+  assert(!initial.locationIds.includes('freifunk-hamburg-community-area'), 'dual presence: orientation anchor was promoted to site geometry');
   assert(!initial.locationIds.includes('freifunk-hamburg-private-routers'), 'dual presence: hidden router location leaked into map diagnostics');
   assert(initial.sourceType === 'geojson', 'dual presence: MapLibre source is not a GeoJSON source: ' + JSON.stringify(initial));
   assert(JSON.stringify(initial.layers.map(({ id }) => id)) === JSON.stringify(initial.declaredLayerOrder), 'dual presence: public MapLibre layer order differs from the declared deterministic order: ' + JSON.stringify(initial));
   assert(initial.beforeLayerId === 'road_one_way_arrow', 'dual presence: public layers are not anchored below the base-map labels: ' + JSON.stringify(initial));
   assert(initial.layers.some(({ id, type, minzoom }) => id === 'commonworld-public-extents' && type === 'fill' && minzoom === 3.4), 'dual presence: public extent layer missing');
-  assert(initial.layers.some(({ id, type, minzoom, maxzoom }) => id === 'commonworld-approximate-zones' && type === 'fill' && minzoom === 3.4 && maxzoom === undefined), 'dual presence: approximate uncertainty zone must remain visible through local zoom');
-  const exactAnchorLayer = initial.layers.find(({ id }) => id === 'commonworld-exact-anchors');
-  assert(exactAnchorLayer?.type === 'circle' && exactAnchorLayer.minzoom === 5, 'dual presence: exact anchor layer missing');
-  assert(JSON.stringify(exactAnchorLayer.circleRadius).includes('[5,7]') || JSON.stringify(exactAnchorLayer.circleRadius).includes('5,7'), 'dual presence: exact anchors are not visibly enlarged for mobile: ' + JSON.stringify(exactAnchorLayer));
-  assert(initial.layers.some(({ id, type, minzoom }) => id === 'commonworld-exact-anchor-hit-targets' && type === 'circle' && minzoom === 5), 'dual presence: exact anchor touch target layer missing');
-  assert(initial.countryMapState === 'ready' && initial.countryMapFeatures > 0 && initial.countrySourceType === 'geojson', 'dual presence: country composition source is not ready: ' + JSON.stringify(initial));
-  const countryBaseLayer = initial.layers.find(({ id }) => id === 'commonworld-country-compositions-base');
-  assert(countryBaseLayer?.type === 'fill' && countryBaseLayer.minzoom === 0 && countryBaseLayer.maxzoom === 5.5, 'dual presence: mobile-safe country base tint layer missing');
-  assert(JSON.stringify(countryBaseLayer.fillOpacity).includes('0.78'), 'dual presence: country base tint is too weak or missing at globe overview: ' + JSON.stringify(countryBaseLayer));
-  assert(initial.layers.some(({ id, type, minzoom, maxzoom }) => id === 'commonworld-country-compositions' && type === 'fill' && minzoom === 0 && maxzoom === 5.5), 'dual presence: land-first country composition fill layer missing');
-  assert(initial.layers.some(({ id, type }) => id === 'commonworld-country-compositions-outline' && type === 'line'), 'dual presence: country composition outline layer missing');
+  const practiceLayer = initial.layers.find(({ id }) => id === 'commonworld-practice-anchors');
+  assert(practiceLayer?.type === 'circle', 'dual presence: practice anchor layer missing');
+  assert(JSON.stringify(practiceLayer.circleRadius).includes('5,7'), 'dual presence: practice anchors are not visibly enlarged with zoom');
+  assert(initial.layers.some(({ id, type }) => id === 'commonworld-organization-anchors' && type === 'symbol'), 'dual presence: organization marker layer missing');
+  assert(initial.layers.some(({ id, type }) => id === 'commonworld-site-anchor-hit-targets' && type === 'circle'), 'dual presence: site touch target layer missing');
+  assert(initial.countryMapState === 'ready' && initial.countrySourceType === 'geojson', 'dual presence: country navigation source is not ready');
+  assert(!initial.layers.some(({ id }) => id.includes('country-composition') || id.includes('approximate-zones')), 'dual presence: countries or minimum uncertainty painted as territories');
   for (const level of ['macroregion', 'region']) {
     assert(!initial.layers.some((layer) => layer.id === 'commonworld-' + level + '-impressions'), 'dual presence: synthetic aggregate point layer must not be rendered for ' + level + ': ' + JSON.stringify(initial.layers));
     assert(!initial.layers.some((layer) => layer.id === 'commonworld-' + level + '-privacy-withheld'), 'dual presence: aggregate privacy grid center must not be rendered as a location for ' + level);
@@ -2399,9 +2395,9 @@ async function dualPresenceAxesScenario() {
   assert(!initial.layers.some(({ id, type }) => type === 'symbol' && (id.includes('-semantics') || id.includes('-impression-counts') || id.includes('type-codes'))), 'dual presence: geographic map still renders code/count symbol layers: ' + JSON.stringify(initial.layers));
   assertSameIds(initial.interactiveLayerIds, [
     'commonworld-public-extents',
-    'commonworld-approximate-zones',
-    'commonworld-exact-anchor-hit-targets',
-    'commonworld-exact-anchors',
+    'commonworld-site-anchor-hit-targets',
+    'commonworld-practice-anchors',
+    'commonworld-organization-anchors',
   ], 'dual presence: only truthful published local geometry and its touch target may be interactive');
   assert(initial.ringNames.includes('Freifunk Hamburg'), 'dual presence: dual presence identity missing from digital sphere');
   assert(!initial.ringNames.includes('Le Nid'), 'dual presence: geographic-only identity leaked into digital sphere');
@@ -2433,7 +2429,7 @@ async function dualPresenceAxesScenario() {
   await run.page.locator('#discovery-close').click();
   assert(await run.page.locator('#discovery-panel').isHidden(), 'dual presence: discovery panel blocked map activation');
 
-  const activateMapIdentity = async ({ coordinates, zoom, layerId, expectedLevel }) => {
+  const activateMapIdentity = async ({ coordinates, zoom, layerId, expectedLevel, expectedId }) => {
     await run.page.evaluate(({ coordinates: target, zoom: targetZoom }) => {
       window.__commonworldTestMap.jumpTo({ center: target, zoom: targetZoom, bearing: 0, pitch: 0 });
     }, { coordinates, zoom });
@@ -2450,48 +2446,44 @@ async function dualPresenceAxesScenario() {
       return { x: rect.left + projected.x, y: rect.top + projected.y };
     }, coordinates);
     await run.page.mouse.click(point.x, point.y);
+    if (await run.page.locator('#map-project-choices[open]').isVisible()) {
+      await run.page.locator('#map-project-choices button').filter({ hasText: expectedDigitalProjection.titleById[expectedId] }).click();
+    }
     await run.page.waitForSelector('#project-focus:not([hidden])');
   };
 
+  // A country remains clickable for navigation but is no longer a painted
+  // Commons territory. Freifunk Hamburg has a published reference, not a site.
   await run.page.evaluate(() => {
     window.__commonworldTestMap.jumpTo({ center: [10.2, 51.1], zoom: 1.2, bearing: 0, pitch: 0 });
   });
   await run.page.waitForFunction(() => {
     const map = window.__commonworldTestMap;
-    if (!map || map.isMoving() || !map.getLayer('commonworld-country-compositions-base')) return false;
-    return map.queryRenderedFeatures(map.project([10.2, 51.1]), { layers: ['commonworld-country-compositions-base'] }).length > 0;
+    if (!map || map.isMoving() || !map.getLayer('commonworld-country-navigation-hit')) return false;
+    return map.queryRenderedFeatures(map.project([10.2, 51.1]), { layers: ['commonworld-country-navigation-hit'] }).length > 0;
   });
-
-  await run.page.evaluate(() => {
-    window.__commonworldTestMap.jumpTo({ center: [10.2, 51.1], zoom: 4.6, bearing: 0, pitch: 0 });
-  });
-  await run.page.waitForFunction(() => document.querySelector('.globe-stage')?.dataset.semanticLevel === 'region');
-  await run.page.waitForFunction(() => {
-    const map = window.__commonworldTestMap;
-    if (!map || map.isMoving() || !map.getLayer('commonworld-country-compositions')) return false;
-    return map.queryRenderedFeatures(map.project([10.2, 51.1]), { layers: ['commonworld-country-compositions'] }).length > 0;
-  });
-
+  await run.page.locator('#commons-search').fill('Freifunk Hamburg');
+  const hamburgResult = run.page.locator('.discovery-result[data-commonproject-id="freifunk-hamburg"] .discovery-result-main');
+  await hamburgResult.waitFor({ state: 'visible' });
   const updatesBeforeSelection = Number(await run.page.locator('.globe-stage').getAttribute('data-public-map-updates'));
-  await activateMapIdentity({
-    coordinates: [9.944545738399, 53.558314876911],
-    zoom: 4.6,
-    layerId: 'commonworld-approximate-zones',
-    expectedLevel: 'region',
-  });
-  assert((await run.page.locator('#focus-title').textContent()) === 'Freifunk Hamburg', 'dual presence: approximate map click selected the wrong identity');
+  await hamburgResult.click();
+  await run.page.waitForSelector('#project-focus:not([hidden])');
+  assert((await run.page.locator('#focus-title').textContent()) === 'Freifunk Hamburg', 'dual presence: reference discovery selected the wrong identity');
+  const hamburgMarker = run.page.locator('.regional-reference-label[data-regional-project-id="freifunk-hamburg"]');
+  assert(await hamburgMarker.count() === 1 && await hamburgMarker.getAttribute('aria-pressed') === 'true', 'dual presence: selected network reference label missing');
+  assert(!(await run.page.locator('.globe-stage').getAttribute('data-public-map-location-ids')).includes('freifunk-hamburg-community-area'), 'dual presence: reference became site geometry');
   const updatesAfterSelection = Number(await run.page.locator('.globe-stage').getAttribute('data-public-map-updates'));
   assert(updatesAfterSelection === updatesBeforeSelection, 'dual presence: selecting a project resent unchanged GeoJSON to MapLibre');
-  assert((await run.page.locator('#focus-presence').textContent()) === 'On site · Digital · Communication and Networks › Community Networks', 'dual presence: dual presence presentation label mismatch');
+  assert((await run.page.locator('#focus-presence').textContent()).includes('Distributed network') && (await run.page.locator('#focus-presence').textContent()).includes('Digital'), 'dual presence: network plus digital presentation label mismatch');
   const hamburgLocations = (await run.page.locator('#focus-locations').textContent()) ?? '';
-  assert(hamburgLocations.includes('at least 5 km uncertainty') && hamburgLocations.includes('location hidden'), 'dual presence: approximate and hidden location truth missing');
+  assert(hamburgLocations.includes('at least 5 km uncertainty') && hamburgLocations.includes('Orientation anchor, not a verified site') && hamburgLocations.includes('Location details not published'), 'dual presence: approximate and hidden location truth missing');
   assert(((await run.page.locator('#focus-relations').textContent()) ?? '').includes('Part of Freifunk'), 'dual presence: evidenced parent relation missing');
   assert((await run.page.locator('.globe-stage').getAttribute('data-semantic-level')) === 'focus', 'dual presence: selected identity did not enter semantic focus');
   await run.page.locator('#commons-search').fill('Le Nid');
   await run.page.waitForFunction((count) => Number(document.querySelector('.globe-stage')?.dataset.publicMapFeatures) === count, expectedDigitalProjection.publicFeatureCountsByIdentity['cltb-le-nid']);
   assert((await run.page.locator('#focus-title').textContent()) === 'Freifunk Hamburg', 'dual presence: filtering replaced or cleared the selected identity');
   assert((await run.page.locator('.globe-stage').getAttribute('data-semantic-level')) === 'focus', 'dual presence: filtered selected identity lost semantic focus');
-  assert(((await run.page.locator('#semantic-summary').textContent()) ?? '').startsWith('On site'), 'dual presence: semantic line no longer describes the filtered selected identity');
+  assert(((await run.page.locator('#semantic-summary').textContent()) ?? '').startsWith('Distributed network'), 'dual presence: semantic line no longer describes the filtered selected identity');
   const retainedSelectionDebug = await run.page.evaluate(() => {
     const status = document.querySelector('#focus-selection-status');
     const focus = document.querySelector('#project-focus');
@@ -2510,26 +2502,32 @@ async function dualPresenceAxesScenario() {
   assert(await run.page.locator('#focus-selection-status').isHidden(), 'dual presence: restored selected identity keeps an obsolete outside-selection notice');
   await run.page.locator('#discovery-close').click();
   await run.page.locator('#focus-close').click();
-  assert(await run.page.evaluate(() => document.activeElement === window.__commonworldTestMap?.getCanvas()), 'dual presence: closing a map-selected focus did not restore focus to the map canvas');
+  assert(await hamburgMarker.count() === 0, 'dual presence: closing reference focus retained a stale network marker');
+
+  // A genuine approximate practice point is selectable without an uncertainty disk.
+  const gaengeviertel = JSON.parse(await readFile(path.join(ROOT, 'catalog/projects/gaengeviertel-genossenschaft.json'), 'utf8'));
+  const practiceAnchor = gaengeviertel.presence.geographic.find(location => location.geometry_status === 'site_anchor');
   await activateMapIdentity({
-    coordinates: [9.944545738399, 53.558314876911],
-    zoom: 6.2,
-    layerId: 'commonworld-approximate-zones',
+    coordinates: practiceAnchor.geometry.coordinates,
+    zoom: 12,
+    layerId: 'commonworld-practice-anchors',
+    expectedId: gaengeviertel.id,
     expectedLevel: 'local',
   });
-  assert((await run.page.locator('#focus-title').textContent()) === 'Freifunk Hamburg', 'dual presence: local uncertainty-zone click lost the dual presence identity');
-  assert(((await run.page.locator('#focus-locations').textContent()) ?? '').includes('at least 5 km uncertainty'), 'dual presence: local uncertainty zone lost its minimum-radius truth');
+  assert((await run.page.locator('#focus-title').textContent()) === expectedDigitalProjection.titleById[gaengeviertel.id], 'dual presence: approximate practice click lost identity');
+  assert(((await run.page.locator('#focus-locations').textContent()) ?? '').includes('uncertainty'), 'dual presence: approximate practice marker lost its precision label');
   await run.page.locator('#focus-close').click();
-  assert(await run.page.evaluate(() => document.activeElement === window.__commonworldTestMap?.getCanvas()), 'dual presence: local uncertainty-zone focus did not restore map focus');
+  assert(await run.page.evaluate(() => document.activeElement === window.__commonworldTestMap?.getCanvas()), 'dual presence: map selection did not restore map focus');
 
   await activateMapIdentity({
     coordinates: [4.3152961, 50.8452417],
     zoom: 6.2,
-    layerId: 'commonworld-exact-anchors',
+    layerId: 'commonworld-practice-anchors',
+    expectedId: 'cltb-le-nid',
     expectedLevel: 'local',
   });
   assert((await run.page.locator('#focus-title').textContent()) === 'Le Nid', 'dual presence: exact map click selected the wrong identity');
-  assert((await run.page.locator('#focus-presence').textContent()) === 'On site', 'dual presence: geographic presentation label mismatch');
+  assert((await run.page.locator('#focus-presence').textContent()) === 'Practice site', 'dual presence: geographic presentation label mismatch');
   const leNidLocations = (await run.page.locator('#focus-locations').textContent()) ?? '';
   assert(leNidLocations.includes('exact public point') && leNidLocations.includes('public area'), 'dual presence: point and extent truth missing from focus');
   const leNidCoordinates = [4.3152961, 50.8452417];
@@ -2560,8 +2558,48 @@ async function dualPresenceAxesScenario() {
   assert(await run.page.locator('#project-cltb-le-nid[data-selected]').isVisible(), 'dual presence: text surface lost the selected CommonProject identity');
   assert(run.consoleErrors.length === 0, 'dual presence: console errors: ' + run.consoleErrors.join(' | '));
   assert(run.pageErrors.length === 0, 'dual presence: page errors: ' + run.pageErrors.join(' | '));
-  results.push({ id: 'dual-presence-axes', verdict: 'PASS', publicFeatures: expectedDigitalProjection.publicFeatureCount, publicIdentities: expectedDigitalProjection.publicIdentityCount, digitalIdentities: expectedDigitalProjection.totalCount, unchangedMapUpdatesSkipped: true });
   await run.context.close();
+
+  const overlap = await newPage({ viewportOverride: { width: 1280, height: 800 } });
+  await overlap.page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
+  await overlap.page.waitForSelector('html.runtime-ready');
+  await overlap.page.waitForFunction(() => window.__commonworldTestMap?.getLayer('commonworld-site-anchor-hit-targets'));
+  const leNid = JSON.parse(await readFile(path.join(ROOT, 'catalog/projects/cltb-le-nid.json'), 'utf8'));
+  const synthetic = [gaengeviertel, leNid].map(record => {
+    const clone = structuredClone(record);
+    const anchor = structuredClone(clone.presence.geographic.find(location => location.spatial_role === 'practice_site' && location.geometry_status === 'site_anchor' && location.geometry?.type === 'Point'));
+    // Synthetic, test-only collision; the canonical records are untouched.
+    anchor.geometry.coordinates = [10, 50];
+    clone.presence.geographic = [anchor];
+    return clone;
+  });
+  await overlap.page.evaluate(records => window.__commonworldInstallSyntheticRecordsForTest(records), synthetic);
+  await overlap.page.evaluate(() => window.__commonworldTestMap.jumpTo({ center: [10, 50], zoom: 10, bearing: 0, pitch: 0 }));
+  await overlap.page.waitForFunction(() => {
+    const map = window.__commonworldTestMap;
+    return !map.isMoving() && new Set(map.queryRenderedFeatures(map.project([10, 50]), { layers: ['commonworld-site-anchor-hit-targets'] }).map(feature => feature.properties.project_id)).size === 2;
+  });
+  const overlapPoint = await overlap.page.evaluate(() => {
+    const map = window.__commonworldTestMap;
+    const projected = map.project([10, 50]);
+    const rect = map.getCanvas().getBoundingClientRect();
+    return { x: rect.left + projected.x, y: rect.top + projected.y };
+  });
+  await overlap.page.mouse.click(overlapPoint.x, overlapPoint.y);
+  await overlap.page.locator('#map-project-choices[open]').waitFor();
+  assert(await overlap.page.locator('#map-project-choices button').count() === 3, 'dual presence: overlap must offer exactly two distinct Commons and cancel');
+  for (const record of synthetic) {
+    assert(await overlap.page.locator('#map-project-choices button').filter({ hasText: record.title }).count() === 1, 'dual presence: overlap option omitted or duplicated an identity');
+  }
+  await overlap.page.keyboard.press('Escape');
+  await overlap.page.locator('#map-project-choices').waitFor({ state: 'detached' });
+  await overlap.page.mouse.click(overlapPoint.x, overlapPoint.y);
+  await overlap.page.locator('#map-project-choices[open]').waitFor();
+  await overlap.page.locator('#map-project-choices button').filter({ hasText: leNid.title }).click();
+  await overlap.page.waitForFunction(title => document.querySelector('#focus-title')?.textContent === title, leNid.title);
+  assert(overlap.pageErrors.length === 0 && overlap.consoleErrors.length === 0, 'dual presence: overlapping selection generated browser errors');
+  await overlap.context.close();
+  results.push({ id: 'dual-presence-axes', verdict: 'PASS', publicFeatures: expectedDigitalProjection.publicFeatureCount, publicIdentities: expectedDigitalProjection.publicIdentityCount, digitalIdentities: expectedDigitalProjection.totalCount, unchangedMapUpdatesSkipped: true, overlappingIdentityChoice: true });
 }
 
 
@@ -3354,24 +3392,22 @@ async function androidGlobeUiScenario() {
   await run.page.waitForFunction(() => {
     const map = window.__commonworldTestMap;
     const stage = document.querySelector('.globe-stage');
-    return Boolean(map && !map.isMoving() && stage?.dataset.countryMapState === 'ready' && map.getLayer('commonworld-country-compositions-base'));
+    return Boolean(map && !map.isMoving() && stage?.dataset.countryMapState === 'ready' && map.getLayer('commonworld-country-navigation-hit'));
   });
   await run.page.waitForFunction(() => {
     const map = window.__commonworldTestMap;
-    if (!map || map.isMoving()) return false;
-    return map.queryRenderedFeatures(map.project([10.2, 51.1]), { layers: ['commonworld-country-compositions-base'] }).length > 0;
+    return Boolean(map && !map.isMoving() && map.queryRenderedFeatures(map.project([10.2, 51.1]), { layers: ['commonworld-country-navigation-hit'] }).length > 0);
   });
   const country = await run.page.evaluate(() => {
     const map = window.__commonworldTestMap;
-    const opacity = map.getPaintProperty('commonworld-country-compositions-base', 'fill-opacity');
-    const rendered = map.queryRenderedFeatures(map.project([10.2, 51.1]), { layers: ['commonworld-country-compositions-base'] }).length;
-    const sourceFeatures = map.querySourceFeatures('commonworld-country-compositions').length;
-    const diagnosticsFeatures = Number.parseInt(document.querySelector('.globe-stage')?.dataset.countryMapFeatures ?? '0', 10);
-    const visibility = map.getLayoutProperty('commonworld-country-compositions-base', 'visibility') ?? 'visible';
-    return { opacity, rendered, sourceFeatures, diagnosticsFeatures, visibility, zoom: map.getZoom() };
+    return {
+      opacity: map.getPaintProperty('commonworld-country-navigation-hit', 'fill-opacity'),
+      rendered: map.queryRenderedFeatures(map.project([10.2, 51.1]), { layers: ['commonworld-country-navigation-hit'] }).length,
+      paintedTerritory: map.getStyle().layers.some(layer => layer.id.includes('country-composition')),
+      siteLayer: Boolean(map.getLayer('commonworld-practice-anchors')),
+    };
   });
-  assert(JSON.stringify(country.opacity).includes('0.78'), scenarioId + ': overview country tint is not strong enough ' + JSON.stringify(country));
-  assert(country.diagnosticsFeatures > 0 && country.rendered > 0, scenarioId + ': country composition is not rendered at mobile globe overview ' + JSON.stringify(country));
+  assert(country.opacity === 0.001 && !country.paintedTerritory && country.rendered > 0 && country.siteLayer, scenarioId + ': mobile country navigation or truthful site layer missing ' + JSON.stringify(country));
   assert(run.pageErrors.length === 0, scenarioId + ': page errors: ' + run.pageErrors.join(' | '));
   await run.context.close();
 
@@ -4030,7 +4066,7 @@ async function syntheticCatalogueTruthScenario() {
         themes: ['communication', 'community-network'],
         actions: ['learn'],
         presence: {
-          geographic: [{ id: `place-${index}`, mode: 'exact', label: `Testort ${index}`, geometry: { type: 'Point', coordinates: [8 + (index % 100) / 1000, 50 + (index % 100) / 1000] } }],
+          geographic: [{ id: `place-${index}`, mode: 'exact', spatial_role: 'practice_site', geometry_status: 'site_anchor', label: `Testort ${index}`, geometry: { type: 'Point', coordinates: [8 + (index % 100) / 1000, 50 + (index % 100) / 1000] } }],
           digital: { available: true, reach: 'global', label: 'Synthetische digitale Präsenz' },
         },
         activity: { status: 'active' },

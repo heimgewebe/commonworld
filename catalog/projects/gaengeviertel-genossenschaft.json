@@ -30,7 +30,9 @@
         "source_ids": [
           "gaengeviertel-genossenschaft-home",
           "gaengeviertel-genossenschaft-map"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       }
     ],
     "digital": {

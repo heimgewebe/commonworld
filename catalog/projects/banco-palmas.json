@@ -32,7 +32,9 @@
         "source_ids": [
           "fortaleza-wikidata",
           "banco-palmas-about"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {
