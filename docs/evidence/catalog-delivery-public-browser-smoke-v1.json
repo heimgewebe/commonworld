@@ -244,15 +244,15 @@
         "representativePrimaryLabels": [
           {
             "text": "Knowledge, Learning and Culture · 15    LibriVox  MusicBrainz  Open Library  OpenRefine  Peer 2 Peer Unive…  Safecast",
-            "width": 370.14532470703125,
-            "height": 354.334716796875,
+            "width": 365.22674560546875,
+            "height": 349.1868896484375,
             "fontSize": 25.26,
             "visible": true
           },
           {
             "text": "Cooperation and Self-Organization · 7    Bologna Urban Com…  Enspiral  g0v  Green Coop  l’Asilo  National Communal…",
-            "width": 438.9923400878906,
-            "height": 404.08453369140625,
+            "width": 440.671630859375,
+            "height": 407.3631286621094,
             "fontSize": 25.26,
             "visible": true
           }
@@ -365,7 +365,7 @@
     {
       "id": "layer-journey-moveend-return",
       "verdict": "PASS",
-      "elapsedMs": 1814
+      "elapsedMs": 2350
     },
     {
       "id": "layer-journey-missing-moveend-fallback",
@@ -374,9 +374,9 @@
       "movementDiagnostics": [
         {
           "index": 0,
-          "geometryEvaluationDelta": 12,
+          "geometryEvaluationDelta": 11,
           "diagnosticPublishDelta": 3,
-          "sampledEvaluationCount": 11,
+          "sampledEvaluationCount": 10,
           "maxDiagnosticPublishes": 3
         },
         {
@@ -473,8 +473,8 @@
       "verdict": "PASS",
       "blockedCatalogRequests": 0,
       "observedCatalogRequests": [
-        "/releases/542b9e1ad7bb24c7cfa8/catalog/runtime/aggregate.v1.json",
-        "/releases/542b9e1ad7bb24c7cfa8/catalog/runtime/manifest.v1.json"
+        "/releases/423a4d0cdfd6bbd41b70/catalog/runtime/aggregate.v1.json",
+        "/releases/423a4d0cdfd6bbd41b70/catalog/runtime/manifest.v1.json"
       ]
     },
     {
@@ -532,7 +532,7 @@
     }
   ],
   "binding": {
-    "first_party_surface_sha256": "e7c04296063fd94fffd1e33cbe05faad06aa0d4dc089a54214dfe36e2bf69730",
+    "first_party_surface_sha256": "3d5f39a931cd06cf4f92bc9b553c4dc2406f482e027bc15868c1b998a572a9b8",
     "scenario_ids": [
       "startup-and-ring-orbits",
       "low-memory-map-cache-policy",

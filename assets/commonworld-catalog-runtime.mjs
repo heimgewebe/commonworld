@@ -483,6 +483,34 @@ function compactProjection(record) {
   };
 }
 
+// The bootstrap shadow uses the same typed fields as the detail validator.
+// Only the shadow comparison is order-insensitive for set-like collections;
+// the detail-to-shard integrity check below retains its exact array binding.
+function normalizedShadowProjection(projection) {
+  const sortedUnique = (values) => [...new Set(values)].sort();
+  const sortedRelationships = (values) => [...values].sort((left, right) =>
+    stableComparisonJson(left).localeCompare(stableComparisonJson(right)));
+  const presence = {
+    ...projection.presence,
+    geographic: sortedRelationships(projection.presence.geographic),
+  };
+  if ('non_geometric' in presence) presence.non_geometric = sortedRelationships(presence.non_geometric);
+  return {
+    ...projection,
+    themes: sortedUnique(projection.themes),
+    actions: sortedUnique(projection.actions),
+    languages: sortedUnique(projection.languages),
+    presence,
+  };
+}
+
+export function catalogShadowMatches(canonical, candidate, { compact = false } = {}) {
+  const expected = detailProjection(canonical, 'catalog bootstrap');
+  const actual = compact ? compactProjection(candidate) : detailProjection(candidate, 'catalog shadow detail');
+  return stableComparisonJson(normalizedShadowProjection(expected))
+    === stableComparisonJson(normalizedShadowProjection(actual));
+}
+
 function validateCatalogDetail(value, compactRecordValue) {
   const detail = assertObject(value, 'catalog detail');
   assertExactKeys(detail, DETAIL_RECORD_KEYS, 'catalog detail');

@@ -1,6 +1,6 @@
 import { PUBLIC_REGIONAL_CONTEXTS } from './commonworld-regional-contexts.mjs?v=08b88be317db';
 import { BOOTSTRAP_RECORDS } from './commonworld-bootstrap-catalog.mjs?v=db7d45adf63b';
-import { createCatalogLoadCache, loadCatalogAggregate, loadCatalogDetail, loadCatalogShard, shardKeyForIdentity } from './commonworld-catalog-runtime.mjs?v=0ceede22eec6';
+import { catalogShadowMatches, createCatalogLoadCache, loadCatalogAggregate, loadCatalogDetail, loadCatalogShard, shardKeyForIdentity } from './commonworld-catalog-runtime.mjs?v=05ef1d09d3d6';
 import { actionLabel, documentDirection, documentLocale, localizeCatalogRecords, text as i18nText, themeLabel, wave1LocalePackReady } from './commonworld-i18n.mjs?v=d14c432688c5';
 import {
   COMMONS_TYPE_COLOR_TOKENS,
@@ -705,59 +705,6 @@ function bootstrapRecords() {
   return localized.records;
 }
 
-function sortedUniqueStrings(values) {
-  return [...new Set(Array.isArray(values) ? values : [])].sort();
-}
-
-function canonicalComparisonValue(value) {
-  if (Array.isArray(value)) return value.map(canonicalComparisonValue);
-  if (!value || typeof value !== 'object') return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalComparisonValue(value[key])]));
-}
-
-function stableComparisonJson(value) {
-  return JSON.stringify(canonicalComparisonValue(value));
-}
-
-function normalizedCompactGeographic(locations) {
-  return (Array.isArray(locations) ? locations : [])
-    .filter((location) => location?.mode !== 'hidden' && location?.geometry)
-    .map((location) => ({ mode: location.mode, geometry: location.geometry }))
-    .sort((left, right) => stableComparisonJson(left).localeCompare(stableComparisonJson(right)));
-}
-
-function compactProjectionFromCanonical(record) {
-  return {
-    id: record.id,
-    title: record.title,
-    themes: sortedUniqueStrings(record.themes),
-    actions: sortedUniqueStrings(record.actions),
-    languages: sortedUniqueStrings(record.languages?.codes),
-    access: record.access?.type ?? null,
-    presence: {
-      geographic: normalizedCompactGeographic(record.presence?.geographic),
-      digital: record.presence?.digital?.available === true,
-    },
-    activity: record.activity?.status ?? 'unknown',
-  };
-}
-
-function normalizedCompactShardRecord(record) {
-  return {
-    id: record.id,
-    title: record.title,
-    themes: sortedUniqueStrings(record.themes),
-    actions: sortedUniqueStrings(record.actions),
-    languages: sortedUniqueStrings(record.languages),
-    access: record.access ?? null,
-    presence: {
-      geographic: normalizedCompactGeographic(record.presence?.geographic),
-      digital: record.presence?.digital === true,
-    },
-    activity: record.activity ?? 'unknown',
-  };
-}
-
 function setCatalogRecordShadowState(state, { identifier = null, key = null } = {}) {
   setDatasetIfChanged(elements.stage, 'catalogRecordShadow', state);
   if (identifier) setDatasetIfChanged(elements.stage, 'catalogRecordShadowId', identifier);
@@ -908,7 +855,7 @@ async function observeCatalogRecordShadow(identifier = runtime.state.project, { 
     const canonical = runtime.canonicalRecordsById.get(identifier);
     const compactParity = matches.length === 1
       && canonical
-      && stableComparisonJson(normalizedCompactShardRecord(matches[0])) === stableComparisonJson(compactProjectionFromCanonical(canonical));
+      && catalogShadowMatches(canonical, matches[0], { compact: true });
     if (!compactParity) {
       setCatalogRecordShadowState('mismatch', { identifier, key });
       setCatalogDetailShadowState('mismatch', { identifier, key });
@@ -925,8 +872,7 @@ async function observeCatalogRecordShadow(identifier = runtime.state.project, { 
     if (observation !== runtime.catalogRecordShadowGeneration || runtime.state.project !== identifier) return;
     const detailParity = detail.identity === identifier
       && canonical
-      && stableComparisonJson(compactProjectionFromCanonical(detail.record))
-        === stableComparisonJson(compactProjectionFromCanonical(canonical));
+      && catalogShadowMatches(canonical, detail.record);
     if (detailParity) {
       runtime.catalogDetailRecordsById.set(identifier, {
         generation: runtime.catalogPlatform.manifest.generation,
