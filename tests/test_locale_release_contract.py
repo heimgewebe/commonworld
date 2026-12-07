@@ -87,6 +87,35 @@ class LocaleReleaseContractTests(unittest.TestCase):
         entry = self.contract["locale_registry"]["es"]
         evidence = json.loads((ROOT / entry["release_evidence"]["path"]).read_text())
         receipt = json.loads((ROOT / evidence["evidence_receipts"]["independent_language_review"]["source"]).read_text())
+        # Verify the latest reviewed map-choice delta before reconstructing
+        # the previous spatial review. No historical receipt is relabelled.
+        map_binding = receipt["map_choice_delta_review"]
+        map_source = ROOT / map_binding["source"]
+        self.assertEqual(hashlib.sha256(map_source.read_bytes()).hexdigest(), map_binding["sha256"])
+        map_delta = json.loads(map_source.read_text(encoding="utf-8"))
+        self.assertEqual(map_delta["source_pack_sha256"], current_digest)
+        self.assertEqual(map_delta["reviewed_source_pack_sha256"], reviewed_digest)
+        self.assertEqual(map_binding["source_pack_sha256"], current_digest)
+        self.assertEqual(map_binding["reviewed_source_pack_sha256"], reviewed_digest)
+        self.assertEqual(map_delta["added_keys"], ["map_project_choices_title", "map_project_choices_close"])
+        expected_verdicts = {locale: "PASS" for locale in ("en", "de", *pack["locales"])}
+        self.assertEqual(map_delta["review"]["locale_verdicts"], expected_verdicts)
+        self.assertEqual(map_binding["verdicts"], expected_verdicts)
+        self.assertEqual(map_delta["review"]["blocking_findings"], [])
+        self.assertTrue(map_delta["controller_recomputed_pack_digests"])
+        for payload in pack["locales"].values():
+            for key in map_delta["added_keys"]:
+                self.assertTrue(payload["ui"][key].strip())
+                self.assertNotIn(key, payload["static"])
+                del payload["ui"][key]
+        current_digest = hashlib.sha256(
+            (json.dumps(pack, ensure_ascii=False, indent=2) + "\n").encode()
+        ).hexdigest()
+        reviewed_digest = hashlib.sha256(normalized_review_source_bytes(pack)).hexdigest()
+        self.assertEqual(current_digest, map_delta["baseline_source_pack_sha256"])
+        self.assertEqual(current_digest, map_binding["baseline_source_pack_sha256"])
+        self.assertEqual(reviewed_digest, map_delta["baseline_reviewed_source_pack_sha256"])
+
         binding = receipt["spatial_delta_review"]
         source = ROOT / binding["source"]
         self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), binding["sha256"])

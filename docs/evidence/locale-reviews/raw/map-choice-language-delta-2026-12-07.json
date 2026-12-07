@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "commonworld.ui_locale_map_choice_delta_review",
+  "baseline_git_head": "8f70b2c78640bffbfad77ad31cc49929231af282",
+  "baseline_source_pack_sha256": "d243d6d1f6e16522eca3e08242e1c1673f665021279c65bb1d2f1599bf7e081c",
+  "baseline_reviewed_source_pack_sha256": "fe38f5a9998cf7d867dff1cef673d2f6f1a6a53dfbf792eed31e7020234d693f",
+  "source_pack_sha256": "f55df10f0ae58c54f56142c8ede9654f06f30e006fd9cf330bcfaadc801f87d2",
+  "reviewed_source_pack_sha256": "7584f2349c8b09717cd0851babefb6866a9e76f7c300d6fc32332d65a57c92c9",
+  "added_keys": [
+    "map_project_choices_title",
+    "map_project_choices_close"
+  ],
+  "job_evidence": {
+    "job_id": "571e718a4b19",
+    "stdout_sha256": "5b42f4c98ad84eb3cdcfde2e1968250a0b2f501752d4915e34736d7287bb7a9d",
+    "finalization_payload_sha256": "7b4309ae2f38c7437e81c2bbfc3f32131d9def3caef7265c99e45265cf082c8e",
+    "argv_sha256": "c09bfd033f1cea57fa27d120c74c02f43bba2667f75e7efcc9d138d7524005f0"
+  },
+  "review": {
+    "source_pack_sha256": "f55df10f0ae58c54f56142c8ede9654f06f30e006fd9cf330bcfaadc801f87d2",
+    "reviewed_source_pack_sha256": "7584f2349c8b09717cd0851babefb6866a9e76f7c300d6fc32332d65a57c92c9",
+    "reviewer": "claude-opus-5-5 (independent model-assisted language reviewer, distinct from the ChatGPT writer)",
+    "scope": "Two strings per locale: the title of the modal that lists several Commons at one clicked map point, and the Close button that dismisses the modal without making a selection. The orientation tooltip was not re-reviewed.",
+    "locale_verdicts": {
+      "en": "PASS",
+      "de": "PASS",
+      "es": "PASS",
+      "fr": "PASS",
+      "pt-BR": "PASS",
+      "ar": "PASS",
+      "zh-Hans": "PASS",
+      "hi": "PASS"
+    },
+    "findings": [
+      {
+        "locale": "de",
+        "severity": "info",
+        "string": "Commons an dieser Stelle",
+        "note": "'an dieser Stelle' is correct and idiomatic for a point on a map. 'an diesem Ort' would match the other locales' 'location' sense more literally, but no change is needed.",
+        "replacement": null
+      },
+      {
+        "locale": "pt-BR",
+        "severity": "info",
+        "string": "Comuns neste local",
+        "note": "The grammar is correct and the title matches the count term '4 Comuns'. Using 'Comuns' as a standalone noun is less common than 'bens comuns'. It is an existing terminology choice and is not reopened here.",
+        "replacement": null
+      },
+      {
+        "locale": "zh-Hans",
+        "severity": "info",
+        "string": "此处的 Commons",
+        "note": "The Latin term 'Commons' with a space before it follows common Han–Latin spacing practice and matches '4 Commons'. There is no ordering or line-break risk in a modal title.",
+        "replacement": null
+      },
+      {
+        "locale": "ar",
+        "severity": "info",
+        "string": "المشاعات في هذا الموقع / إغلاق",
+        "note": "Both strings are fully Arabic-script. There are no Latin or numeric runs, so there is no bidi or mixed-script risk. 'المشاعات' matches the count term '4 من المشاعات'. The UI must still set dir=rtl on the modal, which a string review cannot check.",
+        "replacement": null
+      }
+    ],
+    "blocking_findings": [],
+    "consistency_check": {
+      "count_terminology": "In every locale the noun in the title is the same as the noun in the existing count string: Commons (en/de/es/zh-Hans), Communs (fr), Comuns (pt-BR), المشاعات (ar), कॉमन्स (hi).",
+      "close_button": "Each locale uses its standard dismiss verb: Close / Schließen / Cerrar / Fermer / Fechar / إغلاق / 关闭 / बंद करें. None of them implies selecting or confirming anything."
+    },
+    "limitations": [
+      "This is a model-assisted review only. No native speaker or human approved these strings, and this review is not a release approval.",
+      "Only the strings and context given in the request were reviewed. No files, locale bundles, rendered UI or the pack bytes were inspected, and neither SHA-256 hash was verified independently.",
+      "Rendering behaviour was not observed in a browser: truncation, font fallback for Devanagari and Arabic, RTL layout and the dir attribute.",
+      "The orientation tooltip was not re-reviewed, as instructed.",
+      "Whether 'Comuns' (pt-BR) and the untranslated 'Commons' (es/de/zh-Hans) are the right terms was taken as already decided and was not reopened."
+    ]
+  },
+  "controller_recomputed_pack_digests": true,
+  "does_not_establish": [
+    "native_or_human_approval",
+    "physical_device_acceptance",
+    "production_acceptance",
+    "full_release_review"
+  ]
+}

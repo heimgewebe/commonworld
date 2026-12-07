@@ -28,7 +28,7 @@ import {
   sphereOpacityForGlobeRatio,
   visibleDigitalNodes,
 } from '../assets/commonworld-core.mjs';
-import { localizeCatalogRecords, wave1LocalePackReady } from '../assets/commonworld-i18n.mjs';
+import { localizeCatalogRecords, text as localeText, wave1LocalePackReady } from '../assets/commonworld-i18n.mjs';
 import { RELEASED_LOCALES } from '../assets/commonworld-locale-registry.mjs';
 
 await wave1LocalePackReady;
@@ -4950,8 +4950,78 @@ html { font-size: ${profile.fontScale}% !important; }
   }
 }
 
+async function mapChoiceLocaleScenario() {
+  const scenarioId = 'localized-map-project-choices';
+  const observed = [];
+  const records = await Promise.all(['gaengeviertel-genossenschaft', 'cltb-le-nid', 'foodsharing'].map(async id =>
+    JSON.parse(await readFile(path.join(ROOT, 'catalog/projects', id + '.json'), 'utf8'))));
+  const synthetic = records.slice(0, 2).map(record => {
+    const clone = structuredClone(record);
+    const anchor = structuredClone(clone.presence.geographic.find(location =>
+      location.spatial_role === 'practice_site' && location.geometry_status === 'site_anchor' && location.geometry?.type === 'Point'));
+    anchor.geometry.coordinates = [10, 50];
+    clone.presence.geographic = [anchor];
+    return clone;
+  });
+  // foodsharing's orientation-only geometry is real; only the coincident
+  // practice anchors are synthetic. Neither enters the published catalog.
+  synthetic.push(records[2]);
+  for (const locale of RELEASED_LOCALES) {
+    const run = await newPage({ languages: [locale] });
+    try {
+      process.stdout.write(JSON.stringify({ state: 'RUNNING', scenario: scenarioId, locale }) + '\n');
+      const page = run.page;
+      const url = locale === 'en' ? baseUrl : baseUrl + '/' + locale + '.html';
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('html.runtime-ready');
+      assert(await page.locator('html').getAttribute('lang') === locale, scenarioId + ': wrong UI locale ' + locale);
+      await page.waitForFunction(() => window.__commonworldTestMap?.getLayer('commonworld-site-anchor-hit-targets'));
+      await page.evaluate(values => window.__commonworldInstallSyntheticRecordsForTest(values), synthetic);
+      await page.evaluate(() => window.__commonworldTestMap.jumpTo({ center: [6.959974, 50.938361], zoom: 4.2, bearing: 0, pitch: 0 }));
+      const tooltip = page.locator('.regional-reference-label[data-regional-project-id="foodsharing"][data-reference-kind="organization_site"]');
+      await tooltip.waitFor({ state: 'visible' });
+      const expectedTooltip = localeText(locale, 'spatial_orientation_only', 'Orientierungsanker, kein belegter Standort');
+      assert(await tooltip.getAttribute('title') === expectedTooltip, scenarioId + ': incorrect orientation tooltip ' + locale);
+      await page.evaluate(() => window.__commonworldTestMap.jumpTo({ center: [10, 50], zoom: 10, bearing: 0, pitch: 0 }));
+      await page.waitForFunction(() => {
+        const map = window.__commonworldTestMap;
+        return !map.isMoving() && new Set(map.queryRenderedFeatures(map.project([10, 50]), { layers: ['commonworld-site-anchor-hit-targets'] }).map(feature => feature.properties.project_id)).size === 2;
+      });
+      const point = await page.evaluate(() => {
+        const map = window.__commonworldTestMap;
+        const projected = map.project([10, 50]);
+        const rect = map.getCanvas().getBoundingClientRect();
+        return { x: rect.left + projected.x, y: rect.top + projected.y };
+      });
+      await page.mouse.click(point.x, point.y);
+      const dialog = page.locator('#map-project-choices[open]');
+      await dialog.waitFor();
+      const title = localeText(locale, 'map_project_choices_title', 'Commons an dieser Stelle');
+      const close = localeText(locale, 'map_project_choices_close', 'Schließen');
+      assert(await dialog.getByRole('heading', { name: title, exact: true }).count() === 1, scenarioId + ': wrong dialog title ' + locale);
+      assert(await dialog.getByRole('button').count() === 3, scenarioId + ': wrong option count ' + locale);
+      assert(await dialog.evaluate(node => getComputedStyle(node).direction) === (locale === 'ar' ? 'rtl' : 'ltr'), scenarioId + ': incorrect dialog direction ' + locale);
+      await dialog.getByRole('button', { name: close, exact: true }).click();
+      await page.locator('#map-project-choices').waitFor({ state: 'detached' });
+      assert(await page.evaluate(() => document.activeElement === window.__commonworldTestMap.getCanvas()), scenarioId + ': focus not restored after close ' + locale);
+      await page.mouse.click(point.x, point.y);
+      await dialog.waitFor();
+      await page.keyboard.press('Escape');
+      await page.locator('#map-project-choices').waitFor({ state: 'detached' });
+      assert(run.pageErrors.length === 0 && run.consoleErrors.length === 0, scenarioId + ': browser errors ' + locale + ': ' + [...run.pageErrors, ...run.consoleErrors].join(' | '));
+      observed.push({ locale, title, close, orientationTooltip: expectedTooltip, direction: locale === 'ar' ? 'rtl' : 'ltr', focusRestored: true, escapeCloses: true });
+    } finally {
+      await run.context.close();
+    }
+  }
+  results.push({ id: scenarioId, verdict: 'PASS', locales: observed });
+}
+
 let scenarioFailure = null;
 try {
+  if (process.argv.includes('--map-choice-locales-only')) {
+    await mapChoiceLocaleScenario();
+  } else {
   await startupAndRingOrbitScenario();
   await lowMemoryMapCachePolicyScenario();
   await syntheticCrossRingCollisionAccessibilityScenario();
@@ -4990,6 +5060,8 @@ try {
   await postRenderFailurePreservesFallbackScenario();
   await providerFailureScenario();
   await methodScenario();
+  await mapChoiceLocaleScenario();
+  }
 } catch (error) {
   scenarioFailure = error;
 } finally {

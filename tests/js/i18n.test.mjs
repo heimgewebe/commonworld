@@ -267,3 +267,28 @@ test('German catalog search also accepts English translation aliases without hid
   assert.equal(index.search({ query: 'free operating system', all: true })[0]?.id, 'debian');
   assert.ok([...localized.searchAliasesById.values()].every((value) => !value.toLowerCase().includes('private home router')));
 });
+
+test('map overlap dialog and orientation anchor labels are localized in every released UI locale', () => {
+  const expected = {
+    en: ['Commons at this location', 'Close'],
+    de: ['Commons an dieser Stelle', 'Schließen'],
+    es: ['Commons en este lugar', 'Cerrar'],
+    fr: ['Communs à cet endroit', 'Fermer'],
+    'pt-BR': ['Comuns neste local', 'Fechar'],
+    ar: ['المشاعات في هذا الموقع', 'إغلاق'],
+    'zh-Hans': ['此处的 Commons', '关闭'],
+    hi: ['इस स्थान पर कॉमन्स', 'बंद करें'],
+  };
+  assert.deepEqual(new Set(Object.keys(expected)), new Set(RELEASED_LOCALES));
+  const app = readFileSync(new URL('../../assets/commonworld-app.js', import.meta.url), 'utf8');
+  assert.match(app, /button\.title = t\('spatial_orientation_only',/u);
+  assert.match(app, /title\.textContent = t\('map_project_choices_title',/u);
+  assert.match(app, /cancel\.textContent = t\('map_project_choices_close',/u);
+  for (const locale of RELEASED_LOCALES) {
+    assert.equal(text(locale, 'map_project_choices_title', 'Commons an dieser Stelle'), expected[locale][0], locale);
+    assert.equal(text(locale, 'map_project_choices_close', 'Schließen'), expected[locale][1], locale);
+    const orientation = text(locale, 'spatial_orientation_only', 'Orientierungsanker, kein belegter Standort');
+    assert.ok(orientation && !orientation.startsWith('[missing:'), locale);
+    if (locale !== 'en') assert.notEqual(orientation, text('en', 'spatial_orientation_only', ''), locale);
+  }
+});

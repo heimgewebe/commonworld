@@ -1,7 +1,7 @@
 import { PUBLIC_REGIONAL_CONTEXTS } from './commonworld-regional-contexts.mjs?v=08b88be317db';
 import { BOOTSTRAP_RECORDS } from './commonworld-bootstrap-catalog.mjs?v=db7d45adf63b';
 import { catalogShadowMatches, createCatalogLoadCache, loadCatalogAggregate, loadCatalogDetail, loadCatalogShard, shardKeyForIdentity } from './commonworld-catalog-runtime.mjs?v=05ef1d09d3d6';
-import { actionLabel, documentDirection, documentLocale, localizeCatalogRecords, text as i18nText, themeLabel, wave1LocalePackReady } from './commonworld-i18n.mjs?v=d14c432688c5';
+import { actionLabel, documentDirection, documentLocale, localizeCatalogRecords, text as i18nText, themeLabel, wave1LocalePackReady } from './commonworld-i18n.mjs?v=553d390f1045';
 import {
   COMMONS_TYPE_COLOR_TOKENS,
   COMMONS_TYPE_VALUES,
@@ -68,7 +68,7 @@ import {
   sortRecords,
   stateFromSearch,
   visibleDigitalNodes,
-} from './commonworld-core.mjs?v=e23e1ce1c912';
+} from './commonworld-core.mjs?v=4d9c06ca15f2';
 
 const LOCALE = documentLocale();
 const DOCUMENT_DIRECTION = documentDirection(LOCALE);
@@ -211,7 +211,7 @@ function updateRegionalContextLabels(records = visibleRecords()) {
           title.textContent = record.title;
           applyTitleLanguage(title, record);
           button.append(caption, title);
-          button.title = locale === 'de' ? 'Orientierungsanker, kein belegter Commons-Standort' : 'Orientation anchor, not a verified Commons site';
+          button.title = t('spatial_orientation_only', 'Orientierungsanker, kein belegter Standort');
           button.addEventListener('click', event => {
             event.stopPropagation();
             selectProject(record.id, { trigger: button });
@@ -4199,7 +4199,7 @@ function chooseMapProject(ids) {
   dialog.className = 'map-project-choices';
   const title = document.createElement('h3');
   title.id = 'map-project-choices-title';
-  title.textContent = LOCALE === 'de' ? 'Commons an dieser Stelle' : 'Commons at this position';
+  title.textContent = t('map_project_choices_title', 'Commons an dieser Stelle');
   dialog.setAttribute('aria-labelledby', title.id);
   dialog.append(title);
   let selected = false;
@@ -4219,7 +4219,7 @@ function chooseMapProject(ids) {
   const cancel = document.createElement('button');
   cancel.type = 'button';
   cancel.className = 'quiet-button';
-  cancel.textContent = LOCALE === 'de' ? 'Schließen' : 'Close';
+  cancel.textContent = t('map_project_choices_close', 'Schließen');
   cancel.addEventListener('click', () => dialog.close());
   dialog.append(cancel);
   dialog.addEventListener('close', () => {

@@ -244,15 +244,15 @@
         "representativePrimaryLabels": [
           {
             "text": "Knowledge, Learning and Culture · 15    LibriVox  MusicBrainz  Open Library  OpenRefine  Peer 2 Peer Unive…  Safecast",
-            "width": 365.22674560546875,
-            "height": 349.1868896484375,
+            "width": 369.168212890625,
+            "height": 353.3114929199219,
             "fontSize": 25.26,
             "visible": true
           },
           {
             "text": "Cooperation and Self-Organization · 7    Bologna Urban Com…  Enspiral  g0v  Green Coop  l’Asilo  National Communal…",
-            "width": 440.671630859375,
-            "height": 407.3631286621094,
+            "width": 439.3376159667969,
+            "height": 404.74871826171875,
             "fontSize": 25.26,
             "visible": true
           }
@@ -365,7 +365,7 @@
     {
       "id": "layer-journey-moveend-return",
       "verdict": "PASS",
-      "elapsedMs": 2350
+      "elapsedMs": 1825
     },
     {
       "id": "layer-journey-missing-moveend-fallback",
@@ -374,9 +374,9 @@
       "movementDiagnostics": [
         {
           "index": 0,
-          "geometryEvaluationDelta": 11,
+          "geometryEvaluationDelta": 10,
           "diagnosticPublishDelta": 3,
-          "sampledEvaluationCount": 10,
+          "sampledEvaluationCount": 9,
           "maxDiagnosticPublishes": 3
         },
         {
@@ -473,8 +473,8 @@
       "verdict": "PASS",
       "blockedCatalogRequests": 0,
       "observedCatalogRequests": [
-        "/releases/423a4d0cdfd6bbd41b70/catalog/runtime/aggregate.v1.json",
-        "/releases/423a4d0cdfd6bbd41b70/catalog/runtime/manifest.v1.json"
+        "/releases/be2bd91a6b4654e4001f/catalog/runtime/aggregate.v1.json",
+        "/releases/be2bd91a6b4654e4001f/catalog/runtime/manifest.v1.json"
       ]
     },
     {
@@ -529,10 +529,88 @@
     {
       "id": "method-mobile-text-200",
       "verdict": "PASS"
+    },
+    {
+      "id": "localized-map-project-choices",
+      "verdict": "PASS",
+      "locales": [
+        {
+          "locale": "en",
+          "title": "Commons at this location",
+          "close": "Close",
+          "orientationTooltip": "Orientation anchor, not a verified site",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "de",
+          "title": "Commons an dieser Stelle",
+          "close": "Schließen",
+          "orientationTooltip": "Orientierungsanker, kein belegter Standort",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "es",
+          "title": "Commons en este lugar",
+          "close": "Cerrar",
+          "orientationTooltip": "Referencia orientativa, no un lugar verificado",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "fr",
+          "title": "Communs à cet endroit",
+          "close": "Fermer",
+          "orientationTooltip": "Repère d’orientation, pas un lieu vérifié",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "pt-BR",
+          "title": "Comuns neste local",
+          "close": "Fechar",
+          "orientationTooltip": "Referência de orientação, não um local verificado",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "ar",
+          "title": "المشاعات في هذا الموقع",
+          "close": "إغلاق",
+          "orientationTooltip": "مرجع استرشادي لا يمثل موقعًا موثقًا",
+          "direction": "rtl",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "zh-Hans",
+          "title": "此处的 Commons",
+          "close": "关闭",
+          "orientationTooltip": "定位参考点，并非经核实的地点",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "hi",
+          "title": "इस स्थान पर कॉमन्स",
+          "close": "बंद करें",
+          "orientationTooltip": "दिशा-बोध हेतु संदर्भ बिंदु, सत्यापित स्थल नहीं",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        }
+      ]
     }
   ],
   "binding": {
-    "first_party_surface_sha256": "3d5f39a931cd06cf4f92bc9b553c4dc2406f482e027bc15868c1b998a572a9b8",
+    "first_party_surface_sha256": "732357eae8899c3d0245465d5413e900e14fbaf3269fdc5bb7ebf411f09d220f",
     "scenario_ids": [
       "startup-and-ring-orbits",
       "low-memory-map-cache-policy",
@@ -573,9 +651,10 @@
       "provider-failure",
       "method-desktop",
       "method-mobile",
-      "method-mobile-text-200"
+      "method-mobile-text-200",
+      "localized-map-project-choices"
     ],
-    "smoke_script_sha256": "9e8ae3ee42c899132345b1987481ceffbe0499113444c2fdfa47f969b492a2e6",
+    "smoke_script_sha256": "9b4389fd064d300441e2c30b6eb82c163685838d9f89672596da7be410d0ee4a",
     "smoke_runner_sha256": "522b99b70b1d0064b1d0a31a3a67fdc9a2e73b7408f37d1a4bb303bc360b7556",
     "smoke_plan_sha256": "8a068c3b573eb2ab95ed7c3f8477f607cba6de9353ab5250ba9abc09345b23a7"
   }

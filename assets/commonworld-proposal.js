@@ -10,7 +10,7 @@ let wave1RuntimeFallbackToEnglish = false;
 if (WAVE1_LOCALES.includes(ACTIVE_LOCALE)) {
   let timeoutId = null;
   try {
-    const importPromise = import('./commonworld-wave1-locales.mjs?v=3d8fede2432f');
+    const importPromise = import('./commonworld-wave1-locales.mjs?v=d030474ab7d9');
     const { WAVE1_LOCALE_PACKS } = await Promise.race([
       importPromise,
       new Promise((_, reject) => {

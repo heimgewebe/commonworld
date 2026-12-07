@@ -42,7 +42,7 @@ export function shouldLoadWave1LocalePack(locale, isNodeRuntime = nodeRuntime) {
 export const WAVE1_LOCALE_PACK_TIMEOUT_MS = 2_500;
 
 export async function loadWave1LocalePacks({
-  importer = () => import('./commonworld-wave1-locales.mjs?v=3d8fede2432f'),
+  importer = () => import('./commonworld-wave1-locales.mjs?v=d030474ab7d9'),
   timeoutMs = nodeRuntime ? 0 : WAVE1_LOCALE_PACK_TIMEOUT_MS,
 } = {}) {
   const importPromise = Promise.resolve().then(importer);
@@ -131,6 +131,8 @@ const UI_EN = Object.freeze({
   open_project: 'Open {title}',
   show_project_details: 'Show details for {title}',
   show_project_details_short: 'Show project details',
+  map_project_choices_title: 'Commons at this location',
+  map_project_choices_close: 'Close',
   open_project_short: 'Open project',
   project_preview: 'Preview of {title}',
   project_selected: '{title} selected',

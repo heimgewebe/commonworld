@@ -9,10 +9,10 @@
       "unmerged_path_count": 36
     }
   },
-  "current_release_id": "423a4d0cdfd6bbd41b70",
+  "current_release_id": "be2bd91a6b4654e4001f",
   "delivery_evidence": {
-    "docs/evidence/catalog-delivery-benchmark-v1.json": "fbd0f194ba3f39a346e5b2b326700ff71a9c8e132c0f85576c5192353014b341",
-    "docs/evidence/catalog-delivery-public-browser-smoke-v1.json": "07cc7f5585cb3f59d74ce37bbdc36f7e4b231b97971fb6ec21f60c12145be10e"
+    "docs/evidence/catalog-delivery-benchmark-v1.json": "ffa7e538d2187ca3a6f113b02c6b7204348e7a57df5b3bc8ea0aa54b99a259fe",
+    "docs/evidence/catalog-delivery-public-browser-smoke-v1.json": "8269f6d6feaa026e51b0acb10e2a260ebedeef886f13687060857a1a214c184f"
   },
   "freshness_model": "digest-defined-proposed-head-scope",
   "kind": "commonworld.release_snapshot_lifecycle_evidence",

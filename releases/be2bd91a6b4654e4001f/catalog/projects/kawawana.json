@@ -1,0 +1,101 @@
+{
+  "schema_version": 4,
+  "id": "kawawana",
+  "title": "Kawawana",
+  "summary": "Die Fischervereinigung APCRM und Bewohner aus acht Dörfern der Zentral-Casamance schützen lokale Fischbestände durch farbcodierte Nutzungszonen, Fangbeschränkungen, Überwachung und Patrouillen unter 2010 übertragenen Küstenverwaltungsrechten.",
+  "themes": [
+    "marine-conservation",
+    "fisheries",
+    "biodiversity",
+    "mangroves",
+    "commons-governance"
+  ],
+  "actions": [
+    "learn"
+  ],
+  "presence": {
+    "geographic": [
+      {
+        "id": "kawawana-central-casamance",
+        "mode": "approximate",
+        "label": "Zentral-Casamance, Senegal — grober Regionalanker",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -15.9,
+            12.6
+          ]
+        },
+        "uncertainty_meters_min": 120000,
+        "privacy_note": "Der Punkt bezeichnet nur die öffentlich genannte Zentral-Casamance und keine Dörfer, Bolongs, Fanggründe, Patrouillenwege oder Zonengrenzen.",
+        "source_ids": [
+          "kawawana-icca-registry"
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
+      }
+    ],
+    "digital": {
+      "available": false,
+      "source_ids": [
+        "kawawana-icca-registry"
+      ]
+    }
+  },
+  "activity": {
+    "status": "unknown",
+    "observed_at": "2026-12-07",
+    "source_ids": [
+      "kawawana-icca-registry",
+      "kawawana-blue-parks-2026"
+    ],
+    "note": "Die institutionelle Commons-Basis wird beibehalten, nicht aber ein aktuell verifizierter Betriebszustand. Die Blue-Park-Auszeichnung ersetzt keine Vor-Ort-Kontrolle oder Karte sensibler Zonen."
+  },
+  "provenance": {
+    "sources": [
+      {
+        "id": "kawawana-icca-registry",
+        "type": "public-registry",
+        "label": "ICCA Registry – Kawawana, Senegal",
+        "url": "https://www.iccaregistry.org/en/explore/Senegal/kawawana",
+        "retrieved_at": "2026-09-05",
+        "note": "Öffentlicher, von den Hütern des Gebiets gespeister und peer-reviewter Registerfall zu APCRM, acht Dörfern, übertragenen Küstenverwaltungsrechten, Nutzungszonen, Fangregeln, Monitoring und Patrouillen; der Falltext stammt ursprünglich aus 2012."
+      },
+      {
+        "id": "kawawana-blue-parks-2026",
+        "type": "official-source",
+        "label": "Marine Conservation Institute – Kawawana Blue Park Silver Award 2026",
+        "url": "https://marine-conservation.org/blueparks/awardees/kawawana/",
+        "retrieved_at": "2026-10-29",
+        "note": "Primärquelle der auszeichnenden Organisation: Blue Park Silver Award 2026 für Kawawana, gemeinschaftliche Verwaltung durch die Fischervereinigung von Mangagoulack und Erweiterung des Schutzgebiets im Mai 2025. Die Auszeichnung ist ein datierter Beleg für anerkanntes Management 2026, nicht für tägliche Betriebsbereitschaft."
+      }
+    ],
+    "uncertainty_note": "Commonworld veröffentlicht keine Zonengeometrie oder lokale Ressourcenorte; die Koordinate ist nur ein grober Regionalanker."
+  },
+  "curation": {
+    "state": "listed",
+    "catalogued_at": "2026-08-04",
+    "reviewed_by": "Commonworld editorial review",
+    "reviewed_at": "2026-12-07",
+    "next_review_at": "2027-01-07",
+    "notes": "Modellgestützte Quellenprüfung 07.12.2026: Die institutionelle Commons-Basis wird beibehalten, nicht aber ein aktuell verifizierter Betriebszustand. Die Blue-Park-Auszeichnung ersetzt keine Vor-Ort-Kontrolle oder Karte sensibler Zonen. Wiedervorlage 2027-01-07. Aktueller Betriebszustand nicht zeitnah verifiziert."
+  },
+  "links": [
+    {
+      "type": "homepage",
+      "label": "Kawawana im ICCA-Register",
+      "url": "https://www.iccaregistry.org/en/explore/Senegal/kawawana"
+    },
+    {
+      "type": "learn",
+      "label": "Kawawanas Regeln und Verwaltung kennenlernen",
+      "url": "https://www.iccaregistry.org/en/explore/Senegal/kawawana",
+      "source_ids": [
+        "kawawana-icca-registry"
+      ]
+    }
+  ],
+  "handoff": {
+    "enabled": false
+  }
+}
