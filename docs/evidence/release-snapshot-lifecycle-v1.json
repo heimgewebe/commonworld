@@ -9,10 +9,10 @@
       "unmerged_path_count": 36
     }
   },
-  "current_release_id": "be2bd91a6b4654e4001f",
+  "current_release_id": "dad30e0d534227151fff",
   "delivery_evidence": {
-    "docs/evidence/catalog-delivery-benchmark-v1.json": "ffa7e538d2187ca3a6f113b02c6b7204348e7a57df5b3bc8ea0aa54b99a259fe",
-    "docs/evidence/catalog-delivery-public-browser-smoke-v1.json": "8269f6d6feaa026e51b0acb10e2a260ebedeef886f13687060857a1a214c184f"
+    "docs/evidence/catalog-delivery-benchmark-v1.json": "0c3448f2af79f2a8bf21e6f2e0758da3a64309415553eb0c9f33c4496b026ce8",
+    "docs/evidence/catalog-delivery-public-browser-smoke-v1.json": "0c7a4337a127fafcc9cdc79c0bc54caf7e001da12a32dd88d1771466413e7ff6"
   },
   "freshness_model": "digest-defined-proposed-head-scope",
   "kind": "commonworld.release_snapshot_lifecycle_evidence",
@@ -24,14 +24,14 @@
     "scripts/build_page_release_manifest.py": "173848a0794cafae03dd58c6d26f2b632f97ff7c76fa514b5d2e7d226d4e98ee",
     "scripts/measure_release_snapshot_lifecycle.py": "e57826aa7fe7c0999c15608d8a316d1c030f343b81ec646819728dbb0cba5277",
     "scripts/public_cache.py": "4da2bd6dd8267e644506ac7284090755e33ad3415c46b9c7caa1d0750e6f0cd7",
-    "scripts/render_public_shell.py": "0b9dac97ed94b92f587eec25fca1846ed5d367b3a91c3082c1597a834e02ab76",
+    "scripts/render_public_shell.py": "f1f32ae68015650b03ae6cee0923955e756e0630e06539f14c024ca4dbda0072",
     "scripts/validate_cache_coherence.py": "50b924851facfad392b04e09cd8714cb9cba3d8c7855632cd01d45a0739d0fa6",
     "scripts/validate_canonical_plan.py": "99bec5d203d9b9b997605f27e8e357009975f0014fe179cef8857af160faca2c",
     "scripts/validate_catalog_delivery_budget.py": "da2f9301aa760419bd25ce38679c07643a670d7167820ca93f81e982b49f2382",
     "scripts/validate_release_snapshot_lifecycle.py": "13b2fb3f01192fd6057d295684406556dd3ba4b0e578de5504ad39130fd3869c",
     "tests/test_release_snapshot_lifecycle.py": "6cd44edbe32e10d17485b168ce547f0789a641a5ffdf1e47889bf6782b464f92"
   },
-  "proposed_head_scope_sha256": "c99c36ce35b0573420de1ed312c630a27da173eab7e1b4b59e9faf2694a8ec1e",
+  "proposed_head_scope_sha256": "89c39cc9ce00ff034d68dd726ce3585e8a5181575a8b3f7319d020fcbfe92d60",
   "schema_version": 1,
   "status": "fresh",
   "task_id": "COMMONWORLD-PUBLIC-GLOBE-V1-T040"

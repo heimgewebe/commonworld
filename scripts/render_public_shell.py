@@ -672,11 +672,8 @@ def render_shell(root: Path = ROOT, locale: str = FALLBACK_LOCALE) -> str:
               <p class="legend-note">Farben zeigen die Commons-Art. Kreise markieren Praxisorte, umrandete Quadrate Organisationsorte. Flächen zeigen nur veröffentlichte Geometrien. Schriftfelder zeigen räumliche Bezüge, keine Gebietsgrenzen. Katalogabdeckung und Dichte sind nicht bewertet.</p>
               <ul id="commons-type-legend" class="legend-list" aria-label="Commons-Arten und Kartenzeichen"></ul>
               <ul class="legend-semantics">
-                <li><span class="legend-semantic-mark legend-semantic-mark--coverage" aria-hidden="true"></span>Länderstreifen: relative Verteilung der dokumentierten Commons-Arten im jeweiligen Land</li>
-                <li><span class="legend-semantic-mark legend-semantic-mark--count" aria-hidden="true"></span>Farbige Kreise: gröbere regionale Bündelung beim Hineinzoomen</li>
                 <li><span class="legend-semantic-mark legend-semantic-mark--withheld" aria-hidden="true"></span>Versteckte Ortsbezüge fließen nicht in die räumliche Darstellung ein</li>
               </ul>
-              <p class="legend-precision"><strong>Ortsgenauigkeit:</strong> Punkt = exakt, gestrichelte Fläche = ungefähr, durchgezogene Fläche = veröffentlichte Ausdehnung.</p>
               <div id="regional-context-legend" hidden></div>
             </div>
           </details>

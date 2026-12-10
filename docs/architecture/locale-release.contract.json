@@ -277,9 +277,9 @@
     "receipt_sources_must_exist_and_match_sha256": true,
     "generator": "scripts/generate_locale_release_evidence.py",
     "ui_source_sha256": {
-      "scripts/render_public_shell.py": "0b9dac97ed94b92f587eec25fca1846ed5d367b3a91c3082c1597a834e02ab76",
+      "scripts/render_public_shell.py": "f1f32ae68015650b03ae6cee0923955e756e0630e06539f14c024ca4dbda0072",
       "scripts/render_proposal_page.py": "e41a14c721fc6c32cf47d63942cac7a885f351b38db74c26097b2499c6ba2d51",
-      "scripts/commonworld_i18n.py": "b98b1e976552f487187d268b1c0527dd48a1850632e2a066fe87acef1fe20d09",
+      "scripts/commonworld_i18n.py": "64ff1ae0af9bb6319d4f78bdc37c8a37006759dbc8460e00856aee65161e823e",
       "scripts/proposal_i18n.py": "5d7261e8f84f33afb5ac0bbb7dee05642d3b8ade9bba16ce1ef35180257d49a3",
       "assets/commonworld-locale-registry.mjs": "9e658bb7faaae0a1e16e632a8484120b153fc9c219214ed9dd2d761546d7ac9f",
       "index.css": "3dfb85fbf708e86d371543497124fae96a6eac91aae221fd72713414db22a121",

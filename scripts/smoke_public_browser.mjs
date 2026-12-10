@@ -2364,6 +2364,13 @@ async function dualPresenceAxesScenario() {
   assert(initial.globeResultsText.includes(`${expectedDigitalProjection.publicIdentityCount} spatially evidenced public Commons`), 'dual presence: spatial text equivalent is missing: ' + JSON.stringify(initial));
   assert(initial.globeResultsText.includes('does not indicate density'), 'dual presence: spatial text equivalent implies assessed density: ' + JSON.stringify(initial));
   assert(initial.legendSummary === 'Map legend' && initial.legendAriaHidden === null, 'dual presence: accessible map legend is missing or hidden: ' + JSON.stringify(initial));
+  const legend = run.page.locator('.map-legend');
+  const legendToggle = legend.locator('summary');
+  await legendToggle.click();
+  const legendText = await legend.locator('.legend-body').innerText();
+  assert(legendText.includes('Circles mark practice sites') && legendText.includes('organization sites'), 'dual presence: map legend lacks current site symbols');
+  assert(!/Country stripes|regional grouping|dashed area/i.test(legendText), 'dual presence: map legend describes obsolete geometry');
+  await legendToggle.click();
   assert(initial.aggregateImpressions === expectedDigitalProjection.aggregateImpressionCount, 'dual presence: aggregate impression diagnostics differ from the prepared projection: ' + JSON.stringify(initial));
   assert(initial.privacyNotices === expectedDigitalProjection.privacyNoticeCount, 'dual presence: privacy notice diagnostics differ from the prepared projection: ' + JSON.stringify(initial));
   assertSameIds(initial.geographicSemanticLevels, expectedDigitalProjection.geographicSemanticLevels, 'dual presence: geographic semantic levels');

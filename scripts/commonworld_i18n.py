@@ -518,15 +518,25 @@ def _decorate_surface(markup: str, locale: str, root: Path = ROOT) -> str:
 _decorate_candidate_surface = _decorate_surface
 
 
+def _active_shell_replacements(replacements: dict[str, str]) -> dict[str, str]:
+    # The reviewed locale packs bind shell translations by position. Retire
+    # the three obsolete legend entries without shifting later translations.
+    return {
+        source: translation
+        for slot, (source, translation) in enumerate(replacements.items(), 1)
+        if slot not in (104, 105, 107)
+    }
+
+
 def translate_shell(markup: str, locale: str) -> str:
     normalized = normalize_locale(locale)
     if normalized == "de":
         return markup
-    translated = replace_exact(markup, SHELL_REPLACEMENTS_EN, surface="public shell")
+    translated = replace_exact(markup, _active_shell_replacements(SHELL_REPLACEMENTS_EN), surface="public shell")
     if normalized in WAVE1_LOCALES:
         translated = replace_exact(
             translated,
-            _wave1_replacements(normalized, "shell", SHELL_REPLACEMENTS_EN),
+            _active_shell_replacements(_wave1_replacements(normalized, "shell", SHELL_REPLACEMENTS_EN)),
             surface=f"public shell {normalized}",
         )
     return _decorate_surface(translated, normalized)
