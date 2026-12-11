@@ -36,7 +36,9 @@
         "source_ids": [
           "brisbane-home",
           "brisbane-registry"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

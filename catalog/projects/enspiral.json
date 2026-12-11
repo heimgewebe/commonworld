@@ -21,7 +21,8 @@
       "label": "Offene Dokumentation und kollaboratives Netzwerk",
       "source_ids": [
         "enspiral-home"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

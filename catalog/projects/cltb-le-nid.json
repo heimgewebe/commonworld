@@ -29,7 +29,9 @@
         "source_ids": [
           "cltb-le-nid-official",
           "osm-le-nid-address"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       },
       {
         "id": "cltb-le-nid-building",
@@ -85,7 +87,9 @@
         "source_ids": [
           "cltb-le-nid-official",
           "osm-le-nid-building"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       }
     ],
     "digital": {

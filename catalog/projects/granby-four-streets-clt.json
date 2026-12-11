@@ -32,7 +32,9 @@
         "privacy_note": "Der Punkt bezeichnet das öffentlich benannte Quartier und keine einzelne Wohnung oder Bewohneradresse.",
         "source_ids": [
           "granby-about"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       }
     ],
     "digital": {

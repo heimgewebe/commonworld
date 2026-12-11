@@ -20,7 +20,8 @@
         "openrefine-home"
       ],
       "reach": "network",
-      "label": "Gemeinsam gepflegtes Datenbereinigungswerkzeug und Projektdokumentation"
+      "label": "Gemeinsam gepflegtes Datenbereinigungswerkzeug und Projektdokumentation",
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

@@ -31,7 +31,9 @@
         "source_ids": [
           "velondriake-blue-ventures",
           "andavadoaka-wikidata"
-        ]
+        ],
+        "spatial_role": "bioregional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

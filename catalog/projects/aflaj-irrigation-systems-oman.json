@@ -32,7 +32,9 @@
         "source_ids": [
           "source-aflaj-unesco",
           "source-aflaj-unesco-maps"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

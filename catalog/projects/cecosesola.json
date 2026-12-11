@@ -35,7 +35,9 @@
             10.0774374
           ]
         },
-        "uncertainty_meters_min": 15000
+        "uncertainty_meters_min": 15000,
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

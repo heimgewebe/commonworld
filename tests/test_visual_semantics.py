@@ -67,7 +67,7 @@ class VisualSemanticsContractTests(unittest.TestCase):
         self.assertFalse(active["non_color_code_required"])
         self.assertEqual("forbidden", active["map_abbreviation_rendering"])
         self.assertTrue(active["accessible_text_equivalent_required"])
-        self.assertEqual("preserve_discrete_hues_as_proportional_stripes_without_blending", active["country_composition_rule"])
+        self.assertEqual("navigation_only_no_country_fill", active["country_composition_rule"])
         self.assertTrue(active["coverage_texture_reserved"])
         family = next(profile for profile in profiles["profiles"] if profile["id"] == "commons_family_v1")
         self.assertFalse(family["active_in_geographic_impressions_v1"])
@@ -184,7 +184,7 @@ class VisualSemanticsContractTests(unittest.TestCase):
     def test_uncertainty_uses_boundary_and_halo(self) -> None:
         self.assertEqual(("solid_boundary", "none"), uncertainty_style("exact", self.contract))
         self.assertEqual(("solid_extent_boundary", "none"), uncertainty_style("public_extent", self.contract))
-        self.assertEqual(("dashed_boundary", "graduated_uncertainty_halo"), uncertainty_style("approximate", self.contract))
+        self.assertEqual(("hollow_or_dashed_point_marker", "none"), uncertainty_style("approximate", self.contract))
         self.assertEqual(("none", "none"), uncertainty_style("hidden", self.contract))
 
     def test_privacy_release_is_k5_coarsen_first_and_filter_safe(self) -> None:

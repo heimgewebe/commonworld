@@ -19,7 +19,8 @@
       "label": "Freie Lehrbücher und offene Lernmaterialien",
       "source_ids": [
         "wikimedia-projects"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

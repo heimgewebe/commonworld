@@ -268,6 +268,7 @@ def validate_visual_semantics(root: Path = ROOT) -> list[str]:
         "interior_texture": "coverage_state",
         "boundary_and_halo": "location_precision_and_uncertainty",
         "geometry": "published_spatial_form",
+        "spatial_role_shape": "practice_circle_organization_square_reference_text",
         "text": "explicit_semantic_label_and_numeric_value",
     }
     for name, meaning in expected_channels.items():
@@ -309,8 +310,8 @@ def validate_visual_semantics(root: Path = ROOT) -> list[str]:
             errors.append("active Commons type profile must forbid map abbreviation rendering")
         if active_profile.get("accessible_text_equivalent_required") is not True:
             errors.append("active Commons type profile must require an accessible text equivalent")
-        if active_profile.get("country_composition_rule") != "preserve_discrete_hues_as_proportional_stripes_without_blending":
-            errors.append("active Commons type profile must preserve country composition hues as proportional stripes")
+        if active_profile.get("country_composition_rule") != "navigation_only_no_country_fill":
+            errors.append("active Commons type profile must not color whole countries")
         if active_profile.get("coverage_texture_reserved") is not True:
             errors.append("active Commons type profile must reserve texture for coverage")
         reference_dark = active_profile.get("reference_dark_surface")
@@ -454,10 +455,13 @@ def validate_visual_semantics(root: Path = ROOT) -> list[str]:
     if tuple(entry.get("id") for entry in uncertainty_entries) != UNCERTAINTY_MODES:
         errors.append("uncertainty modes must be exact, public_extent, approximate and hidden")
     by_mode = {entry.get("id"): entry for entry in uncertainty_entries}
-    if by_mode.get("approximate", {}).get("boundary_role") != "dashed_boundary":
-        errors.append("approximate geometry must use a dashed uncertainty boundary")
-    if by_mode.get("approximate", {}).get("halo_minimum_radius_source") != "uncertainty_meters_min":
-        errors.append("approximate halo must preserve the declared minimum uncertainty")
+    approximate = by_mode.get("approximate", {})
+    if approximate.get("boundary_role") != "hollow_or_dashed_point_marker" or approximate.get("halo_role") != "none":
+        errors.append("approximate sites must use point-scale precision cues, not an invented area")
+    if approximate.get("precision_text_source") != "uncertainty_meters_min" or "halo_minimum_radius_source" in approximate:
+        errors.append("approximate point must preserve declared minimum uncertainty as text")
+    if uncertainty.get("minimum_uncertainty_must_not_define_area") is not True:
+        errors.append("minimum uncertainty is not a geographic area")
     if by_mode.get("hidden", {}).get("spatial_geometry_forbidden") is not True:
         errors.append("hidden locations must forbid spatial geometry")
     for name in (

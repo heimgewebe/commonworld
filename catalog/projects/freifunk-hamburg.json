@@ -32,7 +32,9 @@
         "privacy_note": "Die veröffentlichte API-Koordinate beschreibt nur eine ungefähre Community-Verortung und weder Netzabdeckung noch Routerstandorte.",
         "source_ids": [
           "freifunk-hamburg-api"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "freifunk-hamburg-private-routers",
@@ -41,7 +43,9 @@
         "privacy_note": "Private Routerstandorte werden nicht veröffentlicht und nicht aus Karten, Kontaktadressen oder Community-Metadaten rekonstruiert.",
         "source_ids": [
           "freifunk-community-directory"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

@@ -25,7 +25,9 @@
         "source_ids": [
           "daanes-about",
           "daanes-statement-2026"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

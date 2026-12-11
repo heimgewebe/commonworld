@@ -1,4 +1,4 @@
-import { FALLBACK_LOCALE, documentDirection, normalizeLocale, taxonomyLabel, text as i18nText } from './commonworld-i18n.mjs?v=08a3cee2924d';
+import { FALLBACK_LOCALE, documentDirection, normalizeLocale, taxonomyLabel, text as i18nText } from './commonworld-i18n.mjs?v=553d390f1045';
 
 export const DEFAULT_CAMERA = Object.freeze({
   lng: 8,
@@ -1224,10 +1224,40 @@ const THEME_INTENT_TERMS = Object.freeze({
 });
 
 const PRESENCE_INTENT_TERMS = Object.freeze({
-  digital: Object.freeze(['digital', 'online', 'ortsunabhängig', 'location independent']),
-  geographic: Object.freeze(['geografisch', 'vor ort', 'lokal', 'geographic', 'on site', 'local']),
+  digital: Object.freeze(['digital', 'online']),
+  geographic: Object.freeze(['geografisch', 'räumlich', 'geographic', 'spatial']),
 });
-const COMBINED_PRESENCE_INTENT_TERMS = Object.freeze(['beides', 'vor ort und digital', 'both', 'on site and digital']);
+const COMBINED_PRESENCE_INTENT_TERMS = Object.freeze(['beides', 'both']);
+
+// Role-specific vocabulary is not a synonym for generic digital or
+// geographic presence. A distributed network may depend strongly on place.
+const INDEPENDENT_DIGITAL_INTENT_TERMS = Object.freeze([
+  'ortsunabhängig', 'location independent', 'ortsunabhängiges digitales Commons',
+  'location-independent digital commons',
+]);
+const PRACTICE_SITE_INTENT_TERMS = Object.freeze(['vor ort', 'on site', 'Praxisort', 'practice site', 'lokal', 'local']);
+const PRACTICE_AND_DIGITAL_INTENT_TERMS = Object.freeze(['vor ort und digital', 'on site and digital']);
+
+function hasPracticeSite(record) {
+  return publicGeographicLocations(record).some(isPracticeSiteAnchor);
+}
+
+function hasLocationIndependentDigitalRole(record) {
+  return hasDigitalPresence(record) && record?.presence?.digital?.spatial_role === 'location_independent_digital';
+}
+
+// A pure explicit presence query has the same meaning regardless of aliases,
+// token availability and ranking. Ordinary descriptive queries remain free text.
+function recordMatchesExplicitPresenceIntent(record, normalizedQuery) {
+  if (['ortsunabhangig', 'location independent', 'ortsunabhangiges digitales commons', 'location independent digital commons'].includes(normalizedQuery)) {
+    return hasLocationIndependentDigitalRole(record);
+  }
+  if (['vor ort', 'on site', 'praxisort', 'practice site'].includes(normalizedQuery)) return hasPracticeSite(record);
+  if (['vor ort und digital', 'on site and digital'].includes(normalizedQuery)) {
+    return hasPracticeSite(record) && hasDigitalPresence(record);
+  }
+  return true;
+}
 
 const FIELD_WEIGHTS = Object.freeze({
   title: 120,
@@ -1319,11 +1349,11 @@ export function publicGeographicRepresentationKind(location) {
   if (!validGeometryCoordinates(type, coordinates)) return null;
   if (location.mode === 'approximate') {
     return type === 'Point' && Number.isFinite(location.uncertainty_meters_min) && location.uncertainty_meters_min > 0
-      ? 'approximate_zone'
+      ? (location.geometry_status === 'orientation_only' ? 'reference_anchor' : 'approximate_anchor')
       : null;
   }
   if (location.mode !== 'exact') return null;
-  if (type === 'Point') return 'exact_anchor';
+  if (type === 'Point') return location.geometry_status === 'orientation_only' ? 'reference_anchor' : 'exact_anchor';
   if (type === 'Polygon' || type === 'MultiPolygon') return 'public_extent';
   return null;
 }
@@ -1341,6 +1371,20 @@ export function publicGeographicLocations(record) {
     : []);
   publicGeographicLocationsCache.set(record, publicLocations);
   return publicLocations;
+}
+
+// Public textual context is not site geometry. Only an explicitly published
+// reference may be searched, never withheld or unverified location details.
+export function publicSpatialReferenceLocations(record) {
+  const locations = record?.presence?.geographic;
+  return Array.isArray(locations) ? locations.filter(location =>
+    location?.mode === 'hidden' && location.geometry_status === 'reference_only'
+      && ['regional_reference', 'bioregional_reference', 'distributed_network'].includes(location.spatial_role)
+      && !location.geometry && !location.uncertainty_meters_min) : [];
+}
+
+export function hasPublicGeographicContext(record) {
+  return publicGeographicLocations(record).length > 0 || publicSpatialReferenceLocations(record).length > 0;
 }
 
 function spatialGeometryPolygons(geometry) {
@@ -1420,24 +1464,26 @@ export function recordMatchesCountryGeometry(record, countryGeometry) {
   if (!countryGeometry) return false;
   return publicGeographicLocations(record).some((location) => {
     const kind = publicGeographicRepresentationKind(location);
-    const geometry = kind === 'approximate_zone'
-      ? approximateUncertaintyZone(location)
-      : location.geometry;
-    return geometry ? locationMatchesCountryGeometry(geometry, countryGeometry) : false;
+    // A reference point is not an assertion of presence in its country.
+    if (kind === 'reference_anchor') return false;
+    return locationMatchesCountryGeometry(location.geometry, countryGeometry);
   });
 }
 
+export function isPracticeSiteAnchor(location) {
+  return location?.spatial_role === 'practice_site'
+    && location.geometry_status === 'site_anchor'
+    && publicGeographicRepresentationKind(location) !== null;
+}
+
 function locationDistanceMeters(location, origin) {
-  const kind = publicGeographicRepresentationKind(location);
-  if (!kind) return Number.POSITIVE_INFINITY;
-  if (kind === 'exact_anchor') return geodesicDistanceMeters(origin, location.geometry.coordinates);
-  if (kind === 'approximate_zone') {
-    const centerDistance = geodesicDistanceMeters(origin, location.geometry.coordinates);
-    const uncertaintyMeters = finite(location.uncertainty_meters_min, 0);
-    return Math.max(0, centerDistance - uncertaintyMeters);
+  if (!isPracticeSiteAnchor(location)) return Number.POSITIVE_INFINITY;
+  if (location.geometry.type === 'Point') {
+    // A minimum precision floor is neither an extent nor a maximum error.
+    // Distance to an approximate site is distance to its published anchor.
+    return geodesicDistanceMeters(origin, location.geometry.coordinates);
   }
-  if (kind === 'public_extent') return countryGeometryDistanceMeters(location.geometry, origin);
-  return Number.POSITIVE_INFINITY;
+  return countryGeometryDistanceMeters(location.geometry, origin);
 }
 
 export function recordMatchesNearby(record, origin, radiusMeters) {
@@ -1463,16 +1509,25 @@ function recordSearchFields(record) {
   append('action', 'Möglichkeit', (record?.actions ?? []).flatMap((action) => vocabularyValues(action, ACTION_INTENT_TERMS)));
 
   const geographicLocations = publicGeographicLocations(record);
-  const isGeographic = geographicLocations.length > 0;
+  const publicReferences = publicSpatialReferenceLocations(record);
+  const isGeographic = geographicLocations.length > 0 || publicReferences.length > 0;
   const isDigital = hasDigitalPresence(record);
   const axes = [];
   if (isGeographic) axes.push('geographic');
   if (isDigital) axes.push('digital');
   const presenceTerms = axes.flatMap((axis) => vocabularyValues(axis, PRESENCE_INTENT_TERMS));
   if (isGeographic && isDigital) presenceTerms.push(...COMBINED_PRESENCE_INTENT_TERMS);
+  if (hasLocationIndependentDigitalRole(record)) presenceTerms.push(...INDEPENDENT_DIGITAL_INTENT_TERMS);
+  if (hasPracticeSite(record)) {
+    presenceTerms.push(...PRACTICE_SITE_INTENT_TERMS);
+    if (isDigital) presenceTerms.push(...PRACTICE_AND_DIGITAL_INTENT_TERMS);
+  }
   append('presence', 'Präsenz', presenceTerms);
 
-  append('location', 'Ort', geographicLocations.map(({ label }) => label));
+  append('location', 'Ort', [...geographicLocations, ...publicReferences].map(({ label }) => label));
+  const spatialRoles = [...geographicLocations, ...publicReferences];
+  if (!spatialRoles.length && record?.presence?.digital?.spatial_role) spatialRoles.push(record.presence.digital);
+  append('presence', 'Präsenz', spatialRoles.flatMap(location => [spatialRoleLabel(location, 'de'), spatialRoleLabel(location, 'en')]));
   append('digital', 'Digitale Präsenz', [record?.presence?.digital?.label, record?.presence?.digital?.reach]);
   append('link', 'Offizieller Link', (record?.links ?? []).map(({ label, type }) => [label, type]));
   return fields;
@@ -1505,7 +1560,7 @@ export function recordMatchesIntentFilters(record, filters = {}, today = new Dat
   if (Array.isArray(filters.presence) && filters.presence.length > 0) {
     const wantsGeographic = filters.presence.includes('geographic');
     const wantsDigital = filters.presence.includes('digital');
-    if (wantsGeographic && publicGeographicLocations(record).length === 0) return false;
+    if (wantsGeographic && !hasPublicGeographicContext(record)) return false;
     if (wantsDigital && !hasDigitalPresence(record)) return false;
   }
 
@@ -1625,7 +1680,7 @@ export function prepareIntentSearchIndex(records, { cacheLimit = INTENT_SEARCH_C
       : [...candidates].map(([identifier, candidate]) => ({ record: recordsById.get(identifier), ...candidate }));
 
     const results = selectedRecords
-      .filter(({ record }) => record && recordMatchesIntentFilters(record, filters, today))
+      .filter(({ record }) => record && recordMatchesExplicitPresenceIntent(record, normalizedQuery) && recordMatchesIntentFilters(record, filters, today))
       .map(({ record, score, reasons }) => {
         const title = normalizedTitles.get(record.id) ?? '';
         const phraseBonus = normalizedQuery && title === normalizedQuery ? 300 : (normalizedQuery && title.startsWith(normalizedQuery) ? 160 : 0);
@@ -1673,9 +1728,7 @@ function descendingRecordDate(left, right, field) {
 function nearestRecordDistance(record, origin) {
   let nearest = Number.POSITIVE_INFINITY;
   for (const location of publicGeographicLocations(record)) {
-    const point = representativeGeometryPoint(location.geometry);
-    if (!point) continue;
-    nearest = Math.min(nearest, geodesicDistanceMeters(origin, point));
+    nearest = Math.min(nearest, locationDistanceMeters(location, origin));
   }
   return nearest;
 }
@@ -1736,11 +1789,48 @@ export function filterRecords(records, state = {}) {
   }
   const query = normalizeSearchText(normalizeQuery(state.query));
   const matching = (Array.isArray(records) ? records : []).filter((record) => {
-    if (!recordMatchesIntentFilters(record, state, state.today)) return false;
+    if (!recordMatchesExplicitPresenceIntent(record, query) || !recordMatchesIntentFilters(record, state, state.today)) return false;
     if (!query) return true;
     return recordSearchFields(record).some(({ values }) => normalizeSearchText(values.join(' ')).includes(query));
   });
   return matching;
+}
+
+export function spatialRoleLabel(location, locale = FALLBACK_LOCALE) {
+  const labels = {
+    practice_site: ['Praxisort', 'Practice site'],
+    organization_site: ['Organisationsort', 'Organization site'],
+    regional_reference: ['Regionaler Bezug', 'Regional context'],
+    bioregional_reference: ['Bioregionaler Bezug', 'Bioregional context'],
+    distributed_network: ['Verteiltes Netzwerk', 'Distributed network'],
+    location_independent_digital: ['Ortsunabhängiges digitales Commons', 'Location-independent digital commons'],
+  };
+  const role = location?.spatial_role;
+  if (!labels[role]) return null;
+  const language = normalizedLocale(locale) === 'de' ? 0 : 1;
+  if (location.geometry_status === 'orientation_only' && ['practice_site', 'organization_site'].includes(role)) {
+    return localizedValue(locale, 'spatial_' + role + '_reference', language === 0 ? (role === 'practice_site' ? 'Praxisbezug (Orientierung)' : 'Organisationsbezug (Orientierung)') : (role === 'practice_site' ? 'Practice context (orientation)' : 'Organization context (orientation)'));
+  }
+  return localizedValue(locale, 'spatial_' + role, labels[role][language]);
+}
+
+export function recordSpatialRoleSummary(record, locale = FALLBACK_LOCALE) {
+  const locations = Array.isArray(record?.presence?.geographic) ? record.presence.geographic : [];
+  const labels = locations.map(location => {
+    const role = spatialRoleLabel(location, locale);
+    if (!role) return null;
+    const status = {
+      reference_only: 'Bezug ohne öffentliche Geometrie',
+      withheld: 'Standortangaben nicht veröffentlicht',
+      unverified_geometry: 'Keine verifizierte Geometrie',
+    }[location.geometry_status];
+    return status ? role + ' · ' + localizedValue(locale, 'spatial_' + location.geometry_status, status) : role;
+  }).filter(Boolean);
+  if (!locations.length) {
+    const digital = spatialRoleLabel(record?.presence?.digital, locale);
+    if (digital) labels.push(digital);
+  }
+  return [...new Set(labels)].join(' · ');
 }
 
 export function recordPresentationLabel(record, locale = FALLBACK_LOCALE) {
@@ -1750,6 +1840,8 @@ export function recordPresentationLabel(record, locale = FALLBACK_LOCALE) {
   const digitalPresenceLabel = localizedValue(locale, 'presence_digital', 'Digital');
   const digitalLabel = `${digitalPresenceLabel}${pathLabel ? ` · ${pathLabel}` : ''}`;
 
+  const roles = recordSpatialRoleSummary(record, locale);
+  if (roles) return isDigital ? `${roles} · ${digitalLabel}` : roles;
   if (isGeo && isDigital) return `${localizedValue(locale, 'presence_geographic', 'Vor Ort')} · ${digitalLabel}`;
   if (isGeo) return localizedValue(locale, 'presence_geographic', 'Vor Ort');
   if (isDigital) return digitalLabel;
@@ -1763,7 +1855,6 @@ function cloneCoordinates(value) {
 }
 
 const EARTH_RADIUS_METERS = 6371008.8;
-const UNCERTAINTY_ZONE_VERTEX_COUNT = 64;
 export const PUBLIC_MAP_COLLECTION_CACHE_LIMIT = 64;
 const EMPTY_CATALOG_RECORDS = Object.freeze([]);
 const catalogProjectionCache = new WeakMap();
@@ -1797,33 +1888,7 @@ export function geodesicDistanceMeters(origin, destination) {
   return 2 * EARTH_RADIUS_METERS * Math.asin(Math.sqrt(clamp(haversine, 0, 1)));
 }
 
-function approximateUncertaintyZone(location) {
-  const center = location?.geometry?.coordinates;
-  const radiusMeters = finite(location?.uncertainty_meters_min, 0);
-  if (!Array.isArray(center) || center.length !== 2 || !center.every(Number.isFinite) || radiusMeters <= 0) return null;
-  const longitude = center[0] * Math.PI / 180;
-  const latitude = center[1] * Math.PI / 180;
-  const angularDistance = radiusMeters / EARTH_RADIUS_METERS;
-  const ring = [];
-  for (let index = 0; index < UNCERTAINTY_ZONE_VERTEX_COUNT; index += 1) {
-    const bearing = 2 * Math.PI * index / UNCERTAINTY_ZONE_VERTEX_COUNT;
-    const targetLatitude = Math.asin(
-      Math.sin(latitude) * Math.cos(angularDistance)
-      + Math.cos(latitude) * Math.sin(angularDistance) * Math.cos(bearing),
-    );
-    const targetLongitude = longitude + Math.atan2(
-      Math.sin(bearing) * Math.sin(angularDistance) * Math.cos(latitude),
-      Math.cos(angularDistance) - Math.sin(latitude) * Math.sin(targetLatitude),
-    );
-    const longitudeDegrees = ((targetLongitude * 180 / Math.PI + 540) % 360) - 180;
-    ring.push([longitudeDegrees, targetLatitude * 180 / Math.PI]);
-  }
-  ring.push([...ring[0]]);
-  return { type: 'Polygon', coordinates: [ring] };
-}
-
-function publicGeometry(location, representationKind) {
-  if (representationKind === 'approximate_zone') return approximateUncertaintyZone(location);
+function publicGeometry(location) {
   const geometry = {
     type: location.geometry.type,
     coordinates: cloneCoordinates(location.geometry.coordinates),
@@ -1834,12 +1899,12 @@ function publicGeometry(location, representationKind) {
 
 function publicMapFeature(record, location) {
   const representationKind = publicGeographicRepresentationKind(location);
-  if (!representationKind) return null;
+  if (!representationKind || representationKind === 'reference_anchor') return null;
   const commonsType = deriveCommonsType(record);
   return Object.freeze({
     type: 'Feature',
     id: record.id + ':' + location.id,
-    geometry: freezeCatalogSnapshot(publicGeometry(location, representationKind)),
+    geometry: freezeCatalogSnapshot(publicGeometry(location)),
     properties: Object.freeze({
       project_id: record.id,
       location_id: location.id,
@@ -1847,6 +1912,7 @@ function publicMapFeature(record, location) {
       location_label: location.label ?? record.title ?? record.id,
       location_mode: location.mode,
       representation_kind: representationKind,
+      spatial_role: location.spatial_role ?? 'unclassified',
       commons_type: commonsType,
       commons_type_label: commonsTypeLabel(commonsType),
       commons_type_code: COMMONS_TYPE_CODES[commonsType],
@@ -2051,18 +2117,6 @@ function countryGeometryDistanceMeters(geometry, point) {
   return minimum;
 }
 
-function approximateCountryFallback(countryEntries, representative) {
-  if (representative?.representationKind !== 'approximate_zone') return null;
-  const publishedUncertainty = Number(representative?.uncertaintyMetersMin);
-  if (!Number.isFinite(publishedUncertainty) || publishedUncertainty <= 0) return null;
-  const maximumDistance = Math.min(publishedUncertainty, COUNTRY_APPROXIMATE_COAST_SNAP_MAX_METERS);
-  const candidates = countryEntries
-    .map((entry) => ({ entry, distance: countryGeometryDistanceMeters(entry.geometry, representative.point) }))
-    .filter(({ distance }) => Number.isFinite(distance) && distance > 0 && distance <= maximumDistance)
-    .sort((left, right) => left.distance - right.distance || left.entry.id.localeCompare(right.entry.id));
-  return candidates[0]?.entry ?? null;
-}
-
 function countryFeatureIdentifier(feature, index) {
   const properties = feature?.properties ?? {};
   return String(
@@ -2142,7 +2196,7 @@ function buildAggregateBuckets(projectIds, recordsById, representativeLocationsB
         hasPublicGeometry: false,
         maximumUncertaintyMeters: 0,
       };
-      if (representative.representationKind === 'approximate_zone') {
+      if (representative.representationKind === 'approximate_anchor') {
         current.maximumUncertaintyMeters = Math.max(
           current.maximumUncertaintyMeters,
           finite(representative.uncertaintyMetersMin, 0),
@@ -2388,8 +2442,7 @@ function buildCatalogProjection(records) {
           for (const entry of directMatches) matchedCountryIds.add(entry.id);
           continue;
         }
-        const fallback = approximateCountryFallback(countryEntries, representative);
-        if (fallback) matchedCountryIds.add(fallback.id);
+
       }
       const commonsType = deriveCommonsType(record);
       for (const countryId of matchedCountryIds) {
@@ -2589,6 +2642,7 @@ export function publicProjectNavigationTarget(publicMapData, projectId) {
   const features = Array.isArray(publicMapData?.features) ? publicMapData.features : [];
   const coordinates = [];
   const explicitBounds = [];
+  let approximate = false;
   const collect = (value) => {
     if (!Array.isArray(value)) return;
     if (value.length >= 2 && Number.isFinite(Number(value[0])) && Number.isFinite(Number(value[1]))) {
@@ -2599,6 +2653,7 @@ export function publicProjectNavigationTarget(publicMapData, projectId) {
   };
   for (const feature of features) {
     if (feature?.properties?.project_id !== projectId) continue;
+    approximate ||= feature.properties.location_mode === 'approximate';
     collect(feature?.geometry?.coordinates);
     if (validPublicExtentBbox(feature?.geometry)) {
       const [west, south, east, north] = feature.geometry.bbox;
@@ -2630,7 +2685,7 @@ export function publicProjectNavigationTarget(publicMapData, projectId) {
     north = Math.max(north, latitude);
   }
   if (west === east && south === north) {
-    return Object.freeze({ kind: 'point', center: Object.freeze([west, south]), zoom: 15 });
+    return Object.freeze({ kind: 'point', center: Object.freeze([west, south]), zoom: approximate ? 10 : 15 });
   }
   return Object.freeze({
     kind: 'bounds',
@@ -2639,6 +2694,24 @@ export function publicProjectNavigationTarget(publicMapData, projectId) {
       Object.freeze([east, north]),
     ]),
   });
+}
+
+// Explicit orientation coordinates are camera anchors, not site geometry.
+// A network with multiple anchors has no implied midpoint.
+export function referenceNavigationTarget(record, locationId = null) {
+  const references = publicGeographicLocations(record).filter(location =>
+    location.geometry_status === 'orientation_only' &&
+    location.geometry?.type === 'Point' &&
+    (!locationId || location.id === locationId));
+  if (references.length !== 1) return null;
+  const location = references[0];
+  return Object.freeze({ kind: 'point', center: Object.freeze([...location.geometry.coordinates]), zoom: location.spatial_role === 'organization_site' ? 8 : 5 });
+}
+
+export function distinctMapProjectHits(features, knownIds = null) {
+  return [...new Set((Array.isArray(features) ? features : [])
+    .map(feature => feature?.properties?.project_id)
+    .filter(id => typeof id === 'string' && id && (!knownIds || knownIds.has(id))))];
 }
 
 export function evidencedRelations(records) {
@@ -2655,16 +2728,33 @@ export function recordLocationSummaries(record, locale = FALLBACK_LOCALE) {
   const locations = Array.isArray(record?.presence?.geographic) ? record.presence.geographic : [];
   return locations.map((location) => {
     const label = location?.label ?? localizedValue(locale, 'location', 'Ort');
-    if (location?.mode === 'hidden') return `${label} · ${localizedValue(locale, 'location_hidden', 'Ort verborgen')}`;
-    if (location?.mode === 'approximate') return `${label} · ${localizedValue(
+    const role = spatialRoleLabel(location, locale);
+    const typedLabel = role ? `${label} · ${role}` : label;
+    const german = normalizedLocale(locale) === 'de';
+    if (location?.mode === 'hidden') {
+      const status = {
+        reference_only: ['Bezug ohne öffentliche Geometrie', 'Context without public geometry'],
+        withheld: ['Standortangaben nicht veröffentlicht', 'Location details not published'],
+        unverified_geometry: ['Keine verifizierte Geometrie', 'No verified geometry'],
+      }[location.geometry_status];
+      return `${typedLabel} · ${status ? localizedValue(locale, 'spatial_' + location.geometry_status, status[german ? 0 : 1]) : localizedValue(locale, 'location_hidden', 'Ort verborgen')}`;
+    }
+    if (location?.geometry_status === 'orientation_only') {
+      const orientation = localizedValue(locale, 'spatial_orientation_only', german ? 'Orientierungsanker, kein belegter Standort' : 'Orientation anchor, not a verified site');
+      const precision = location.mode === 'approximate'
+        ? ' · ' + localizedValue(locale, 'location_approximate', 'ungefähr, mindestens {uncertainty} Unschärfe', { uncertainty: formattedUncertainty(location.uncertainty_meters_min) })
+        : '';
+      return `${typedLabel} · ${orientation}${precision}`;
+    }
+    if (location?.mode === 'approximate') return `${typedLabel} · ${localizedValue(
       locale,
       'location_approximate',
       'ungefähr, mindestens {uncertainty} Unschärfe',
       { uncertainty: formattedUncertainty(location.uncertainty_meters_min) },
     )}`;
     const type = location?.geometry?.type;
-    if (type === 'Polygon' || type === 'MultiPolygon') return `${label} · ${localizedValue(locale, 'public_area', 'öffentliche Fläche')}`;
-    return `${label} · ${localizedValue(locale, 'exact_public_point', 'exakter öffentlicher Punkt')}`;
+    if (type === 'Polygon' || type === 'MultiPolygon') return `${typedLabel} · ${localizedValue(locale, 'public_area', 'öffentliche Fläche')}`;
+    return `${typedLabel} · ${localizedValue(locale, 'exact_public_point', 'exakter öffentlicher Punkt')}`;
   });
 }
 
@@ -2686,6 +2776,8 @@ function focusSpatialSummary(record, locale = FALLBACK_LOCALE) {
   const publicLocations = publicGeographicLocations(record);
   const isGeo = publicLocations.length > 0;
   const isDigital = hasDigitalPresence(record);
+  const typedRoles = recordSpatialRoleSummary(record, locale);
+  if (typedRoles) return isDigital ? `${typedRoles} · ${localizedValue(locale, 'presence_digital', 'Digital')}` : typedRoles;
   if (isDigital && locations.length === 0) return `${localizedValue(locale, 'presence_digital', 'Digital')} · ${localizedValue(locale, 'location_independent_digital', 'Ortsunabhängige digitale Präsenz')}`;
 
   const visible = publicLocations.length;

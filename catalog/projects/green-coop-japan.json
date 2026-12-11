@@ -36,7 +36,9 @@
             33.5898988
           ]
         },
-        "uncertainty_meters_min": 16000
+        "uncertainty_meters_min": 16000,
+        "spatial_role": "organization_site",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

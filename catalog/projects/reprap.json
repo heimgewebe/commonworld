@@ -25,7 +25,8 @@
         "reprap-home",
         "reprap-about",
         "reprap-machines"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

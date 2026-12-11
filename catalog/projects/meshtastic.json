@@ -26,7 +26,8 @@
         "meshtastic-home",
         "meshtastic-introduction",
         "meshtastic-firmware"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

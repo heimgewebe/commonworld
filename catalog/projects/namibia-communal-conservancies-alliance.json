@@ -32,7 +32,9 @@
         "source_ids": [
           "source-namibia-nacso-alliance",
           "source-namibia-geonames"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

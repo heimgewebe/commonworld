@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "kind": "commonworld.spatial_locale_candidate_browser_evidence",
+  "scope": "local deterministic release; no production or native/manual accessibility approval",
+  "baseline_git_head": "fcc9461d3b8bf8547ed2eb33b582408dae93594c",
+  "release_id": "29b8740eadd2a15ef076",
+  "source_pack_sha256": "d243d6d1f6e16522eca3e08242e1c1673f665021279c65bb1d2f1599bf7e081c",
+  "reviewed_source_pack_sha256": "fe38f5a9998cf7d867dff1cef673d2f6f1a6a53dfbf792eed31e7020234d693f",
+  "independent_delta_review": {
+    "path": "docs/evidence/locale-reviews/raw/spatial-language-delta-2026-11-25.json",
+    "sha256": "62a5f3e998db4d44191fffdf0850fd1f965ce61edb6cab73375691725c30e3ad"
+  },
+  "ui_source_sha256": {
+    "scripts/render_public_shell.py": "0b9dac97ed94b92f587eec25fca1846ed5d367b3a91c3082c1597a834e02ab76",
+    "scripts/render_proposal_page.py": "e41a14c721fc6c32cf47d63942cac7a885f351b38db74c26097b2499c6ba2d51",
+    "scripts/commonworld_i18n.py": "b98b1e976552f487187d268b1c0527dd48a1850632e2a066fe87acef1fe20d09",
+    "scripts/proposal_i18n.py": "5d7261e8f84f33afb5ac0bbb7dee05642d3b8ade9bba16ce1ef35180257d49a3",
+    "assets/commonworld-locale-registry.mjs": "9e658bb7faaae0a1e16e632a8484120b153fc9c219214ed9dd2d761546d7ac9f",
+    "index.css": "3dfb85fbf708e86d371543497124fae96a6eac91aae221fd72713414db22a121",
+    "assets/proposal.css": "6d51fa6380250adcb14186277d6201fe0dd2512c8f44537380896914a161099c",
+    "assets/commonworld-locale.mjs": "b47c75d881ef421efbac0e14602b639d4f876eca03ddd642c2a7a8dfcd0a9db7",
+    "assets/commonworld-i18n.mjs": "907fbf272b38ec57887318b074af0561d9c77c5998b905e6f36258d639e1fe5e"
+  },
+  "current_catalog_overlay_sha256": {
+    "es": "fb2913c3741e7f6462c457d0da7b490163b72393d69a8bf621df2068285da266",
+    "fr": "21c1b115f3aa568f0811f7fc90e0bcf181a8ed4a8f83f65c1eeef3dfac5edcbf",
+    "pt-BR": "d69e297f42887076d1d2c0eed28cf02bf407cb503d1f9b79cbd87fc74c41df18",
+    "ar": "45a2b3581152645271226b44298b2fb287446d690e17868718a4583f77e42b23",
+    "zh-Hans": "9d8ccf8eaca232bf7a2b2e61d5f1aed94767d4bb61ca03542d1d3df7d0661e3d",
+    "hi": "213f705a9a67ce0b8fbe46ae7a3d9af199a54b96343f7e77278e1fa416256128"
+  },
+  "surface_sha256": {
+    "es": {
+      "index": "1b757365d43533e311d3f7ca2027b47aa8b4789c4636756687379161466698a9",
+      "method": "65b2d62012e37a3592e2078c5db6f6d4c22ba7ae08286bae11ba3b8d8c926ee0",
+      "proposal": "67ff11d4e5226f8a8612707892d99724dec88a9d0968ed5a0d01640370c03e55"
+    },
+    "fr": {
+      "index": "71ad11999d0b4e56b7c4a66e4d5b936456f1aef9f9789f0d294203c1429d2400",
+      "method": "e75e1eea6240747adc547088cb9ee3f029ef99fba6a9192040d46b2664d54a99",
+      "proposal": "b2c281f5e7e6b68cf598d471f5138435eea4da7cb57e42e1223a34009488fb3b"
+    },
+    "pt-BR": {
+      "index": "3b22c7ba487baae77aad1b0ffce4d7b4f6a911ab4de827b524a52f19b7fc8913",
+      "method": "45314e9853d8106aa71ce300090d018a8d5a30c3ee6acebcd881e631c73d40f2",
+      "proposal": "79c126632350c42373a46f68e0ae822d4d3a29ab4bd7a61519c3d9ac784b9894"
+    },
+    "ar": {
+      "index": "eed828464862553ae714f63a0b375daac371f1ac3f21ea1b3603946ea3852faf",
+      "method": "a63c634dcad846af3270aca06692c5f1fffe2c0995f466cba06ac9417ef6a6f2",
+      "proposal": "0a27e8fbeabea417fc83db72d6be8be8ef2712db23c3f89589250b6ce416e412"
+    },
+    "zh-Hans": {
+      "index": "21f48337e9bc2985f7143ff7d883c4107ce58fde18df7ad195cf5e0cd35f169d",
+      "method": "9adacc48d030ad4ef4224b87f1d56c6ce53cc3e6924e8e4f855f362b38fa23d1",
+      "proposal": "c50dd1e82144ec2b431a63f7afeac034d5192bd5d2ac9326604784b6f0b8b8b2"
+    },
+    "hi": {
+      "index": "1da262fb55f7d2a74849bea11aaec432817b75c2c5e0b684dc0eccded581037b",
+      "method": "a8c83940eb807fa0b7e1d806071e929f725f981fa9d77c935be31832ce36099c",
+      "proposal": "e5325987328615fd6920b6c74048470db09dcc6b2ac9dcfcffbcfafd85f4d870"
+    }
+  },
+  "smoke_script_sha256": "fa5d38ce5c2c116f8eea4d275233435f822aeae04ccb43a39fd023aad997aca8",
+  "raw_result_sha256": "00ee15a856f64f8efc225dbb8550252c79ec7e231467ae8c5fd2276686532bde",
+  "job_finalization_payload_sha256": "dfa98a12e86e959933484f0183cdc99ca16564dc718b287776f6b4b5f2826296",
+  "job_id": "grabowski-job-d127ad4a05b2",
+  "result": {
+    "kind": "commonworld.locale_lifecycle_browser_smoke",
+    "verdict": "PASS",
+    "pages": 18,
+    "claims": {
+      "full_wcag_conformance": false,
+      "manual_screen_reader_acceptance": false,
+      "native_language_approval": false,
+      "scope": "automated lifecycle smoke for Wave-1 locales: state preservation, keyboard focus paths, accessible names, RTL overflow/direction, mixed-script boundaries"
+    },
+    "releasedIsolation": [
+      {
+        "page": "index.html",
+        "wave1PackRequests": 0,
+        "verdict": "PASS"
+      },
+      {
+        "page": "de.html",
+        "wave1PackRequests": 0,
+        "verdict": "PASS"
+      }
+    ],
+    "localePackResilience": [
+      {
+        "page": "fr.html",
+        "locale": "fr",
+        "surface": "globe",
+        "pendingPackNonBlocking": true,
+        "latePackRelocalized": true,
+        "verdict": "PASS"
+      },
+      {
+        "page": "es.html",
+        "locale": "es",
+        "surface": "globe",
+        "mapRenders": 18,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.es.html",
+        "locale": "es",
+        "surface": "proposal",
+        "verdict": "PASS"
+      },
+      {
+        "page": "fr.html",
+        "locale": "fr",
+        "surface": "globe",
+        "mapRenders": 18,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.fr.html",
+        "locale": "fr",
+        "surface": "proposal",
+        "verdict": "PASS"
+      },
+      {
+        "page": "pt-BR.html",
+        "locale": "pt-BR",
+        "surface": "globe",
+        "mapRenders": 17,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.pt-BR.html",
+        "locale": "pt-BR",
+        "surface": "proposal",
+        "verdict": "PASS"
+      },
+      {
+        "page": "ar.html",
+        "locale": "ar",
+        "surface": "globe",
+        "mapRenders": 19,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.ar.html",
+        "locale": "ar",
+        "surface": "proposal",
+        "verdict": "PASS"
+      },
+      {
+        "page": "zh-Hans.html",
+        "locale": "zh-Hans",
+        "surface": "globe",
+        "mapRenders": 17,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.zh-Hans.html",
+        "locale": "zh-Hans",
+        "surface": "proposal",
+        "verdict": "PASS"
+      },
+      {
+        "page": "hi.html",
+        "locale": "hi",
+        "surface": "globe",
+        "mapRenders": 17,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.hi.html",
+        "locale": "hi",
+        "surface": "proposal",
+        "verdict": "PASS"
+      }
+    ],
+    "results": [
+      {
+        "page": "es.html",
+        "locale": "es",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "method.es.html",
+        "locale": "es",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.es.html",
+        "locale": "es",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": true,
+        "proposalDigitalLabel": "Digital",
+        "proposalIssueBodyLocalized": true,
+        "verdict": "PASS"
+      },
+      {
+        "page": "fr.html",
+        "locale": "fr",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "method.fr.html",
+        "locale": "fr",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.fr.html",
+        "locale": "fr",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": true,
+        "proposalDigitalLabel": "Numérique",
+        "proposalIssueBodyLocalized": true,
+        "verdict": "PASS"
+      },
+      {
+        "page": "pt-BR.html",
+        "locale": "pt-BR",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "method.pt-BR.html",
+        "locale": "pt-BR",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.pt-BR.html",
+        "locale": "pt-BR",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": true,
+        "proposalDigitalLabel": "Digital",
+        "proposalIssueBodyLocalized": true,
+        "verdict": "PASS"
+      },
+      {
+        "page": "ar.html",
+        "locale": "ar",
+        "status": "released",
+        "direction": "rtl",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "method.ar.html",
+        "locale": "ar",
+        "status": "released",
+        "direction": "rtl",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.ar.html",
+        "locale": "ar",
+        "status": "released",
+        "direction": "rtl",
+        "proposalRuntimeLocalized": true,
+        "proposalDigitalLabel": "رقمي",
+        "proposalIssueBodyLocalized": true,
+        "verdict": "PASS"
+      },
+      {
+        "page": "zh-Hans.html",
+        "locale": "zh-Hans",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "method.zh-Hans.html",
+        "locale": "zh-Hans",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.zh-Hans.html",
+        "locale": "zh-Hans",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": true,
+        "proposalDigitalLabel": "数字",
+        "proposalIssueBodyLocalized": true,
+        "verdict": "PASS"
+      },
+      {
+        "page": "hi.html",
+        "locale": "hi",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "method.hi.html",
+        "locale": "hi",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": false,
+        "proposalDigitalLabel": "",
+        "proposalIssueBodyLocalized": false,
+        "verdict": "PASS"
+      },
+      {
+        "page": "propose.hi.html",
+        "locale": "hi",
+        "status": "released",
+        "direction": "ltr",
+        "proposalRuntimeLocalized": true,
+        "proposalDigitalLabel": "डिजिटल",
+        "proposalIssueBodyLocalized": true,
+        "verdict": "PASS"
+      }
+    ]
+  }
+}

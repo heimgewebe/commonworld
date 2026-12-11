@@ -25,7 +25,8 @@
       "label": "Offene Umweltmessdaten, Karten, Uploads und API-Zugang",
       "source_ids": [
         "safecast-about"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

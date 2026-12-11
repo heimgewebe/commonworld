@@ -32,7 +32,9 @@
         "source_ids": [
           "kibera-kdi-official",
           "nairobi-wikidata"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

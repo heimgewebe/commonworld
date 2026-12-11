@@ -26,7 +26,8 @@
         "open-food-facts-overview",
         "open-food-facts-documentation",
         "open-food-facts-license"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

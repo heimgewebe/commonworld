@@ -6,8 +6,8 @@
   "kind": "commonworld.current_state_release_attestation",
   "public_release": {
     "manifest_path": "assets/commonworld-page-builds.json",
-    "manifest_sha256": "aac203b8d64f1d42ff8122d15d437205376158f1805c1f8855f9865a62925197",
-    "release_id": "723334daf4aadddfad9a"
+    "manifest_sha256": "3b907675d0c76ecd88582dcd0dba4c1616b1e5ff9f9df5bcfa1d1b192e82e8d4",
+    "release_id": "dad30e0d534227151fff"
   },
   "schema_version": 1
 }

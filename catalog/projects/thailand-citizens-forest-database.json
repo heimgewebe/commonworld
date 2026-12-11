@@ -33,7 +33,9 @@
         "source_ids": [
           "source-thaicfnet-factsheet",
           "source-thailand-geonames"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

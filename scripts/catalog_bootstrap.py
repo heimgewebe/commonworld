@@ -49,8 +49,13 @@ def _projected_canonical_search_tokens(projected: dict) -> set[str]:
         location.get("label")
         for location in projected.get("presence", {}).get("geographic", [])
         if isinstance(location, dict)
-        and location.get("mode") != "hidden"
-        and bool(location.get("geometry"))
+        and (
+            (location.get("mode") != "hidden" and bool(location.get("geometry")))
+            or (location.get("mode") == "hidden"
+                and location.get("geometry_status") == "reference_only"
+                and location.get("spatial_role") in {"regional_reference", "bioregional_reference", "distributed_network"}
+                and not location.get("geometry") and not location.get("uncertainty_meters_min"))
+        )
     )
     values.extend(
         link.get("label")

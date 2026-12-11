@@ -22,16 +22,20 @@
       "label": "Quelloffene Plattform für gemeinschaftliche Lebensmittelnetzwerke",
       "source_ids": [
         "ofn-au-home"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {
     "status": "active",
-    "observed_at": "2026-08-24",
+    "observed_at": "2026-12-07",
     "source_ids": [
+      "ofn-au-about",
+      "ofn-au-software-platform",
+      "ofn-au-community-pledge-v2",
       "ofn-au-home"
     ],
-    "note": "Die offizielle Projektseite war am Prüftag erreichbar und beschrieb laufende Arbeit sowie öffentliche Nutzungs- oder Beteiligungswege."
+    "note": "Fortlaufend öffentlich dokumentierte Plattform- und Community-Arbeit, keine Aussage über einzelne Transaktionen, tatsächliche Beitragsleistungen oder Abschluss des diskutierten Piloten."
   },
   "provenance": {
     "sources": [
@@ -40,7 +44,7 @@
         "type": "official-source",
         "label": "Open Food Network Australia",
         "url": "https://openfoodnetwork.org.au/",
-        "retrieved_at": "2026-08-24",
+        "retrieved_at": "2026-11-25",
         "note": "Offizielle australische Seite der gemeinnützigen, quelloffenen Lebensmittelplattform mit Nutzungs- und Mitwirkungswegen."
       },
       {
@@ -48,7 +52,7 @@
         "type": "official-source",
         "label": "Open Food Network Australia – Plattform",
         "url": "https://openfoodnetwork.org.au/",
-        "retrieved_at": "2026-08-24",
+        "retrieved_at": "2026-11-25",
         "note": "Offizielle projektnahe Seite, die den verlinkten öffentlichen Handlungs- oder Informationsweg belegt."
       },
       {
@@ -56,7 +60,7 @@
         "type": "official-source",
         "label": "Open Food Network Australia – über die Organisation",
         "url": "https://about.openfoodnetwork.org.au/about-us/",
-        "retrieved_at": "2026-08-24",
+        "retrieved_at": "2026-11-25",
         "note": "Offizielle Projektseite zu Gemeinschaft, Organisationsstruktur, kollektivem Entscheidungsanspruch und offener Software."
       },
       {
@@ -64,7 +68,7 @@
         "type": "official-source",
         "label": "Open Food Network Australia – Software Platform",
         "url": "https://about.openfoodnetwork.org.au/software-platform/",
-        "retrieved_at": "2026-08-24",
+        "retrieved_at": "2026-11-25",
         "note": "Offizielle Seite zur gemeinschaftlich getragenen Software, geteilten Entwicklungskosten und Nutzung durch Community Food Enterprises."
       },
       {
@@ -72,7 +76,7 @@
         "type": "official-source",
         "label": "Open Food Network Global Community Pledge v2",
         "url": "https://community.openfoodnetwork.org/t/community-pledge-v2-january-2020/1847",
-        "retrieved_at": "2026-08-24",
+        "retrieved_at": "2026-11-25",
         "note": "Offizieller Governance-Vertrag der globalen Community zu Commons-Ressourcen, Mitgliedspflichten, Rückbeiträgen, Aufnahme, Entscheidungen und Konflikten; Open Food Foundation ist als Affiliate aufgeführt."
       },
       {
@@ -80,7 +84,7 @@
         "type": "official-source",
         "label": "Open Food Network Australia – mitwirken",
         "url": "https://about.openfoodnetwork.org.au/join-us/",
-        "retrieved_at": "2026-07-16",
+        "retrieved_at": "2026-11-25",
         "note": "Offizielle projektnahe Seite, die den verlinkten öffentlichen Handlungs- oder Informationsweg belegt."
       }
     ]
@@ -89,9 +93,9 @@
     "state": "listed",
     "catalogued_at": "2026-07-16",
     "reviewed_by": "Commonworld editorial review",
-    "reviewed_at": "2026-08-24",
-    "next_review_at": "2026-11-24",
-    "notes": "Als digitale australische Commons-Infrastruktur ohne künstliche Ortsgeometrie veröffentlicht; organisatorische und kommerzielle Spannungen bleiben im Basisnachweis sichtbar."
+    "reviewed_at": "2026-12-07",
+    "next_review_at": "2027-02-23",
+    "notes": "Modellgestützte Quellenprüfung 07.12.2026: Fortlaufend öffentlich dokumentierte Plattform- und Community-Arbeit, keine Aussage über einzelne Transaktionen, tatsächliche Beitragsleistungen oder Abschluss des diskutierten Piloten. Wiedervorlage 2027-02-23."
   },
   "links": [
     {

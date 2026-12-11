@@ -6,6 +6,11 @@ import json
 from pathlib import Path
 
 try:
+    from scripts.commonworld_geo import compact_spatial_presence
+except ModuleNotFoundError:
+    from commonworld_geo import compact_spatial_presence
+
+try:
     from scripts.catalog_hierarchy_v2 import build_hierarchical_runtime_fixture
 except ModuleNotFoundError:  # Direct script execution adds scripts/ to sys.path.
     from catalog_hierarchy_v2 import build_hierarchical_runtime_fixture
@@ -24,15 +29,6 @@ def canonical_bytes(value: object) -> bytes:
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
-
-
-def public_points(record: dict) -> list[dict]:
-    result = []
-    for location in record.get("presence", {}).get("geographic", []):
-        if location.get("mode") == "hidden" or "geometry" not in location:
-            continue
-        result.append({"mode": location["mode"], "geometry": location["geometry"]})
-    return result
 
 
 def shard_key(identifier: str) -> str:
@@ -78,7 +74,6 @@ def clear_generated_catalog_files(shard_dir: Path, index_dir: Path, segment_root
 
 
 def compact_record(record: dict, detail: dict) -> dict:
-    digital = record.get("presence", {}).get("digital", {})
     return {
         "id": record["id"],
         "title": record["title"],
@@ -86,10 +81,7 @@ def compact_record(record: dict, detail: dict) -> dict:
         "actions": record.get("actions", []),
         "languages": record.get("languages", {}).get("codes", []),
         "access": record.get("access", {}).get("type"),
-        "presence": {
-            "geographic": public_points(record),
-            "digital": bool(digital.get("available")),
-        },
+        "presence": compact_spatial_presence(record),
         "activity": record.get("activity", {}).get("status", "unknown"),
         "detail": detail,
     }

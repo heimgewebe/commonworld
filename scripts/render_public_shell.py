@@ -190,6 +190,32 @@ def homepage(record: dict) -> str:
 
 
 
+
+def spatial_role_summary(record: dict, locale: str) -> str:
+    """The same role/status labels as the interactive catalog; no inferred geometry."""
+    presence = record.get("presence", {})
+    locations = presence.get("geographic", [])
+    entries = locations if locations else [presence.get("digital", {})]
+    labels = []
+    role_labels = {'practice_site': ('Praxisort', 'Practice site'), 'organization_site': ('Organisationsort', 'Organization site'), 'regional_reference': ('Regionaler Bezug', 'Regional context'), 'bioregional_reference': ('Bioregionaler Bezug', 'Bioregional context'), 'distributed_network': ('Verteiltes Netzwerk', 'Distributed network'), 'location_independent_digital': ('Ortsunabhängiges digitales Commons', 'Location-independent digital commons'), 'practice_site_reference': ('Praxisbezug (Orientierung)', 'Practice context (orientation)'), 'organization_site_reference': ('Organisationsbezug (Orientierung)', 'Organization context (orientation)'), 'reference_only': ('Bezug ohne öffentliche Geometrie', 'Context without public geometry'), 'withheld': ('Standortangaben nicht veröffentlicht', 'Location details not published'), 'unverified_geometry': ('Keine verifizierte Geometrie', 'No verified geometry'), 'orientation_only': ('Orientierungsanker, kein belegter Standort', 'Orientation anchor, not a verified site'), 'geographic_context': ('Geografischer Bezug', 'Geographic context')}
+    for location in entries:
+        role = location.get("spatial_role")
+        status = location.get("geometry_status")
+        if not role:
+            continue
+        if status == "orientation_only" and role in ("practice_site", "organization_site"):
+            role += "_reference"
+        if role not in role_labels:
+            continue
+        de, en = role_labels[role]
+        label = interface_static(locale, "spatial_" + role, de=de, en=en)
+        if status in ("reference_only", "withheld", "unverified_geometry"):
+            de, en = role_labels[status]
+            label += " · " + interface_static(locale, "spatial_" + status, de=de, en=en)
+        if label not in labels:
+            labels.append(label)
+    return " · ".join(labels)
+
 def presentation_label(record: dict, locale: str = FALLBACK_LOCALE, public_geo_locations: list[dict] | None = None) -> str:
     geo_locations = public_locations(record) if public_geo_locations is None else public_geo_locations
     has_geo = bool(geo_locations)
@@ -208,6 +234,9 @@ def presentation_label(record: dict, locale: str = FALLBACK_LOCALE, public_geo_l
     onsite = interface_static(locale, "on_site", de="Vor Ort", en="On site")
     digital = interface_static(locale, "digital", de="Digital", en="Digital")
     commons = interface_static(locale, "commons", de="Commons", en="Commons")
+    roles = spatial_role_summary(record, locale)
+    if roles:
+        return f"{roles} · {digital} · {digital_label}" if has_digital else roles
     if has_geo and has_digital:
         return f"{onsite} · {digital} · {digital_label}"
     if has_geo:
@@ -218,6 +247,9 @@ def presentation_label(record: dict, locale: str = FALLBACK_LOCALE, public_geo_l
 
 
 def location_summary(record: dict, locale: str = FALLBACK_LOCALE, public_geo_locations: list[dict] | None = None) -> str:
+    roles = spatial_role_summary(record, locale)
+    if roles:
+        return roles
     locations = record.get("presence", {}).get("geographic", [])
     if not isinstance(locations, list) or not locations:
         return interface_static(
@@ -553,7 +585,7 @@ def render_shell(root: Path = ROOT, locale: str = FALLBACK_LOCALE) -> str:
           <fieldset class="filter-group filter-group--location">
             <legend>Wo?</legend>
             <div class="location-filter-layout">
-              <fieldset class="filter-presence-group location-filter-block location-filter-block--presence"><legend>Erforderliche Präsenz</legend><div class="filter-presence-options"><label><input type="checkbox" id="filter-presence-geographic" name="presence" value="geographic" data-intent-filter="presence"> Vor Ort</label><label><input type="checkbox" id="filter-presence-digital" name="presence" value="digital" data-intent-filter="presence"> Digital</label></div><small class="filter-presence-note">Mehrere ausgewählte Merkmale müssen gemeinsam erfüllt sein (UND).</small></fieldset>
+              <fieldset class="filter-presence-group location-filter-block location-filter-block--presence"><legend>Erforderliche Präsenz</legend><div class="filter-presence-options"><label><input type="checkbox" id="filter-presence-geographic" name="presence" value="geographic" data-intent-filter="presence"> Geografischer Bezug</label><label><input type="checkbox" id="filter-presence-digital" name="presence" value="digital" data-intent-filter="presence"> Digital</label></div><small class="filter-presence-note">Mehrere ausgewählte Merkmale müssen gemeinsam erfüllt sein (UND).</small></fieldset>
               <div class="location-filter-block location-filter-block--destination">
                 <h3>Ortsbezug</h3>
                 <div class="spatial-destination-search">
@@ -567,7 +599,7 @@ def render_shell(root: Path = ROOT, locale: str = FALLBACK_LOCALE) -> str:
                   <button id="use-current-location" class="quiet-button" type="button">Meinen Standort verwenden</button>
                 </div>
                 <p id="geolocation-status" class="geolocation-status" role="status"></p>
-                <p class="spatial-search-note">Land und Umkreis schließen sich aus. Ein Umkreis wird erst nach Auswahl eines Orts oder Standorts aktiv. Die Ortssuche umfasst veröffentlichte Commonworld-Orte und Länder.</p>
+                <p class="spatial-search-note">Land und Umkreis schließen sich aus. Der Umkreis berücksichtigt belegte Praxisorte und Flächen; bei ungefähren Standorten gilt die Entfernung zum veröffentlichten Anker.</p>
               </div>
             </div>
           </fieldset>
@@ -637,14 +669,11 @@ def render_shell(root: Path = ROOT, locale: str = FALLBACK_LOCALE) -> str:
           <details class="map-legend">
             <summary>Kartenlegende</summary>
             <div class="legend-body">
-              <p class="legend-note">Farben zeigen die Commons-Art. In der Weltansicht werden Länder mit den Farben der dort über veröffentlichte Ortsbezüge belegten Commons-Arten anteilig gestreift. Beim Hineinzoomen wird die Darstellung regionaler und schließlich ortsgenau. Die Katalogabdeckung ist nicht bewertet; die Karte zeigt weder Dichte noch nachgewiesene Leere.</p>
+              <p class="legend-note">Farben zeigen die Commons-Art. Kreise markieren Praxisorte, umrandete Quadrate Organisationsorte. Flächen zeigen nur veröffentlichte Geometrien. Schriftfelder zeigen räumliche Bezüge, keine Gebietsgrenzen. Katalogabdeckung und Dichte sind nicht bewertet.</p>
               <ul id="commons-type-legend" class="legend-list" aria-label="Commons-Arten und Kartenzeichen"></ul>
               <ul class="legend-semantics">
-                <li><span class="legend-semantic-mark legend-semantic-mark--coverage" aria-hidden="true"></span>Länderstreifen: relative Verteilung der dokumentierten Commons-Arten im jeweiligen Land</li>
-                <li><span class="legend-semantic-mark legend-semantic-mark--count" aria-hidden="true"></span>Farbige Kreise: gröbere regionale Bündelung beim Hineinzoomen</li>
                 <li><span class="legend-semantic-mark legend-semantic-mark--withheld" aria-hidden="true"></span>Versteckte Ortsbezüge fließen nicht in die räumliche Darstellung ein</li>
               </ul>
-              <p class="legend-precision"><strong>Ortsgenauigkeit:</strong> Punkt = exakt, gestrichelte Fläche = ungefähr, durchgezogene Fläche = veröffentlichte Ausdehnung.</p>
               <div id="regional-context-legend" hidden></div>
             </div>
           </details>

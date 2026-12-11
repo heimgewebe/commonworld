@@ -16,6 +16,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+try:
+    from scripts.commonworld_geo import compact_spatial_presence
+except ModuleNotFoundError:
+    from commonworld_geo import compact_spatial_presence
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -230,17 +235,7 @@ def validate_fixture_locale_overlay(overlay: dict, records: list[dict]) -> None:
                 raise ValueError(f"fixture locale references unknown geographic labels: {identifier}: {sorted(unknown)}")
 
 
-def public_points(record: dict) -> list[dict]:
-    result = []
-    for location in record.get("presence", {}).get("geographic", []):
-        if location.get("mode") == "hidden" or "geometry" not in location:
-            continue
-        result.append({"mode": location["mode"], "geometry": copy.deepcopy(location["geometry"])})
-    return result
-
-
 def compact_projection(record: dict, detail: dict) -> dict:
-    digital = record.get("presence", {}).get("digital", {})
     return {
         "id": record["id"],
         "title": record["title"],
@@ -248,10 +243,7 @@ def compact_projection(record: dict, detail: dict) -> dict:
         "actions": list(record.get("actions", [])),
         "languages": list(record.get("languages", {}).get("codes", [])),
         "access": record.get("access", {}).get("type"),
-        "presence": {
-            "geographic": public_points(record),
-            "digital": bool(digital.get("available")),
-        },
+        "presence": compact_spatial_presence(record),
         "activity": record.get("activity", {}).get("status", "unknown"),
         "detail": detail,
     }

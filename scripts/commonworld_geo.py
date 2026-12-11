@@ -63,3 +63,34 @@ def public_locations(record: dict) -> list[dict]:
 
 def publicly_mappable(record: dict) -> bool:
     return bool(public_locations(record))
+
+
+def compact_spatial_presence(record: dict) -> dict:
+    """Project typed public relationships without manufacturing location facts."""
+    from copy import deepcopy
+
+    presence = record.get("presence", {})
+    public = []
+    non_geometric = []
+    for location in presence.get("geographic", []):
+        role = location.get("spatial_role")
+        status = location.get("geometry_status")
+        if location.get("mode") == "hidden":
+            if role is not None and status is not None:
+                non_geometric.append({"spatial_role": role, "geometry_status": status})
+            continue
+        if "geometry" not in location:
+            continue
+        entry = {"mode": location["mode"], "geometry": deepcopy(location["geometry"])}
+        if role is not None and status is not None:
+            entry.update(spatial_role=role, geometry_status=status)
+            if location["mode"] == "approximate":
+                entry["uncertainty_meters_min"] = location["uncertainty_meters_min"]
+        public.append(entry)
+    digital = presence.get("digital", {})
+    result = {"geographic": public, "digital": bool(digital.get("available"))}
+    if digital.get("spatial_role") is not None:
+        result["digital_spatial_role"] = digital["spatial_role"]
+    if non_geometric:
+        result["non_geometric"] = non_geometric
+    return result

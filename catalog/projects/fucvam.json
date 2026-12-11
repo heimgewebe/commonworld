@@ -32,7 +32,9 @@
             -34.89654
           ]
         },
-        "uncertainty_meters_min": 450
+        "uncertainty_meters_min": 450,
+        "spatial_role": "organization_site",
+        "geometry_status": "site_anchor"
       },
       {
         "id": "fucvam-homes",
@@ -41,7 +43,9 @@
         "privacy_note": "Wohnungen, Grundstücke und Bewohneradressen werden nicht aus Föderationsangaben rekonstruiert oder veröffentlicht.",
         "source_ids": [
           "fucvam-home"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

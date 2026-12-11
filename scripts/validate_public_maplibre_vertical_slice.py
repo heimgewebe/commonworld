@@ -704,8 +704,8 @@ def validate_public_maplibre_vertical_slice(root: Path = ROOT) -> list[str]:
     country_layer_retry = _javascript_function_source(app, "countryMapLayersMissing")
     if (
         "runtime.countryBoundaries" not in country_layer_retry
-        or "getSource(COUNTRY_MAP_SOURCE_ID)" not in country_layer_retry
-        or "getLayer('commonworld-country-compositions-base')" not in country_layer_retry
+        or "getSource(COUNTRY_HIT_SOURCE_ID)" not in country_layer_retry
+        or "getLayer(COUNTRY_HIT_LAYER_ID)" not in country_layer_retry
     ):
         errors.append("country layers must expose a bounded completeness check after boundary loading")
     if not re.search(
@@ -984,11 +984,7 @@ def validate_public_maplibre_vertical_slice(root: Path = ROOT) -> list[str]:
         "location_property": "location_id",
         "feature_count_source": "derived_public_geometry",
         "project_identity_count_source": "derived_public_geometry",
-        "layers": [
-            {"id": "commonworld-public-extents", "type": "fill", "minimum_zoom": 3.4, "representation_kind": "public_extent"},
-            {"id": "commonworld-approximate-zones", "type": "fill", "minimum_zoom": 3.4, "representation_kind": "approximate_zone", "uncertainty_radius_source": "uncertainty_meters_min", "local_zoom_selectable": True},
-            {"id": "commonworld-exact-anchors", "type": "circle", "minimum_zoom": 5.5, "representation_kind": "exact_anchor"},
-        ],
+        "layers": [{'id': 'commonworld-public-extents', 'type': 'fill', 'minimum_zoom': 3.4, 'representation_kind': 'public_extent'}, {'id': 'commonworld-public-extents-outline', 'type': 'line', 'minimum_zoom': 3.4, 'representation_kind': 'public_extent'}, {'id': 'commonworld-site-anchor-hit-targets', 'type': 'circle', 'representation_kinds': ['exact_anchor', 'approximate_anchor'], 'screen_pixels_only': True}, {'id': 'commonworld-practice-anchors', 'type': 'circle', 'spatial_role': 'practice_site', 'representation_kinds': ['exact_anchor', 'approximate_anchor']}, {'id': 'commonworld-organization-anchors', 'type': 'symbol', 'spatial_role': 'organization_site', 'representation_kinds': ['exact_anchor', 'approximate_anchor']}],
         "hidden_locations_excluded": True,
         "search_filters_same_source": True,
         "map_click_selects_commonproject_id": True,
@@ -996,9 +992,19 @@ def validate_public_maplibre_vertical_slice(root: Path = ROOT) -> list[str]:
         "semantic_zoom_levels": ["planet", "macroregion", "region", "local", "focus"],
         "semantic_zoom_catalog_assignment_forbidden": True,
         "location_line": True,
+        "country_boundaries_navigation_only": True,
+        "orientation_references_separate_from_site_geojson": True,
+        "overlap_selection_deduplicated_by_identity": True,
     }
     if contract.get("geographic_surface") != expected_geographic_surface:
         errors.append("public MapLibre geographic surface contract mismatch")
+    layer_source = _javascript_function_source(app, "ensurePublicMapLayers")
+    if any(layer["id"] not in layer_source for layer in expected_geographic_surface["layers"]):
+        errors.append("current role-specific map layers missing from runtime")
+    if any(token in app for token in ("commonworld-country-compositions-base", "commonworld-approximate-zones")):
+        errors.append("runtime must not paint countries or minimum uncertainty as site areas")
+    if "distinctMapProjectHits" not in app or "chooseMapProject" not in app:
+        errors.append("overlapping site selection must retain distinct project identities")
     digital_surface = contract.get("digital_sphere", {}) if isinstance(contract.get("digital_sphere"), dict) else {}
     for key, expected in {
         "taxonomy_contract": "contracts/commonworld/digital-ring-taxonomy.contract.json",

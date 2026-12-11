@@ -33,7 +33,9 @@
             41.9830806
           ]
         },
-        "uncertainty_meters_min": 400
+        "uncertainty_meters_min": 400,
+        "spatial_role": "organization_site",
+        "geometry_status": "site_anchor"
       },
       {
         "id": "som-energia-private-sites",
@@ -42,7 +44,9 @@
         "privacy_note": "Private Anschlüsse und nicht einzeln redaktionell geprüfte Anlagen werden nicht aus Projektkarten rekonstruiert.",
         "source_ids": [
           "som-energia-home"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

@@ -8,7 +8,7 @@ import {
   localeScriptForMatching,
   localeSwitchHref,
   normalizeLocale,
-} from './commonworld-i18n.mjs?v=08a3cee2924d';
+} from './commonworld-i18n.mjs?v=553d390f1045';
 
 export const UI_LOCALE_STORAGE_KEY = 'commonworld.ui-locale';
 export const UI_LOCALE_QUERY_PARAMETER = 'ui_lang';

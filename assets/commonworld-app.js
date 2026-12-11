@@ -1,7 +1,7 @@
 import { PUBLIC_REGIONAL_CONTEXTS } from './commonworld-regional-contexts.mjs?v=08b88be317db';
-import { BOOTSTRAP_RECORDS } from './commonworld-bootstrap-catalog.mjs?v=c2bf88f5dd19';
-import { createCatalogLoadCache, loadCatalogAggregate, loadCatalogDetail, loadCatalogShard, shardKeyForIdentity } from './commonworld-catalog-runtime.mjs?v=25d37dcafe15';
-import { actionLabel, documentDirection, documentLocale, localizeCatalogRecords, text as i18nText, themeLabel, wave1LocalePackReady } from './commonworld-i18n.mjs?v=08a3cee2924d';
+import { BOOTSTRAP_RECORDS } from './commonworld-bootstrap-catalog.mjs?v=db7d45adf63b';
+import { catalogShadowMatches, createCatalogLoadCache, loadCatalogAggregate, loadCatalogDetail, loadCatalogShard, shardKeyForIdentity } from './commonworld-catalog-runtime.mjs?v=05ef1d09d3d6';
+import { actionLabel, documentDirection, documentLocale, localizeCatalogRecords, text as i18nText, themeLabel, wave1LocalePackReady } from './commonworld-i18n.mjs?v=553d390f1045';
 import {
   COMMONS_TYPE_COLOR_TOKENS,
   COMMONS_TYPE_VALUES,
@@ -37,6 +37,10 @@ import {
   projectedGlobeCircle,
   publicGeographicLocations,
   publicGeographicRepresentationKind,
+  spatialRoleLabel,
+  recordSpatialRoleSummary,
+  referenceNavigationTarget,
+  distinctMapProjectHits,
   publicProjectNavigationTarget,
   quantizeSpherePixel,
   representativeGeometryPoint,
@@ -64,7 +68,7 @@ import {
   sortRecords,
   stateFromSearch,
   visibleDigitalNodes,
-} from './commonworld-core.mjs?v=533dc7994340';
+} from './commonworld-core.mjs?v=4d9c06ca15f2';
 
 const LOCALE = documentLocale();
 const DOCUMENT_DIRECTION = documentDirection(LOCALE);
@@ -107,7 +111,8 @@ function renderRegionalContextLegend(records) {
   const container = document.querySelector('#regional-context-legend');
   if (!container) return;
   const visibleIds = new Set(records.map(record => record.id));
-  const hasContexts = PUBLIC_REGIONAL_CONTEXTS.some(context => visibleIds.has(context.project_id));
+  const hasContexts = PUBLIC_REGIONAL_CONTEXTS.some(context => visibleIds.has(context.project_id))
+    || records.some(record => publicGeographicLocations(record).some(location => location.geometry_status === 'orientation_only'));
   container.hidden = !hasContexts;
   const locale = regionalContextLocale();
   applyContentLanguage(container, locale);
@@ -175,6 +180,44 @@ function updateRegionalContextLabels(records = visibleRecords()) {
           const marker = new window.maplibregl.Marker({ element: button, anchor: 'center' })
             .setLngLat([(west + east) / 2, (south + north) / 2])
             .addTo(runtime.map);
+          entry = { marker, button };
+          runtime.regionalLabels.set(key, entry);
+        }
+        entry.button.classList.toggle('is-selected', selected === record.id);
+        entry.button.setAttribute('aria-pressed', String(selected === record.id));
+      }
+    }
+    for (const record of records) {
+      if (regionalContexts(record.id).length) continue;
+      for (const location of publicGeographicLocations(record)) {
+        if (location.geometry_status !== 'orientation_only' || location.geometry.type !== 'Point') continue;
+        // Do not create a generic midpoint for a distributed network.
+        // Show a selected explicit reference, or regional/organizational
+        // orientation labels at useful detail levels.
+        if (selected !== record.id && (location.spatial_role === 'distributed_network' || zoom < 3.4 || zoom >= 5.5)) continue;
+        const key = 'typed-reference:' + record.id + ':' + location.id;
+        wanted.add(key);
+        let entry = runtime.regionalLabels.get(key);
+        if (!entry) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'regional-reference-label';
+          button.dataset.regionalProjectId = record.id;
+          button.dataset.referenceKind = location.spatial_role;
+          const caption = document.createElement('span');
+          caption.className = 'regional-reference-kind';
+          caption.textContent = spatialRoleLabel(location, LOCALE);
+          const title = document.createElement('span');
+          title.textContent = record.title;
+          applyTitleLanguage(title, record);
+          button.append(caption, title);
+          button.title = t('spatial_orientation_only', 'Orientierungsanker, kein belegter Standort');
+          button.addEventListener('click', event => {
+            event.stopPropagation();
+            selectProject(record.id, { trigger: button });
+          });
+          const marker = new window.maplibregl.Marker({ element: button, anchor: 'center' })
+            .setLngLat(location.geometry.coordinates).addTo(runtime.map);
           entry = { marker, button };
           runtime.regionalLabels.set(key, entry);
         }
@@ -266,22 +309,17 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const LOCAL_FALLBACK_STYLE = Object.freeze({ version: 8, sources: {}, layers: [{ id: 'commonworld-fallback', type: 'background', paint: { 'background-color': '#0d2426' } }] });
 const PRESENTATION_STORAGE_KEY = 'commonworld.presentation';
 const PUBLIC_MAP_SOURCE_ID = 'commonworld-public-representations';
-const COUNTRY_MAP_SOURCE_ID = 'commonworld-country-compositions';
 const COUNTRY_HIT_SOURCE_ID = 'commonworld-country-navigation';
 const COUNTRY_HIT_LAYER_ID = 'commonworld-country-navigation-hit';
-const COUNTRY_BOUNDARIES_URL = './assets/map/commonworld-country-boundaries.geojson?v=ed78f3393107';
-const PUBLIC_MAP_INTERACTIVE_LAYER_IDS = Object.freeze(['commonworld-public-extents', 'commonworld-approximate-zones', 'commonworld-exact-anchor-hit-targets', 'commonworld-exact-anchors']);
+const COUNTRY_BOUNDARIES_URL = './assets/map/commonworld-country-boundaries.geojson?v=24bc868e02f1';
+const PUBLIC_MAP_INTERACTIVE_LAYER_IDS = Object.freeze(['commonworld-public-extents', 'commonworld-site-anchor-hit-targets', 'commonworld-practice-anchors', 'commonworld-organization-anchors']);
 
 const COMMONS_TYPE_COLORS = [
   'match', ['get', 'commons_type'],
   ...COMMONS_TYPE_VALUES.flatMap((type) => [type, COMMONS_TYPE_COLOR_TOKENS[type]]),
   COMMONS_TYPE_COLOR_TOKENS.other,
 ];
-const COUNTRY_DOMINANT_COLORS = [
-  'match', ['get', 'dominant_commons_type'],
-  ...COMMONS_TYPE_VALUES.flatMap((type) => [type, COMMONS_TYPE_COLOR_TOKENS[type]]),
-  COMMONS_TYPE_COLOR_TOKENS.other,
-];
+
 
 const ACTION_LINK_TYPES = new Set(['visit', 'use', 'borrow', 'learn', 'contribute', 'volunteer', 'donate', 'contact', 'replicate']);
 const INTENT_FILTER_NAMES = Object.freeze(['commons_type', 'presence', 'action', 'language', 'access', 'freshness', 'curation']);
@@ -667,59 +705,6 @@ function bootstrapRecords() {
   return localized.records;
 }
 
-function sortedUniqueStrings(values) {
-  return [...new Set(Array.isArray(values) ? values : [])].sort();
-}
-
-function canonicalComparisonValue(value) {
-  if (Array.isArray(value)) return value.map(canonicalComparisonValue);
-  if (!value || typeof value !== 'object') return value;
-  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalComparisonValue(value[key])]));
-}
-
-function stableComparisonJson(value) {
-  return JSON.stringify(canonicalComparisonValue(value));
-}
-
-function normalizedCompactGeographic(locations) {
-  return (Array.isArray(locations) ? locations : [])
-    .filter((location) => location?.mode !== 'hidden' && location?.geometry)
-    .map((location) => ({ mode: location.mode, geometry: location.geometry }))
-    .sort((left, right) => stableComparisonJson(left).localeCompare(stableComparisonJson(right)));
-}
-
-function compactProjectionFromCanonical(record) {
-  return {
-    id: record.id,
-    title: record.title,
-    themes: sortedUniqueStrings(record.themes),
-    actions: sortedUniqueStrings(record.actions),
-    languages: sortedUniqueStrings(record.languages?.codes),
-    access: record.access?.type ?? null,
-    presence: {
-      geographic: normalizedCompactGeographic(record.presence?.geographic),
-      digital: record.presence?.digital?.available === true,
-    },
-    activity: record.activity?.status ?? 'unknown',
-  };
-}
-
-function normalizedCompactShardRecord(record) {
-  return {
-    id: record.id,
-    title: record.title,
-    themes: sortedUniqueStrings(record.themes),
-    actions: sortedUniqueStrings(record.actions),
-    languages: sortedUniqueStrings(record.languages),
-    access: record.access ?? null,
-    presence: {
-      geographic: normalizedCompactGeographic(record.presence?.geographic),
-      digital: record.presence?.digital === true,
-    },
-    activity: record.activity ?? 'unknown',
-  };
-}
-
 function setCatalogRecordShadowState(state, { identifier = null, key = null } = {}) {
   setDatasetIfChanged(elements.stage, 'catalogRecordShadow', state);
   if (identifier) setDatasetIfChanged(elements.stage, 'catalogRecordShadowId', identifier);
@@ -870,7 +855,7 @@ async function observeCatalogRecordShadow(identifier = runtime.state.project, { 
     const canonical = runtime.canonicalRecordsById.get(identifier);
     const compactParity = matches.length === 1
       && canonical
-      && stableComparisonJson(normalizedCompactShardRecord(matches[0])) === stableComparisonJson(compactProjectionFromCanonical(canonical));
+      && catalogShadowMatches(canonical, matches[0], { compact: true });
     if (!compactParity) {
       setCatalogRecordShadowState('mismatch', { identifier, key });
       setCatalogDetailShadowState('mismatch', { identifier, key });
@@ -887,8 +872,7 @@ async function observeCatalogRecordShadow(identifier = runtime.state.project, { 
     if (observation !== runtime.catalogRecordShadowGeneration || runtime.state.project !== identifier) return;
     const detailParity = detail.identity === identifier
       && canonical
-      && stableComparisonJson(compactProjectionFromCanonical(detail.record))
-        === stableComparisonJson(compactProjectionFromCanonical(canonical));
+      && catalogShadowMatches(canonical, detail.record);
     if (detailParity) {
       runtime.catalogDetailRecordsById.set(identifier, {
         generation: runtime.catalogPlatform.manifest.generation,
@@ -1597,50 +1581,6 @@ function parseHexColor(value) {
   return [(number >> 16) & 255, (number >> 8) & 255, number & 255, 255];
 }
 
-function countryCompositionSegments(key) {
-  return String(key ?? '').split('|').map((segment) => {
-    const separator = segment.lastIndexOf(':');
-    if (separator <= 0) return null;
-    const type = segment.slice(0, separator);
-    const count = Number.parseInt(segment.slice(separator + 1), 10);
-    return COMMONS_TYPE_VALUES.includes(type) && Number.isFinite(count) && count > 0 ? [type, count] : null;
-  }).filter(Boolean);
-}
-
-function countryPatternImage(segments, width = 96, height = 16) {
-  const total = segments.reduce((sum, [, count]) => sum + count, 0);
-  const data = new Uint8Array(width * height * 4);
-  let start = 0;
-  let cumulative = 0;
-  segments.forEach(([type, count], index) => {
-    cumulative += count;
-    const end = index === segments.length - 1 ? width : Math.max(start + 1, Math.round(width * cumulative / total));
-    const [red, green, blue, alpha] = parseHexColor(COMMONS_TYPE_COLOR_TOKENS[type]);
-    for (let y = 0; y < height; y += 1) {
-      for (let x = start; x < Math.min(width, end); x += 1) {
-        const offset = (y * width + x) * 4;
-        data[offset] = red;
-        data[offset + 1] = green;
-        data[offset + 2] = blue;
-        data[offset + 3] = alpha;
-      }
-    }
-    start = Math.min(width, end);
-  });
-  return { width, height, data };
-}
-
-function ensureCountryCompositionPatterns(data) {
-  if (!runtime.map) return;
-  for (const feature of data.features ?? []) {
-    const patternName = feature?.properties?.composition_pattern;
-    if (!patternName || runtime.map.hasImage(patternName)) continue;
-    const segments = countryCompositionSegments(feature?.properties?.composition_key);
-    if (segments.length === 0) continue;
-    runtime.map.addImage(patternName, countryPatternImage(segments), { pixelRatio: 1 });
-  }
-}
-
 function publishCountryMapDiagnostics(data) {
   elements.stage.dataset.countryMapFeatures = String(data.features.length);
   elements.stage.dataset.countryMapIds = data.features
@@ -1651,13 +1591,10 @@ function publishCountryMapDiagnostics(data) {
 }
 
 function updateCountryMapData() {
+  // Country boundaries support navigation only, not a territorial claim.
   if (!runtime.mapReady || !runtime.map || !runtime.countryBoundaries) return;
-  const source = runtime.map.getSource(COUNTRY_MAP_SOURCE_ID);
-  if (!source || typeof source.setData !== 'function') return;
   const data = currentCountryMapData();
-  ensureCountryCompositionPatterns(data);
   if (runtime.lastCountryMapData !== data) {
-    source.setData(data);
     runtime.lastCountryMapData = data;
     runtime.countryMapUpdateCount += 1;
   }
@@ -1666,8 +1603,8 @@ function updateCountryMapData() {
 
 function countryMapLayersMissing() {
   if (!runtime.countryBoundaries) return false;
-  return !runtime.map?.getSource(COUNTRY_MAP_SOURCE_ID)
-    || !runtime.map.getLayer('commonworld-country-compositions-base');
+  return !runtime.map?.getSource(COUNTRY_HIT_SOURCE_ID)
+    || !runtime.map.getLayer(COUNTRY_HIT_LAYER_ID);
 }
 
 function firstSymbolLayerId() {
@@ -1691,54 +1628,6 @@ function ensureCountryMapLayers() {
         'fill-opacity': 0.001,
       },
     }, firstSymbolLayerId());
-  }
-  const data = currentCountryMapData();
-  ensureCountryCompositionPatterns(data);
-  if (!runtime.map.getSource(COUNTRY_MAP_SOURCE_ID)) {
-    runtime.map.addSource(COUNTRY_MAP_SOURCE_ID, { type: 'geojson', data });
-    runtime.lastCountryMapData = data;
-    publishCountryMapDiagnostics(data);
-  }
-  const beforeId = firstSymbolLayerId();
-  if (!runtime.map.getLayer('commonworld-country-compositions-base')) {
-    runtime.map.addLayer({
-      id: 'commonworld-country-compositions-base',
-      type: 'fill',
-      source: COUNTRY_MAP_SOURCE_ID,
-      minzoom: 0,
-      maxzoom: 5.5,
-      paint: {
-        'fill-color': COUNTRY_DOMINANT_COLORS,
-        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.78, 2.6, 0.74, 3.4, 0.62, 4.5, 0.42, 5.2, 0.18, 5.5, 0],
-      },
-    }, beforeId);
-  }
-  if (!runtime.map.getLayer('commonworld-country-compositions')) {
-    runtime.map.addLayer({
-      id: 'commonworld-country-compositions',
-      type: 'fill',
-      source: COUNTRY_MAP_SOURCE_ID,
-      minzoom: 0,
-      maxzoom: 5.5,
-      paint: {
-        'fill-pattern': ['image', ['get', 'composition_pattern']],
-        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 0, 1, 2.6, 0.98, 3.4, 0.92, 4.5, 0.72, 5.2, 0.34, 5.5, 0],
-      },
-    }, beforeId);
-  }
-  if (!runtime.map.getLayer('commonworld-country-compositions-outline')) {
-    runtime.map.addLayer({
-      id: 'commonworld-country-compositions-outline',
-      type: 'line',
-      source: COUNTRY_MAP_SOURCE_ID,
-      minzoom: 0,
-      maxzoom: 5.5,
-      paint: {
-        'line-color': 'rgba(245, 243, 233, 0.68)',
-        'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.5, 3, 1.1, 5.2, 1.4],
-        'line-opacity': ['interpolate', ['linear'], ['zoom'], 0, 0.72, 3.4, 0.6, 4.8, 0.38, 5.5, 0],
-      },
-    }, beforeId);
   }
   orderPublicMapLayers();
   updateCountryMapData();
@@ -1828,15 +1717,11 @@ function renderMapLegend() {
 function publicMapLayerOrder() {
   return [
     COUNTRY_HIT_LAYER_ID,
-    'commonworld-country-compositions-base',
-    'commonworld-country-compositions',
-    'commonworld-country-compositions-outline',
     'commonworld-public-extents',
-    'commonworld-approximate-zones',
     'commonworld-public-extents-outline',
-    'commonworld-approximate-zones-outline',
-    'commonworld-exact-anchor-hit-targets',
-    'commonworld-exact-anchors',
+    'commonworld-site-anchor-hit-targets',
+    'commonworld-practice-anchors',
+    'commonworld-organization-anchors',
   ];
 }
 
@@ -1895,63 +1780,55 @@ function ensurePublicMapLayers() {
       },
     });
   }
-  if (!runtime.map.getLayer('commonworld-approximate-zones')) {
+  const pointFilter = ['in', ['get', 'representation_kind'], ['literal', ['exact_anchor', 'approximate_anchor']]];
+  if (!runtime.map.getLayer('commonworld-site-anchor-hit-targets')) {
     runtime.map.addLayer({
-      id: 'commonworld-approximate-zones',
-      type: 'fill',
-      source: PUBLIC_MAP_SOURCE_ID,
-      minzoom: 3.4,
-      filter: ['==', ['get', 'representation_kind'], 'approximate_zone'],
-      paint: {
-        'fill-color': COMMONS_TYPE_COLORS,
-        'fill-opacity': ['interpolate', ['linear'], ['zoom'], 3.4, 0.04, 4.4, 0.2, 12, 0.14, 18, 0.09],
-      },
-    });
-  }
-  if (!runtime.map.getLayer('commonworld-approximate-zones-outline')) {
-    runtime.map.addLayer({
-      id: 'commonworld-approximate-zones-outline',
-      type: 'line',
-      source: PUBLIC_MAP_SOURCE_ID,
-      minzoom: 3.4,
-      filter: ['==', ['get', 'representation_kind'], 'approximate_zone'],
-      paint: {
-        'line-color': COMMONS_TYPE_COLORS,
-        'line-width': 2,
-        'line-dasharray': [2, 2],
-        'line-opacity': ['interpolate', ['linear'], ['zoom'], 3.4, 0.3, 4.4, 0.82],
-      },
-    });
-  }
-  if (!runtime.map.getLayer('commonworld-exact-anchor-hit-targets')) {
-    runtime.map.addLayer({
-      id: 'commonworld-exact-anchor-hit-targets',
+      id: 'commonworld-site-anchor-hit-targets',
       type: 'circle',
       source: PUBLIC_MAP_SOURCE_ID,
-      minzoom: 5,
-      filter: ['==', ['get', 'representation_kind'], 'exact_anchor'],
-      paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 18, 8, 22, 12, 26],
-        'circle-color': '#FFFFFF',
-        'circle-opacity': 0.01,
-        'circle-stroke-width': 0,
-      },
+      filter: pointFilter,
+      paint: { 'circle-radius': 21, 'circle-color': '#ffffff', 'circle-opacity': 0.01 },
     });
   }
-  if (!runtime.map.getLayer('commonworld-exact-anchors')) {
+  if (!runtime.map.getLayer('commonworld-practice-anchors')) {
     runtime.map.addLayer({
-      id: 'commonworld-exact-anchors',
+      id: 'commonworld-practice-anchors',
       type: 'circle',
       source: PUBLIC_MAP_SOURCE_ID,
-      minzoom: 5,
-      filter: ['==', ['get', 'representation_kind'], 'exact_anchor'],
+      filter: ['all', pointFilter, ['!=', ['get', 'spatial_role'], 'organization_site']],
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 7, 8, 10, 12, 13],
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 4, 5, 7, 12, 11],
         'circle-color': COMMONS_TYPE_COLORS,
-        'circle-opacity': 0.94,
-        'circle-stroke-color': '#FFFFFF',
-        'circle-stroke-width': 2.25,
+        'circle-opacity': ['case', ['==', ['get', 'location_mode'], 'approximate'], 0, 0.95],
+        'circle-stroke-color': ['case', ['==', ['get', 'location_mode'], 'approximate'], COMMONS_TYPE_COLORS, '#ffffff'],
+        'circle-stroke-width': ['case', ['==', ['get', 'location_mode'], 'approximate'], 2.5, 1.25],
       },
+    });
+  }
+  for (const type of COMMONS_TYPE_VALUES) {
+    for (const mode of ['exact', 'approximate']) {
+      const image = 'commonworld-organization-square-' + type + '-' + mode;
+      if (runtime.map.hasImage(image)) continue;
+      const width = 28, height = 28, data = new Uint8Array(width * height * 4);
+      const [red, green, blue] = parseHexColor(COMMONS_TYPE_COLOR_TOKENS[type]);
+      for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+        const edge = Math.min(x, y, width - 1 - x, height - 1 - y);
+        if (edge < 2 || edge > 6) continue;
+        const along = Math.min(x, width - 1 - x) < Math.min(y, height - 1 - y) ? y : x;
+        if (mode === 'approximate' && along >= 9 && along <= 18) continue;
+        const i = (y * width + x) * 4;
+        data[i] = red; data[i + 1] = green; data[i + 2] = blue; data[i + 3] = 255;
+      }
+      runtime.map.addImage(image, { width, height, data }, { pixelRatio: 2 });
+    }
+  }
+  if (!runtime.map.getLayer('commonworld-organization-anchors')) {
+    runtime.map.addLayer({
+      id: 'commonworld-organization-anchors',
+      type: 'symbol',
+      source: PUBLIC_MAP_SOURCE_ID,
+      filter: ['all', pointFilter, ['==', ['get', 'spatial_role'], 'organization_site']],
+      layout: { 'icon-image': ['concat', 'commonworld-organization-square-', ['get', 'commons_type'], '-', ['get', 'location_mode']], 'icon-size': ['interpolate', ['linear'], ['zoom'], 0, 0.7, 5, 1, 12, 1.4], 'icon-allow-overlap': true, 'icon-ignore-placement': true },
     });
   }
   orderPublicMapLayers();
@@ -2274,7 +2151,7 @@ function closeDiscovery({ restoreFocus = false } = {}) {
 }
 
 function filterControlLabel(name, value) {
-  if (name === 'presence') return value === 'geographic' ? t('presence_geographic', 'Vor Ort') : t('presence_digital', 'Digital');
+  if (name === 'presence') return value === 'geographic' ? t('spatial_geographic_context', 'Geografischer Bezug') : t('presence_digital', 'Digital');
   const control = elements.filterSelects.find((candidate) => candidate.dataset.intentFilter === name && candidate.type !== 'checkbox');
   const option = control ? [...control.options].find((candidate) => candidate.value === value) : null;
   return option?.textContent?.trim() || String(value);
@@ -2719,12 +2596,16 @@ function directActionLinks(record) {
 function resultLocationLabel(record) {
   const contexts = regionalContexts(record.id);
   if (contexts.length && !publicGeographicLocations(record).length) return contexts.map(regionalContextCaption).join(' · ');
+  const roles = recordSpatialRoleSummary(record, LOCALE);
+  if (roles) return roles;
   const publicCount = publicGeographicLocations(record).length;
   if (publicCount > 0) return publicCount === 1 ? t('one_public_location', '1 öffentlicher Ort') : t('public_locations', '{count} öffentliche Orte', { count: publicCount });
   return hasDigitalPresence(record) ? t('location_independent_digital', 'Ortsunabhängige digitale Präsenz') : t('no_public_geometry', 'Keine öffentliche Geometrie');
 }
 
 function resultPresenceLabel(record) {
+  const roles = recordSpatialRoleSummary(record, LOCALE);
+  if (roles) return hasDigitalPresence(record) ? roles + ' · ' + t('presence_digital', 'Digital') : roles;
   const isGeographic = publicGeographicLocations(record).length > 0;
   const isDigital = hasDigitalPresence(record);
   if (isGeographic && isDigital) return t('presence_both', 'Vor Ort + digital');
@@ -2737,8 +2618,8 @@ function resultMetaLabel(record) {
   const contexts = regionalContexts(record.id);
   const parts = [commonsTypeLabel(record, LOCALE)];
   if (publicGeographicLocations(record).length || hasDigitalPresence(record) || !contexts.length) parts.push(resultPresenceLabel(record));
-  const publicCount = publicGeographicLocations(record).length;
-  if (publicCount > 0) parts.push(publicCount === 1 ? t('one_public_location', '1 öffentlicher Ort') : t('public_locations', '{count} öffentliche Orte', { count: publicCount }));
+  const publicCount = publicGeographicLocations(record).filter(location => location.geometry_status !== 'orientation_only').length;
+  if (publicCount > 0 && !recordSpatialRoleSummary(record, LOCALE)) parts.push(publicCount === 1 ? t('one_public_location', '1 öffentlicher Ort') : t('public_locations', '{count} öffentliche Orte', { count: publicCount }));
   return parts.join(' · ');
 }
 
@@ -2882,7 +2763,7 @@ function createRuntimeCatalogCard(record) {
 }
 
 function geographicSelectionSummary(records) {
-  const geographicRecords = records.filter((record) => publicGeographicLocations(record).length > 0);
+  const geographicRecords = records.filter((record) => publicGeographicLocations(record).some(location => location.geometry_status === 'site_anchor'));
   if (geographicRecords.length === 0) {
     return t('no_spatial_commons', 'Keine räumlich öffentlich belegten Commons in dieser Auswahl. Katalogabdeckung nicht bewertet.');
   }
@@ -3148,6 +3029,7 @@ function performSpatialNavigation(identifier, viewId = null) {
   );
   if (viewId && !view) return false;
   let target = viewId ? null : publicProjectNavigationTarget(publicMapData, identifier);
+  if (!target && !viewId && !view) target = referenceNavigationTarget(runtime.recordsById.get(identifier));
   if (!target && view) {
     const [west, south, east, north] = view.view_bounds;
     target = { kind: 'regional-context', bounds: [[west, south], [east, north]], viewId: view.id };
@@ -4261,6 +4143,7 @@ function wireControls() {
       return;
     }
     if (event.key !== 'Escape') return;
+    if (document.querySelector('#map-project-choices[open]')) return;
     if (runtime.activeOverlay === 'settings') closeSettings();
     else if (runtime.activeOverlay === 'discovery') closeDiscovery({ restoreFocus: true });
     else if (runtime.state.project) clearProject();
@@ -4303,17 +4186,61 @@ function updateMapPointerCursor() {
   if (canvas.style.cursor !== cursor) canvas.style.cursor = cursor;
 }
 
+function chooseMapProject(ids) {
+  const trigger = runtime.map.getCanvas();
+  if (ids.length === 1) {
+    selectProject(ids[0], { trigger });
+    return;
+  }
+  const existing = document.querySelector('#map-project-choices');
+  if (existing) return;
+  const dialog = document.createElement('dialog');
+  dialog.id = 'map-project-choices';
+  dialog.className = 'map-project-choices';
+  const title = document.createElement('h3');
+  title.id = 'map-project-choices-title';
+  title.textContent = t('map_project_choices_title', 'Commons an dieser Stelle');
+  dialog.setAttribute('aria-labelledby', title.id);
+  dialog.append(title);
+  let selected = false;
+  for (const id of ids) {
+    const record = runtime.recordsById.get(id);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiet-button';
+    button.textContent = record.title + ' · ' + (recordSpatialRoleSummary(record, LOCALE) || resultPresenceLabel(record));
+    button.addEventListener('click', () => {
+      selected = true;
+      dialog.close();
+      selectProject(id, { trigger });
+    });
+    dialog.append(button);
+  }
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.className = 'quiet-button';
+  cancel.textContent = t('map_project_choices_close', 'Schließen');
+  cancel.addEventListener('click', () => dialog.close());
+  dialog.append(cancel);
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (!selected) trigger.focus({ preventScroll: true });
+  }, { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 function bindPublicMapInteractions() {
   if (!runtime.map || runtime.mapInteractionsBound) return;
   runtime.mapInteractionsBound = true;
   runtime.map.on('click', (event) => {
     const projectLayers = interactivePublicMapLayers();
-    const projectFeature = projectLayers.length
-      ? runtime.map.queryRenderedFeatures(event.point, { layers: projectLayers })[0]
-      : null;
-    const projectIdentifier = projectFeature?.properties?.project_id;
-    if (typeof projectIdentifier === 'string') {
-      selectProject(projectIdentifier, { trigger: runtime.map.getCanvas() });
+    const projectFeatures = projectLayers.length
+      ? runtime.map.queryRenderedFeatures(event.point, { layers: projectLayers })
+      : [];
+    const projectIds = distinctMapProjectHits(projectFeatures, runtime.recordsById);
+    if (projectIds.length) {
+      chooseMapProject(projectIds);
       return;
     }
     if (!runtime.map.getLayer(COUNTRY_HIT_LAYER_ID)) return;

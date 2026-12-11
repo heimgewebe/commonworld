@@ -23,7 +23,9 @@
         "privacy_note": "Keine künstliche Projektgeometrie: Der Länderbezug bleibt ohne Punkt; Energieanlagen, Wohnungen und Mitgliedsstandorte werden nicht rekonstruiert.",
         "source_ids": [
           "cen-nz-home"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       },
       {
         "id": "cen-member-sites",
@@ -32,7 +34,9 @@
         "privacy_note": "Einzelne Anlagen, Haushalte und Mitgliedsstandorte werden nicht aus Netzwerkangaben rekonstruiert.",
         "source_ids": [
           "cen-nz-home"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

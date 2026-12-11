@@ -21,7 +21,9 @@
         "privacy_note": "Region und gemeinschaftlicher Wirkungsraum sind belegt; ohne gesondert verifizierte öffentliche Geometrie wird kein künstlicher Ortsmarker gesetzt.",
         "source_ids": [
           "sungai-utik-community-forest-home"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

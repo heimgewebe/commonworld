@@ -21,7 +21,8 @@
       "label": "Freie Office-Suite und offene Mitwirkungswege",
       "source_ids": [
         "libreoffice-home"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

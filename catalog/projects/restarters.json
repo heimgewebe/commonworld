@@ -25,7 +25,8 @@
       "source_ids": [
         "restarters-about",
         "restarters-community"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

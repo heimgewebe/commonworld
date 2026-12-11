@@ -26,7 +26,8 @@
         "open-library-about",
         "open-library-faq",
         "open-library-volunteer"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

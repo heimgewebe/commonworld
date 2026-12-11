@@ -50,6 +50,8 @@ import {
   MAX_MAP_ZOOM,
   evidencedRelations,
   publicMapFeatureCollection,
+  referenceNavigationTarget,
+  recordMatchesNearby,
 } from './assets/commonworld-core.mjs';
 
 const manifest = JSON.parse(fs.readFileSync('./catalog/catalog.json', 'utf8'));
@@ -60,6 +62,8 @@ console.log(JSON.stringify({
   geojson: publicMapFeatureCollection(records),
   relations: evidencedRelations(records),
   maximum_map_zoom: MAX_MAP_ZOOM,
+  reference_target: referenceNavigationTarget(records.find(r => r.id === 'freifunk-hamburg')),
+  nearby_reference_matches: recordMatchesNearby(records.find(r => r.id === 'freifunk-hamburg'), [9.944545738399, 53.558314876911], 0),
 }));
 """
     result = subprocess.run(
@@ -181,9 +185,15 @@ def validate_presence_axes(root: Path = ROOT) -> list[str]:
         or map_contract.get("dual_presence_duplication_forbidden") is not True
     ):
         errors.append("T006 hidden-location, invented-coordinate or duplication protection missing")
+    if (
+        map_contract.get("representation_kinds") != ["exact_anchor", "approximate_anchor", "public_extent"]
+        or map_contract.get("orientation_references_excluded_from_site_geojson") is not True
+        or map_contract.get("approximate_geometry_is_point_not_area") is not True
+    ):
+        errors.append("T006 site geometry and orientation contract mismatch")
     if map_contract.get("runtime_projection") != {
         "catalog_snapshot_frozen_after_install": True,
-        "approximate_zones_precomputed_per_catalog_install": True,
+        "site_features_precomputed_per_catalog_install": True,
         "relations_precomputed_per_catalog_install": True,
         "feature_collection_cache_entries_max": 64,
         "identical_projection_reuses_object_identity": True,
@@ -291,41 +301,54 @@ def validate_presence_axes(root: Path = ROOT) -> list[str]:
         if projection.get("maximum_map_zoom") != contract.get("semantic_zoom", {}).get("maximum_map_zoom"):
             errors.append("T006 runtime map zoom limit differs from the reviewed contract")
         features = projection.get("geojson", {}).get("features", [])
-        expected_feature_ids = [
+        # Current renderer versus frozen July proof are distinct.
+        expected_site_ids = [
             "cltb-le-nid:cltb-le-nid-entrance",
             "cltb-le-nid:cltb-le-nid-building",
-            "freifunk-hamburg:freifunk-hamburg-community-area",
         ]
         reviewed_features = [
-            feature
-            for feature in features
-            if feature.get("properties", {}).get("project_id")
-            in {"cltb-le-nid", "freifunk-hamburg"}
+            feature for feature in features
+            if feature.get("properties", {}).get("project_id") in {"cltb-le-nid", "freifunk-hamburg"}
         ]
-        if [feature.get("id") for feature in reviewed_features] != expected_feature_ids:
-            errors.append(
-                "T006 public GeoJSON must preserve the reviewed point, extent and approximate uncertainty zone"
-            )
-        approximate_feature = next(
-            (
-                feature
-                for feature in features
-                if feature.get("properties", {}).get("location_id")
-                == "freifunk-hamburg-community-area"
-            ),
-            None,
-        )
-        approximate_geometry = (approximate_feature or {}).get("geometry", {})
-        approximate_ring = (approximate_geometry.get("coordinates") or [[]])[0]
+        if [feature.get("id") for feature in reviewed_features] != expected_site_ids:
+            errors.append("T006 site GeoJSON must preserve Le Nid geometry without promoting Freifunk Hamburg's orientation anchor")
         if (
-            not approximate_feature
-            or approximate_feature.get("properties", {}).get("representation_kind") != "approximate_zone"
-            or approximate_geometry.get("type") != "Polygon"
-            or len(approximate_ring) != 65
-            or approximate_ring[0] != approximate_ring[-1]
-            or any(abs(_haversine_meters(expected_hamburg, coordinate) - 5000) > 1 for coordinate in approximate_ring[:-1])
+            not approximate
+            or approximate.get("spatial_role") != "distributed_network"
+            or approximate.get("geometry_status") != "orientation_only"
+            or (projection.get("reference_target") or {}).get("center") != expected_hamburg
+            or projection.get("nearby_reference_matches") is not False
         ):
-            errors.append("T006 approximate location must derive one closed five-kilometre uncertainty zone")
+            errors.append("T006 Freifunk Hamburg must retain reference-only navigation without nearby site membership")
+        # Every public site feature must exactly match a canonical published
+        # relationship: no polygon may be invented from a minimum uncertainty.
+        site_locations = {}
+        for relative in manifest.get("project_files", []):
+            record = _load(root / "catalog" / relative)
+            for location in record.get("presence", {}).get("geographic", []):
+                if location.get("geometry_status") == "site_anchor" and location.get("mode") in {"exact", "approximate"}:
+                    site_locations[(record["id"], location["id"])] = location
+        actual_sites = {}
+        for feature in features:
+            props = feature.get("properties", {})
+            if not props.get("project_id"):
+                continue
+            key = (props["project_id"], props.get("location_id"))
+            original = site_locations.get(key)
+            if key in actual_sites or not original:
+                errors.append("T006 map contains duplicate or non-site geometry: " + repr(key))
+                continue
+            actual_sites[key] = feature
+            # Renderer may attach a bbox to an existing public polygon.
+            if (feature.get("geometry", {}).get("type") != original.get("geometry", {}).get("type")
+                    or feature.get("geometry", {}).get("coordinates") != original.get("geometry", {}).get("coordinates")
+                    or props.get("spatial_role") != original.get("spatial_role")
+                    or (original.get("mode") == "approximate" and
+                        (props.get("representation_kind") != "approximate_anchor"
+                         or props.get("uncertainty_meters_min") != original.get("uncertainty_meters_min")))):
+                errors.append("T006 site projection changed source geometry, role or precision: " + repr(key))
+        if set(actual_sites) != set(site_locations):
+            errors.append("T006 site projection is incomplete")
         if any(
             feature.get("properties", {}).get("location_id")
             == "freifunk-hamburg-private-routers"
@@ -363,8 +386,9 @@ def validate_presence_axes(root: Path = ROOT) -> list[str]:
     for token in (
         "commonworld-public-representations",
         "commonworld-public-extents",
-        "commonworld-approximate-zones",
-        "commonworld-exact-anchors",
+        "commonworld-site-anchor-hit-targets",
+        "commonworld-practice-anchors",
+        "commonworld-organization-anchors",
         "prepareCatalogProjection",
         "lastPublicMapData",
         "publicMapUpdates",
@@ -396,7 +420,11 @@ def validate_presence_axes(root: Path = ROOT) -> list[str]:
         or research.get("checked_at") != "2026-07-15"
         or verification.get("observed_at") != "2026-07-15"
         or catalog_evidence.get("entry_count") != 12
-        or catalog_evidence.get("public_map_feature_ids") != expected_feature_ids
+        or catalog_evidence.get("public_map_feature_ids") != [
+            "cltb-le-nid:cltb-le-nid-entrance",
+            "cltb-le-nid:cltb-le-nid-building",
+            "freifunk-hamburg:freifunk-hamburg-community-area",
+        ]
         or catalog_evidence.get("hidden_router_in_geojson") is not False
         or catalog_evidence.get("selection_does_not_mutate_filters") is not True
         or catalog_evidence.get("selection_filter_semantics")

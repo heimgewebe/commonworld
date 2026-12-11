@@ -224,15 +224,15 @@
       "portraitPaintedPrimaryLabels": [
         {
           "layer": "knowledge_learning_culture",
-          "changedPixels": 7897
+          "changedPixels": 2514
         },
         {
           "layer": "communication_networks",
-          "changedPixels": 10614
+          "changedPixels": 3096
         },
         {
           "layer": "cooperation_self_organization",
-          "changedPixels": 10738
+          "changedPixels": 3562
         }
       ],
       "wideTouch": {
@@ -244,15 +244,15 @@
         "representativePrimaryLabels": [
           {
             "text": "Knowledge, Learning and Culture · 15    LibriVox  MusicBrainz  Open Library  OpenRefine  Peer 2 Peer Unive…  Safecast",
-            "width": 371.85052490234375,
-            "height": 356.1209411621094,
+            "width": 365.721923828125,
+            "height": 349.7048034667969,
             "fontSize": 25.26,
             "visible": true
           },
           {
             "text": "Cooperation and Self-Organization · 7    Bologna Urban Com…  Enspiral  g0v  Green Coop  l’Asilo  National Communal…",
-            "width": 438.3756103515625,
-            "height": 402.9098205566406,
+            "width": 440.5091857910156,
+            "height": 407.040283203125,
             "fontSize": 25.26,
             "visible": true
           }
@@ -340,10 +340,11 @@
     {
       "id": "dual-presence-axes",
       "verdict": "PASS",
-      "publicFeatures": 204,
-      "publicIdentities": 70,
+      "publicFeatures": 57,
+      "publicIdentities": 16,
       "digitalIdentities": 76,
-      "unchangedMapUpdatesSkipped": true
+      "unchangedMapUpdatesSkipped": true,
+      "overlappingIdentityChoice": true
     },
     {
       "id": "layer-journey-desktop",
@@ -364,7 +365,7 @@
     {
       "id": "layer-journey-moveend-return",
       "verdict": "PASS",
-      "elapsedMs": 919
+      "elapsedMs": 1451
     },
     {
       "id": "layer-journey-missing-moveend-fallback",
@@ -373,9 +374,9 @@
       "movementDiagnostics": [
         {
           "index": 0,
-          "geometryEvaluationDelta": 13,
+          "geometryEvaluationDelta": 15,
           "diagnosticPublishDelta": 3,
-          "sampledEvaluationCount": 12,
+          "sampledEvaluationCount": 14,
           "maxDiagnosticPublishes": 3
         },
         {
@@ -472,8 +473,8 @@
       "verdict": "PASS",
       "blockedCatalogRequests": 0,
       "observedCatalogRequests": [
-        "/releases/723334daf4aadddfad9a/catalog/runtime/aggregate.v1.json",
-        "/releases/723334daf4aadddfad9a/catalog/runtime/manifest.v1.json"
+        "/releases/dad30e0d534227151fff/catalog/runtime/aggregate.v1.json",
+        "/releases/dad30e0d534227151fff/catalog/runtime/manifest.v1.json"
       ]
     },
     {
@@ -528,10 +529,88 @@
     {
       "id": "method-mobile-text-200",
       "verdict": "PASS"
+    },
+    {
+      "id": "localized-map-project-choices",
+      "verdict": "PASS",
+      "locales": [
+        {
+          "locale": "en",
+          "title": "Commons at this location",
+          "close": "Close",
+          "orientationTooltip": "Orientation anchor, not a verified site",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "de",
+          "title": "Commons an dieser Stelle",
+          "close": "Schließen",
+          "orientationTooltip": "Orientierungsanker, kein belegter Standort",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "es",
+          "title": "Commons en este lugar",
+          "close": "Cerrar",
+          "orientationTooltip": "Referencia orientativa, no un lugar verificado",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "fr",
+          "title": "Communs à cet endroit",
+          "close": "Fermer",
+          "orientationTooltip": "Repère d’orientation, pas un lieu vérifié",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "pt-BR",
+          "title": "Comuns neste local",
+          "close": "Fechar",
+          "orientationTooltip": "Referência de orientação, não um local verificado",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "ar",
+          "title": "المشاعات في هذا الموقع",
+          "close": "إغلاق",
+          "orientationTooltip": "مرجع استرشادي لا يمثل موقعًا موثقًا",
+          "direction": "rtl",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "zh-Hans",
+          "title": "此处的 Commons",
+          "close": "关闭",
+          "orientationTooltip": "定位参考点，并非经核实的地点",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        },
+        {
+          "locale": "hi",
+          "title": "इस स्थान पर कॉमन्स",
+          "close": "बंद करें",
+          "orientationTooltip": "दिशा-बोध हेतु संदर्भ बिंदु, सत्यापित स्थल नहीं",
+          "direction": "ltr",
+          "focusRestored": true,
+          "escapeCloses": true
+        }
+      ]
     }
   ],
   "binding": {
-    "first_party_surface_sha256": "ae85b191e1e529bb065032847f6bb3d946ce390d460d5f78d287769454201b48",
+    "first_party_surface_sha256": "00655bec97f3139d6671ccf13ff1261c02238c81a363cead88a7a215662da5e5",
     "scenario_ids": [
       "startup-and-ring-orbits",
       "low-memory-map-cache-policy",
@@ -572,9 +651,10 @@
       "provider-failure",
       "method-desktop",
       "method-mobile",
-      "method-mobile-text-200"
+      "method-mobile-text-200",
+      "localized-map-project-choices"
     ],
-    "smoke_script_sha256": "0a3ad7aa351e12e55e445879795e256f0853b21906c345db864537d6e3e1c292",
+    "smoke_script_sha256": "689cb7d8adcf0c0bc886694215b881df9cb2fdee5f88c8459770e774e9d33cca",
     "smoke_runner_sha256": "522b99b70b1d0064b1d0a31a3a67fdc9a2e73b7408f37d1a4bb303bc360b7556",
     "smoke_plan_sha256": "8a068c3b573eb2ab95ed7c3f8477f607cba6de9353ab5250ba9abc09345b23a7"
   }

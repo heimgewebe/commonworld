@@ -32,7 +32,9 @@
         "privacy_note": "Der Punkt bezeichnet nur den öffentlich dokumentierten Mittelpunkt des weiträumigen Township-Gebiets und weder Wohnhäuser noch Grundstücksgrenzen oder Aufenthaltsorte.",
         "source_ids": [
           "auroville-location"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

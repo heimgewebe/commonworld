@@ -34,7 +34,9 @@
         "privacy_note": "Der Punkt bezeichnet nur den öffentlichen Wirkungsraum der Community und keine Dach-, Wohnungs- oder Antennenstandorte.",
         "source_ids": [
           "nycmesh-home"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "nycmesh-member-sites",
@@ -43,7 +45,9 @@
         "privacy_note": "Private Anschluss- und Dachstandorte werden nicht aus Karten, Formularen oder Netzdaten rekonstruiert.",
         "source_ids": [
           "nycmesh-overview"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

@@ -21,7 +21,8 @@
       "label": "Freie strukturierte Wissensdatenbank",
       "source_ids": [
         "wikimedia-projects"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

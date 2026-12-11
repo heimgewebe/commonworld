@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="commonworld-page" content="de.html" />
-    <meta name="commonworld-page-build" content="e9efa4c17248fcf7" />
-    <meta name="commonworld-release" content="723334daf4aadddfad9a" />
-    <base href="/releases/723334daf4aadddfad9a/" />
+    <meta name="commonworld-page-build" content="3469e1e568134e9b" />
+    <meta name="commonworld-release" content="dad30e0d534227151fff" />
+    <base href="/releases/dad30e0d534227151fff/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -16,12 +16,12 @@
     <link rel="alternate" type="application/json" href="./catalog/catalog.json" title="Commonworld-Katalog" />
     <link rel="alternate" type="application/schema+json" href="./contracts/commonworld/project.schema.json" title="CommonProject-Schema" />
     <link rel="stylesheet" href="./assets/vendor/maplibre-gl.css?v=ab1e70d59ec4" />
-    <link rel="stylesheet" href="./index.css?v=ef2dd3c6004c" />
+    <link rel="stylesheet" href="./index.css?v=3dfb85fbf708" />
     <link rel="stylesheet" href="./assets/ipad-layout.css?v=739d6b8460d4" />
     <script type="module" src="/assets/commonworld-release-check.js?v=c1d996101672"></script>
     <script src="./assets/vendor/maplibre-gl.js?v=45a9b07a9189" defer></script>
-    <script type="module" src="./assets/commonworld-locale.mjs?v=d92522e2dd93"></script>
-    <script type="module" src="./assets/commonworld-app.js?v=0f0b7afb4aa4"></script>
+    <script type="module" src="./assets/commonworld-locale.mjs?v=45cddb2ce004"></script>
+    <script type="module" src="./assets/commonworld-app.js?v=1496addcf10f"></script>
   </head>
   <body data-presentation="globe">
     <a id="text-skip-link" class="skip-link" href="/de.html#static-catalog-fallback">Zur Textansicht springen</a>
@@ -62,7 +62,7 @@
           <fieldset class="filter-group filter-group--location">
             <legend>Wo?</legend>
             <div class="location-filter-layout">
-              <fieldset class="filter-presence-group location-filter-block location-filter-block--presence"><legend>Erforderliche Präsenz</legend><div class="filter-presence-options"><label><input type="checkbox" id="filter-presence-geographic" name="presence" value="geographic" data-intent-filter="presence"> Vor Ort</label><label><input type="checkbox" id="filter-presence-digital" name="presence" value="digital" data-intent-filter="presence"> Digital</label></div><small class="filter-presence-note">Mehrere ausgewählte Merkmale müssen gemeinsam erfüllt sein (UND).</small></fieldset>
+              <fieldset class="filter-presence-group location-filter-block location-filter-block--presence"><legend>Erforderliche Präsenz</legend><div class="filter-presence-options"><label><input type="checkbox" id="filter-presence-geographic" name="presence" value="geographic" data-intent-filter="presence"> Geografischer Bezug</label><label><input type="checkbox" id="filter-presence-digital" name="presence" value="digital" data-intent-filter="presence"> Digital</label></div><small class="filter-presence-note">Mehrere ausgewählte Merkmale müssen gemeinsam erfüllt sein (UND).</small></fieldset>
               <div class="location-filter-block location-filter-block--destination">
                 <h3>Ortsbezug</h3>
                 <div class="spatial-destination-search">
@@ -76,7 +76,7 @@
                   <button id="use-current-location" class="quiet-button" type="button">Meinen Standort verwenden</button>
                 </div>
                 <p id="geolocation-status" class="geolocation-status" role="status"></p>
-                <p class="spatial-search-note">Land und Umkreis schließen sich aus. Ein Umkreis wird erst nach Auswahl eines Orts oder Standorts aktiv. Die Ortssuche umfasst veröffentlichte Commonworld-Orte und Länder.</p>
+                <p class="spatial-search-note">Land und Umkreis schließen sich aus. Der Umkreis berücksichtigt belegte Praxisorte und Flächen; bei ungefähren Standorten gilt die Entfernung zum veröffentlichten Anker.</p>
               </div>
             </div>
           </fieldset>
@@ -153,14 +153,11 @@
           <details class="map-legend">
             <summary>Kartenlegende</summary>
             <div class="legend-body">
-              <p class="legend-note">Farben zeigen die Commons-Art. In der Weltansicht werden Länder mit den Farben der dort über veröffentlichte Ortsbezüge belegten Commons-Arten anteilig gestreift. Beim Hineinzoomen wird die Darstellung regionaler und schließlich ortsgenau. Die Katalogabdeckung ist nicht bewertet; die Karte zeigt weder Dichte noch nachgewiesene Leere.</p>
+              <p class="legend-note">Farben zeigen die Commons-Art. Kreise markieren Praxisorte, umrandete Quadrate Organisationsorte. Flächen zeigen nur veröffentlichte Geometrien. Schriftfelder zeigen räumliche Bezüge, keine Gebietsgrenzen. Katalogabdeckung und Dichte sind nicht bewertet.</p>
               <ul id="commons-type-legend" class="legend-list" aria-label="Commons-Arten und Kartenzeichen"></ul>
               <ul class="legend-semantics">
-                <li><span class="legend-semantic-mark legend-semantic-mark--coverage" aria-hidden="true"></span>Länderstreifen: relative Verteilung der dokumentierten Commons-Arten im jeweiligen Land</li>
-                <li><span class="legend-semantic-mark legend-semantic-mark--count" aria-hidden="true"></span>Farbige Kreise: gröbere regionale Bündelung beim Hineinzoomen</li>
                 <li><span class="legend-semantic-mark legend-semantic-mark--withheld" aria-hidden="true"></span>Versteckte Ortsbezüge fließen nicht in die räumliche Darstellung ein</li>
               </ul>
-              <p class="legend-precision"><strong>Ortsgenauigkeit:</strong> Punkt = exakt, gestrichelte Fläche = ungefähr, durchgezogene Fläche = veröffentlichte Ausdehnung.</p>
               <div id="regional-context-legend" hidden></div>
             </div>
           </details>
@@ -274,10 +271,10 @@
         <p class="recovery-pagination"><a href="catalog/de/">Alle 120 Commons in begrenzten Katalogseiten öffnen</a></p>
         <div class="catalog-grid">
           <article class="catalog-card" id="project-acofop-peten-community-forests" data-commonproject-id="acofop-peten-community-forests">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Regionaler Bezug</p>
             <h2 dir="auto">ACOFOP – Gemeinschaftswälder von Petén</h2>
             <p dir="auto">Ein von bäuerlichen und indigenen Organisationen getragenes Netzwerk in Petén, das gemeinschaftliche Waldkonzessionen des Maya-Biosphärenreservats durch demokratische Vertretung, Gebietsschutz, Feuerkontrolle, Wiederherstellung und nachhaltige Waldnutzung verbindet.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://acofop.org/nuestra-historia/" rel="external noreferrer">Gemeinschaftliche Waldverwaltung und Mitgliedsorganisationen kennenlernen <span aria-hidden="true">↗</span></a>
               <a href="https://acofop.org/" rel="external noreferrer">Offizielle Seite <span aria-hidden="true">↗</span></a>
@@ -286,10 +283,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-adjuntas-pueblo-solar" data-commonproject-id="adjuntas-pueblo-solar">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Praxisort</p>
             <h2 dir="auto">Adjuntas Pueblo Solar / ACESA</h2>
             <p dir="auto">In Adjuntas, Puerto Rico, organisieren lokale Gemeinschaften und die Energieorganisation ACESA die gemeinschaftliche Nutzung und Verantwortung für ein solares Mikronetz zur resilienten Versorgung.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Praxisort</p>
             <p class="catalog-activity-notice">Aktueller Betriebszustand nicht zeitnah verifiziert. Quellen geprüft am 2026-11-20; priorisierte Nachprüfung 2027-01-03.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://www.honnoldfoundation.org/partner/casa-pueblo" rel="external noreferrer">Gemeinsame Praxis und Verantwortung kennenlernen <span aria-hidden="true">↗</span></a>
@@ -299,10 +296,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-aflaj-irrigation-systems-oman" data-commonproject-id="aflaj-irrigation-systems-oman">
-            <p class="catalog-kind">Vor Ort · Digital · Versorgung, Land und Ökologie › Wasser und Bewässerung</p>
+            <p class="catalog-kind">Regionaler Bezug · Digital · Versorgung, Land und Ökologie › Wasser und Bewässerung</p>
             <h2 dir="auto">Aflaj-Bewässerungssysteme in Oman</h2>
             <p dir="auto">Lebendige, gemeinschaftlich verwaltete Bewässerungssysteme in Oman, die Wasser nach Zeitanteilen verteilen und durch geteilte Pflege, Regeln und lokale Finanzierung erhalten werden.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://whc.unesco.org/en/list/1207/" rel="external noreferrer">Gemeinschaftliche Wasserteilung kennenlernen <span aria-hidden="true">↗</span></a>
@@ -312,10 +309,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-akiba-mashinani-trust" data-commonproject-id="akiba-mashinani-trust">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Regionaler Bezug</p>
             <h2 dir="auto">Akiba Mashinani Trust</h2>
             <p dir="auto">Ein von Siedlungsgemeinschaften getragenes Finanzierungsinstrument in Kenia, das Spargruppen, Darlehen sowie gemeinschaftlich organisierte Vorhaben für Wohnraum, Sanitärversorgung und grundlegende Infrastruktur unterstützt.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://www.muungano.net/akibamashinanitrust" rel="external noreferrer">Projektansatz kennenlernen <span aria-hidden="true">↗</span></a>
@@ -325,10 +322,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-arvari-river-parliament" data-commonproject-id="arvari-river-parliament">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Bioregionaler Bezug · Praxisort · Keine verifizierte Geometrie</p>
             <h2 dir="auto">Arvari River Parliament</h2>
             <p dir="auto">Eine aus Dorfgemeinschaften im Einzugsgebiet des Arvari-Flusses hervorgegangene Wasserinstitution, die gemeinsame Regeln, Verantwortung und Konfliktbearbeitung für die Wiederbelebung und Nutzung des Flusses organisiert.</p>
-            <p class="catalog-location">1 öffentlicher Ort · 1 verborgener Ort</p>
+            <p class="catalog-location">Bioregionaler Bezug · Praxisort · Keine verifizierte Geometrie</p>
             <p class="catalog-activity-notice">Aktueller Betriebszustand nicht zeitnah verifiziert. Quellen geprüft am 2026-09-02; priorisierte Nachprüfung 2026-10-02.</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-10-02. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
@@ -340,10 +337,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-auroville" data-commonproject-id="auroville">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Regionaler Bezug</p>
             <h2 dir="auto">Auroville</h2>
             <p dir="auto">Eine internationale Township in Tamil Nadu, die seit 1968 gemeinschaftliches Leben, ökologische Praxis und alternative soziale Organisation erprobt; Land und Vermögen sind rechtlich in der Auroville Foundation gebunden und nicht individuelles Eigentum der Bewohner.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-10-31. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="visit" href="https://auroville.org/page/visiting-auroville" rel="external noreferrer">Hinweise für einen Besuch lesen <span aria-hidden="true">↗</span></a>
@@ -355,10 +352,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-b4rn" data-commonproject-id="b4rn">
-            <p class="catalog-kind">Vor Ort · Digital · Kommunikation und Netze › Gemeinschaftsnetze</p>
+            <p class="catalog-kind">Organisationsbezug (Orientierung) · Digital · Kommunikation und Netze › Gemeinschaftsnetze</p>
             <h2 dir="auto">B4RN (Broadband for the Rural North)</h2>
             <p dir="auto">Eine mitgliedereigene Community Benefit Society, die gemeinsam mit ländlichen Gemeinden in Nordengland Vollfaser-Breitband plant, finanziert, baut und betreibt; Freiwillige, Landbesitzer und Gemeinschaftsinvestoren tragen zur Infrastruktur bei.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Organisationsbezug (Orientierung)</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="use" href="https://b4rn.org.uk/" rel="external noreferrer">B4RN-Verfügbarkeit für eine Region prüfen <span aria-hidden="true">↗</span></a>
               <a class="catalog-action-link" data-action-type="learn" href="https://b4rn.org.uk/about-b4rn" rel="external noreferrer">B4RNs Gemeinschafts- und Eigentumsmodell verstehen <span aria-hidden="true">↗</span></a>
@@ -370,10 +367,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-bali-subak-system" data-commonproject-id="bali-subak-system">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Regionaler Bezug</p>
             <h2 dir="auto">Subak-System auf Bali</h2>
             <p dir="auto">Ein von lokalen Bewässerungsgemeinschaften getragenes System, das Wasser über Tempel, Kanäle und Reisfelder verteilt und die landwirtschaftlich genutzten Landschaften gemeinschaftlich erhält.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://whc.unesco.org/en/list/1194" rel="external noreferrer">Gemeinschaftliche Bewässerung auf Bali kennenlernen <span aria-hidden="true">↗</span></a>
@@ -383,10 +380,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-banco-palmas" data-commonproject-id="banco-palmas">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Regionaler Bezug</p>
             <h2 dir="auto">Banco Palmas</h2>
             <p dir="auto">Eine von der Gemeinschaft im Conjunto Palmeiras in Fortaleza getragene Entwicklungsbank, die solidarische Finanzierung, lokale Produktion und Konsum sowie eine gemeinschaftlich verwaltete Sozialwährung verbindet.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://bancopalmas.com/o-que-e/" rel="external noreferrer">Gemeinschaftsbank und Sozialwährung kennenlernen <span aria-hidden="true">↗</span></a>
@@ -396,10 +393,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-bangladesh-palli-bidyut-samities" data-commonproject-id="bangladesh-palli-bidyut-samities">
-            <p class="catalog-kind">Digital · Versorgung, Land und Ökologie › Energiegenossenschaften</p>
+            <p class="catalog-kind">Verteiltes Netzwerk · Bezug ohne öffentliche Geometrie · Digital · Versorgung, Land und Ökologie › Energiegenossenschaften</p>
             <h2 dir="auto">Bangladesh Palli Bidyut Samities</h2>
             <p dir="auto">Ein Verbund von 80 ländlichen Elektrizitätsgenossenschaften in Bangladesch, deren Verbraucher-Mitglieder Verwaltungsräte wählen und lokale Verteilinfrastruktur innerhalb des verbindlichen Rahmens des Rural Electrification Board betreiben.</p>
-            <p class="catalog-location">1 verborgener Ort</p>
+            <p class="catalog-location">Verteiltes Netzwerk · Bezug ohne öffentliche Geometrie</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://reb.gov.bd/site/page/62acea25-71aa-4663-b56e-18f4817f6774/nolink/" rel="external noreferrer">Genossenschaftsstruktur der Palli Bidyut Samities kennenlernen <span aria-hidden="true">↗</span></a>
               <a href="https://reb.gov.bd/" rel="external noreferrer">Offizielle Seite <span aria-hidden="true">↗</span></a>
@@ -408,10 +405,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-berkshares" data-commonproject-id="berkshares">
-            <p class="catalog-kind">Commons</p>
+            <p class="catalog-kind">Regionaler Bezug · Bezug ohne öffentliche Geometrie</p>
             <h2 dir="auto">BerkShares</h2>
             <p dir="auto">Eine lokale Währung in der Berkshire-Region von Massachusetts, die von gemeinschaftsorientierten Nonprofits getragen und über eine Mitgliedschaft mitgewählt wird; Mitglieder wählen den Vorstand und stimmen über zentrale Änderungen ab, während die Währung lokale Kreisläufe stärkt.</p>
-            <p class="catalog-location">1 verborgener Ort</p>
+            <p class="catalog-location">Regionaler Bezug · Bezug ohne öffentliche Geometrie</p>
 <p class="catalog-location" data-public-regional-context lang="de" dir="ltr">Regionaler Bezug: Berkshire-Region, Massachusetts</p>            <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="use" href="https://berkshares.org/using-berkshares/" rel="external noreferrer">BerkShares beziehen und lokal verwenden <span aria-hidden="true">↗</span></a>
               <a class="catalog-action-link" data-action-type="learn" href="https://berkshares.org/about/" rel="external noreferrer">Währungsmodell und Governance von BerkShares kennenlernen <span aria-hidden="true">↗</span></a>
@@ -422,10 +419,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-bioleft" data-commonproject-id="bioleft">
-            <p class="catalog-kind">Digital · Versorgung, Land und Ökologie › Saatgut, Ernährung und Landwirtschaft</p>
+            <p class="catalog-kind">Regionaler Bezug · Bezug ohne öffentliche Geometrie · Digital · Versorgung, Land und Ökologie › Saatgut, Ernährung und Landwirtschaft</p>
             <h2 dir="auto">Bioleft</h2>
             <p dir="auto">Eine gemeinschaftliche Initiative in Argentinien, die Saatgut, agronomisches Wissen und partizipative Pflanzenzüchtung über offene Vereinbarungen zwischen Produzenten, Forschern und weiteren Beteiligten teilt.</p>
-            <p class="catalog-location">1 verborgener Ort</p>
+            <p class="catalog-location">Regionaler Bezug · Bezug ohne öffentliche Geometrie</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://www.bioleft.org/es/acerca-de-bioleft/" rel="external noreferrer">Bioleft und offene Saatgutentwicklung kennenlernen <span aria-hidden="true">↗</span></a>
@@ -436,10 +433,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-bologna-urban-commons" data-commonproject-id="bologna-urban-commons">
-            <p class="catalog-kind">Vor Ort · Digital · Kooperation und Selbstorganisation › Gemeinschaftliche Governance und Genossenschaften</p>
+            <p class="catalog-kind">Regionaler Bezug · Digital · Kooperation und Selbstorganisation › Gemeinschaftliche Governance und Genossenschaften</p>
             <h2 dir="auto">Bologna Urban Commons</h2>
             <p dir="auto">Eine stadtweite Infrastruktur gemeinsamer Verwaltung, in der zivile Gruppen und die Stadt Bologna über Kooperationspakte materielle, immaterielle und digitale Gemeingüter pflegen, regenerieren und für Tätigkeiten im allgemeinen Interesse nutzen.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="use" href="https://opendata.comune.bologna.it/explore/dataset/patti-di-collaborazione/" rel="external noreferrer">Öffentliche Pakt-Daten erkunden <span aria-hidden="true">↗</span></a>
@@ -450,10 +447,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-bosco-uganda" data-commonproject-id="bosco-uganda">
-            <p class="catalog-kind">Vor Ort · Digital · Kommunikation und Netze › Gemeinschaftsnetze</p>
+            <p class="catalog-kind">Verteiltes Netzwerk · Verteiltes Netzwerk · Keine verifizierte Geometrie · Digital · Kommunikation und Netze › Gemeinschaftsnetze</p>
             <h2 dir="auto">BOSCO Uganda</h2>
             <p dir="auto">Ein gemeinnützig getragenes Gemeinschaftsnetz in Norduganda, das ländliche Internetzugänge, gemeinschaftliche ICT-Zentren, digitale Bildung und solarbetriebene Infrastruktur miteinander verbindet.</p>
-            <p class="catalog-location">1 öffentlicher Ort · 1 verborgener Ort</p>
+            <p class="catalog-location">Verteiltes Netzwerk · Verteiltes Netzwerk · Keine verifizierte Geometrie</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="use" href="https://www.boscouganda.com/connectivity/" rel="external noreferrer">Gemeinschaftsnetz und ICT-Zentren erkunden <span aria-hidden="true">↗</span></a>
@@ -466,10 +463,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-brisbane-tool-library" data-commonproject-id="brisbane-tool-library">
-            <p class="catalog-kind">Vor Ort · Digital · Software, Werkzeuge und Produktion › Plattformen und geteilte Werkzeuge</p>
+            <p class="catalog-kind">Praxisbezug (Orientierung) · Digital · Software, Werkzeuge und Produktion › Plattformen und geteilte Werkzeuge</p>
             <h2 dir="auto">Brisbane Tool Library</h2>
             <p dir="auto">Eine vollständig von Freiwilligen getragene Bibliothek der Dinge in Brisbane, die Werkzeuge und Alltagsausrüstung gemeinschaftlich verleiht und Reparatur, Wiederverwendung und praktische Fähigkeiten fördert.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Praxisbezug (Orientierung)</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="visit" href="https://www.brisbanetoollibrary.org/find-us/location-and-contact" rel="external noreferrer">Standort und Öffnungszeiten prüfen <span aria-hidden="true">↗</span></a>
@@ -484,10 +481,11 @@
             </div>
           </article>
           <article class="catalog-card" id="project-cano-martin-pena-clt" data-commonproject-id="cano-martin-pena-clt">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Regionaler Bezug</p>
             <h2 dir="auto">Caño Martín Peña Community Land Trust</h2>
             <p dir="auto">Ein von acht Gemeinschaften in San Juan getragener Community Land Trust, der öffentlichen Boden kollektiv hält, während Bewohner ihre Häuser besitzen und dauerhaft vor Verdrängung geschützt werden.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
+            <p class="catalog-activity-notice">Aktueller Betriebszustand nicht zeitnah verifiziert. Quellen geprüft am 2026-12-07; priorisierte Nachprüfung 2027-01-07.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://cano3punto7.org/index-english.html" rel="external noreferrer">Den Community Land Trust kennenlernen <span aria-hidden="true">↗</span></a>
               <a href="https://cano3punto7.org/index-english.html" rel="external noreferrer">Offizielle Seite <span aria-hidden="true">↗</span></a>
@@ -496,10 +494,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-cecosesola" data-commonproject-id="cecosesola">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Regionaler Bezug</p>
             <h2 dir="auto">Cecosesola</h2>
             <p dir="auto">Ein venezolanisches Netzwerk aus mehr als 50 gemeinnützigen Gemeinschaftsorganisationen, das Lebensmittelversorgung, Gesundheit, Bestattung, Finanzierung und Produktion ohne Befehlsketten, mit Aufgabenrotation und konsensorientierter Selbstverwaltung verbindet.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Regionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-10-31. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://cecosesola.org/organizandonos-sin-lineas-de-mando/" rel="external noreferrer">Organisation ohne Befehlsketten kennenlernen <span aria-hidden="true">↗</span></a>
@@ -510,10 +508,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-cltb-le-nid" data-commonproject-id="cltb-le-nid">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Praxisort</p>
             <h2 dir="auto">Le Nid</h2>
             <p dir="auto">Ein Wohnprojekt des Community Land Trust Brussels mit sieben Wohnungen, einem Gemeinschaftsraum und einem halböffentlichen Garten in Anderlecht.</p>
-            <p class="catalog-location">2 öffentliche Orte</p>
+            <p class="catalog-location">Praxisort</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="visit" href="https://www.openstreetmap.org/node/13966522352" rel="external noreferrer">Öffentlicher Standort in OpenStreetMap <span aria-hidden="true">↗</span></a>
@@ -525,10 +523,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-common-voice" data-commonproject-id="common-voice">
-            <p class="catalog-kind">Digital · Software, Werkzeuge und Produktion › Daten- und Softwarebrücke</p>
+            <p class="catalog-kind">Ortsunabhängiges digitales Commons · Digital · Software, Werkzeuge und Produktion › Daten- und Softwarebrücke</p>
             <h2 dir="auto">Common Voice</h2>
             <p dir="auto">Eine offene, mehrsprachige Sprachdatensammlung, in der Sprachgemeinschaften Aufnahmen, Texte und Prüfungen beisteuern, um frei zugängliche Datensätze für Sprachtechnologie aufzubauen.</p>
-            <p class="catalog-location">Ortsunabhängige digitale Präsenz</p>
+            <p class="catalog-location">Ortsunabhängiges digitales Commons</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="use" href="https://commonvoice.mozilla.org/en/datasets" rel="external noreferrer">Offene Sprachdatensätze erkunden <span aria-hidden="true">↗</span></a>
               <a class="catalog-action-link" data-action-type="learn" href="https://github.com/common-voice/community-playbook" rel="external noreferrer">Community-Aufbau und Rollen verstehen <span aria-hidden="true">↗</span></a>
@@ -540,10 +538,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-community-baboon-sanctuary" data-commonproject-id="community-baboon-sanctuary">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Bioregionaler Bezug</p>
             <h2 dir="auto">Community Baboon Sanctuary</h2>
             <p dir="auto">Ein öffentlich registriertes Schutzgebiet in Belize, dessen Governance als lokale Gemeinschaften und dessen Managementverantwortung als lokale Komitees geführt werden.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Bioregionaler Bezug</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://www.protectedplanet.net/19553" rel="external noreferrer">Gemeinschaftliche Schutzpraxis kennenlernen <span aria-hidden="true">↗</span></a>
@@ -553,10 +551,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-community-energy-network-new-zealand" data-commonproject-id="community-energy-network-new-zealand">
-            <p class="catalog-kind">Digital · Versorgung, Land und Ökologie › Energiegenossenschaften</p>
+            <p class="catalog-kind">Verteiltes Netzwerk · Bezug ohne öffentliche Geometrie · Verteiltes Netzwerk · Standortangaben nicht veröffentlicht · Digital · Versorgung, Land und Ökologie › Energiegenossenschaften</p>
             <h2 dir="auto">Community Energy Network New Zealand</h2>
             <p dir="auto">Ein neuseeländisches Netzwerk lokaler, bürgergetragener Energieinitiativen, das Wissen, Zusammenarbeit und gemeinschaftliche Kontrolle erneuerbarer Energie- und Effizienzprojekte verbindet.</p>
-            <p class="catalog-location">2 verborgene Orte</p>
+            <p class="catalog-location">Verteiltes Netzwerk · Bezug ohne öffentliche Geometrie · Verteiltes Netzwerk · Standortangaben nicht veröffentlicht</p>
             <p class="catalog-activity-notice catalog-curation-stale-notice">Aktuelle redaktionelle Bestätigung ausstehend; Wiedervorlage 2026-11-15. Historische Angaben sind nicht erneut überprüft.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://www.communityenergy.org.nz/about-us/" rel="external noreferrer">Gemeinschaftsenergie in Neuseeland kennenlernen <span aria-hidden="true">↗</span></a>
@@ -568,10 +566,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-community-seed-bank-nepal" data-commonproject-id="community-seed-bank-nepal">
-            <p class="catalog-kind">Vor Ort</p>
+            <p class="catalog-kind">Organisationsbezug (Orientierung)</p>
             <h2 dir="auto">Community Seed Bank Nepal</h2>
             <p dir="auto">Ein Netzwerk bäuerlich getragener Saatgutbanken in Nepal bewahrt lokale Sorten und organisiert Saatguttausch, Saatgutpflege sowie gemeinsames Wissen über Agrarbiodiversität.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Organisationsbezug (Orientierung)</p>
             <p class="catalog-activity-notice">Aktueller Betriebszustand nicht zeitnah verifiziert. Quellen geprüft am 2026-11-20; priorisierte Nachprüfung 2027-01-03.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://csbnepal.org/" rel="external noreferrer">Gemeinsame Praxis und Verantwortung kennenlernen <span aria-hidden="true">↗</span></a>
@@ -581,10 +579,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-communs-paysans" data-commonproject-id="communs-paysans">
-            <p class="catalog-kind">Vor Ort · Digital · Software, Werkzeuge und Produktion › Offene Hardware und Produktion</p>
+            <p class="catalog-kind">Praxisort · Digital · Software, Werkzeuge und Produktion › Offene Hardware und Produktion</p>
             <h2 dir="auto">Communs Paysans – gemeinsames Agrartechnikwissen</h2>
             <p dir="auto">Nach der Liquidation der früheren Genossenschaft L’Atelier Paysan führen neue Vereine gemeinschaftliches Wissen, Baupläne und praktische Selbstbau-Techniken für bäuerliche Werkzeuge weiter.</p>
-            <p class="catalog-location">1 öffentlicher Ort</p>
+            <p class="catalog-location">Praxisort</p>
             <p class="catalog-activity-notice">Aktueller Betriebszustand nicht zeitnah verifiziert. Quellen geprüft am 2026-11-20; priorisierte Nachprüfung 2027-01-03.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://www.latelierpaysan.org/L-Atelier-Paysan-face-a-la-liquidation-elargissons-le-mouvement" rel="external noreferrer">Gemeinsame Praxis und Verantwortung kennenlernen <span aria-hidden="true">↗</span></a>
@@ -594,10 +592,10 @@
             </div>
           </article>
           <article class="catalog-card" id="project-coopcycle" data-commonproject-id="coopcycle">
-            <p class="catalog-kind">Digital · Software, Werkzeuge und Produktion › Freie Software und Infrastruktur</p>
+            <p class="catalog-kind">Verteiltes Netzwerk · Bezug ohne öffentliche Geometrie · Digital · Software, Werkzeuge und Produktion › Freie Software und Infrastruktur</p>
             <h2 dir="auto">CoopCycle</h2>
             <p dir="auto">Ein föderiertes Netzwerk von Fahrradkurier-Kooperativen teilt eine von Kurierkollektiven gepflegte Lieferplattform und verbindliche Nutzungsregeln zugunsten selbstverwalteter Kurierbetriebe.</p>
-            <p class="catalog-location">1 verborgener Ort</p>
+            <p class="catalog-location">Verteiltes Netzwerk · Bezug ohne öffentliche Geometrie</p>
 <p class="catalog-location" data-public-regional-context lang="de" dir="ltr">Verteiltes Netzwerk: Länderübergreifendes Netzwerk unabhängiger Kurierkooperativen</p>            <p class="catalog-activity-notice">Aktueller Betriebszustand nicht zeitnah verifiziert. Quellen geprüft am 2026-11-20; priorisierte Nachprüfung 2027-01-03.</p>
             <div class="catalog-actions">
               <a class="catalog-action-link" data-action-type="learn" href="https://docs.coopcycle.org/en/admin/intro/" rel="external noreferrer">Gemeinsame Praxis und Verantwortung kennenlernen <span aria-hidden="true">↗</span></a>

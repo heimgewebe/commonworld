@@ -1,0 +1,162 @@
+{
+  "kind": "commonworld.spatial_site_role_source_review",
+  "observed_at": "2026-11-26T04:34:07.964558+00:00",
+  "source_release": "ad8744a4b6c2cb9b56ce",
+  "baseline_git_head": "fcc9461d3b8bf8547ed2eb33b582408dae93594c",
+  "relationships": 18,
+  "distinct_projects": 16,
+  "source_probe_sha256": "8faedb15a5406b49656b6328c36424d26a86ad7bc16bb9c1d0b69e3bf2308ca2",
+  "scope": "Review of role and documented geographic reference; not a fresh independent survey of coordinates, access rights or complete network locations. No new coordinates.",
+  "rows": [
+    {
+      "project": "adjuntas-pueblo-solar",
+      "source_id": "adjuntas-pueblo-solar-plaza",
+      "url": "https://www.honnoldfoundation.org/news/press-release-casa-pueblo-and-small-business-owners-advance-their-vision-of-transforming-the-town-of-adjuntas-into-the-first-pueblo-solar",
+      "status": 200,
+      "final_url": "https://www.honnoldfoundation.org/news/press-release-casa-pueblo-and-small-business-owners-advance-their-vision-of-transforming-the-town-of-adjuntas-into-the-first-pueblo-solar",
+      "body_sha256": "0752b5b329fcf9b4924d4f513c1d580116a6193fa88e421abe201fcbd008329b",
+      "review": "Published project description establishes plaza-adjacent shared microgrid practice; no network footprint inferred."
+    },
+    {
+      "project": "cltb-le-nid",
+      "source_id": "cltb-le-nid-official",
+      "url": "https://cltb.be/en/projet/verheyden-le-nid-2/",
+      "error": "Remote end closed connection without response",
+      "review": "Host request closed; official current French and Dutch pages independently retrieved by web search describe the same collective housing project, garden and public project address. No access to private dwellings implied."
+    },
+    {
+      "project": "communs-paysans",
+      "source_id": "communs-paysans-contact",
+      "url": "https://www.latelierpaysan.org/Contact",
+      "status": 200,
+      "final_url": "https://www.latelierpaysan.org/Contact",
+      "body_sha256": "7381d0b4c0b5c196008c04782c3d53ace00da8ac369a844a946f125e44162438",
+      "review": "Contact page text extraction missed location; official current contact search result and November 2026 open-day/training pages explicitly identify Renage workshop and training use. Practice-site role retained."
+    },
+    {
+      "project": "cooperation-jackson",
+      "source_id": "cooperation-jackson-bal-agenda",
+      "url": "https://cooperationjackson.org/lumumba-center/",
+      "status": 200,
+      "final_url": "https://cooperationjackson.org/lumumba-center/",
+      "body_sha256": "fd288ddeb04ebc9438d6d58d509aa2382debc99da37a7d32bc783e0bc0a13170",
+      "review": "Official centre description establishes coordination venue, not the whole land trust."
+    },
+    {
+      "project": "dudley-neighbors-community-land-trust",
+      "source_id": "dudley-neighbors-dsni-contact",
+      "url": "https://www.dsni.org/contact",
+      "status": 200,
+      "final_url": "https://www.dsni.org/contact",
+      "body_sha256": "f7a25c8c5d0ed5398c7a6b64b9076ad453b58115d7141e5b3329d7e15b9eb1ac",
+      "review": "Official related organisation contact confirms office only."
+    },
+    {
+      "project": "ecopower",
+      "source_id": "ecopower-contact",
+      "url": "https://ecopower.be/contact",
+      "status": 200,
+      "final_url": "https://ecopower.be/contact",
+      "body_sha256": "587fcafba8666e399ba05ce6ff83a1f005389822011fffadd2e5f170b1743247",
+      "review": "Official contact confirms cooperative office only."
+    },
+    {
+      "project": "edinburgh-tool-library",
+      "source_id": "etl-locations",
+      "url": "https://edinburghtoollibrary.org.uk/about/find-us/",
+      "status": 200,
+      "final_url": "https://edinburghtoollibrary.org.uk/about/find-us/",
+      "body_sha256": "afe3f905278a174c811b95ca36ea35277c1bc10d434a2b204ddaebb86a789109",
+      "review": "Official Find Us page confirms Meadowbank and Portobello tool libraries; also lists Leith, Wester Hailes and Colinton. These additional public practice venues warrant separate completeness review, not automatic geocoding."
+    },
+    {
+      "project": "fucvam",
+      "source_id": "fucvam-site-20261122",
+      "url": "https://www.fucvam.org.uy/novedades/convocatoria-la-35-asamblea-nacional-ordinaria",
+      "status": 200,
+      "final_url": "https://www.fucvam.org.uy/novedades/convocatoria-la-35-asamblea-nacional-ordinaria",
+      "body_sha256": "19972cb4d916aa954adde52214bec1107d527321289101cb20634bdb87daafbf",
+      "review": "Official assembly announcement establishes federation headquarters."
+    },
+    {
+      "project": "fux-eg",
+      "source_id": "fux-eg-contact",
+      "url": "https://www.fux-eg.org/kontakt/",
+      "status": 200,
+      "final_url": "https://www.fux-eg.org/kontakt/",
+      "body_sha256": "39117b2a5f9876dea21f9a5b84705ff3a37e92450b19bd65cf880bb2f6a9aa8b",
+      "review": "Official contact confirms the main public house address."
+    },
+    {
+      "project": "gaengeviertel-genossenschaft",
+      "source_id": "gaengeviertel-genossenschaft-home",
+      "url": "https://das-gaengeviertel.info/",
+      "status": 200,
+      "final_url": "https://das-gaengeviertel.info/",
+      "body_sha256": "fc26d3add06a65cdeb292b5218712a3ed06ef78b79b128c5abb34bfa1a65bef1",
+      "review": "Official page describes publicly documented urban quarter and cultural commoning."
+    },
+    {
+      "project": "granby-four-streets-clt",
+      "source_id": "granby-about",
+      "url": "https://www.granby4streetsclt.co.uk/about",
+      "status": 200,
+      "final_url": "https://www.granby4streetsclt.co.uk/about",
+      "body_sha256": "59dcdeced5c4053f56b83e66593064bf5ef466f9c3df42d8aefa36f0bce57b37",
+      "review": "Official description establishes actual neighbourhood commoning, not a land-title boundary."
+    },
+    {
+      "project": "lasilo-naples",
+      "source_id": "lasilo-contact",
+      "url": "https://www.exasilofilangieri.it/contatti/",
+      "status": 200,
+      "final_url": "https://www.exasilofilangieri.it/contatti/",
+      "body_sha256": "7754474db474fa57e991ef9c81ce2a7db24350098c45c26706ef0ff258975bd8",
+      "review": "Official contact confirms named culture site; no private rooms inferred."
+    },
+    {
+      "project": "mietshaeuser-syndikat",
+      "source_id": "mietshaeuser-syndikat-site-20261122",
+      "url": "https://www.syndikat.org/kontakt/",
+      "status": 200,
+      "final_url": "https://www.syndikat.org/kontakt/",
+      "body_sha256": "f11d38849918ae32f734c9118d11542034afb34b12a86a58d63a8fc53ab856db",
+      "review": "Official office by appointment; not residential projects."
+    },
+    {
+      "project": "prinzessinnengarten-kollektiv",
+      "source_id": "prinzessinnengarten-about",
+      "url": "https://prinzessinnengarten-kollektiv.net/ueber-uns/",
+      "status": 200,
+      "final_url": "https://prinzessinnengarten-kollektiv.net/ueber-uns/",
+      "body_sha256": "6e4fb6fc8cacbdf44158a7e5beaaf3953e186cd4ce9f9c72b945909e2bfc7250",
+      "review": "Official description confirms communal garden and open gardening days."
+    },
+    {
+      "project": "som-energia",
+      "source_id": "som-energia-site-20261122",
+      "url": "https://ca.support.somenergia.coop/article/470-com-puc-contactar-amb-la-cooperativa-mail-telefon",
+      "status": 200,
+      "final_url": "https://ca.support.somenergia.coop/article/470-com-puc-contactar-amb-la-cooperativa-mail-telefon",
+      "body_sha256": "53c6ed81da306e4d69a03613881adeb611e57776f3f283ca8dadd408aa0d01c9",
+      "review": "Official technical office by appointment, not installations or network coverage."
+    },
+    {
+      "project": "te-hiku-media",
+      "source_id": "te-hiku-media-site-20261122",
+      "url": "https://kaituhi.nz/terms-of-service",
+      "status": 200,
+      "final_url": "https://kaituhi.nz/terms-of-service",
+      "body_sha256": "5978939418395c2ae03bf4d05e31b07d6f1ef29b930ad3f2876b33518ef2f05c",
+      "review": "Official service terms confirm organisational offices, not community or data-origin locations."
+    }
+  ],
+  "supplementary_public_primary_sources": [
+    "https://cltb.be/projet/le-nid/",
+    "https://cltb.be/nl/projet/verheyden-le-nid/",
+    "https://www.latelierpaysan.org/Contact",
+    "https://www.latelierpaysan.org/Portes-ouvertes-de-l-Atelier-Paysan-en-Isere-38",
+    "https://www.latelierpaysan.org/Initiation-et-construction-de-petits-equipements-7519"
+  ],
+  "follow_up": "Evaluate additional published Edinburgh Tool Library sites against source, actual role, precision and privacy after current integration; no completeness claim."
+}
