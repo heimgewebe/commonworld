@@ -21,7 +21,8 @@
       "label": "Freie Mediensammlung für weltweite Wiederverwendung",
       "source_ids": [
         "wikimedia-projects"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

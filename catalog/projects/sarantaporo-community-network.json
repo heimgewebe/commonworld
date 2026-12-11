@@ -34,7 +34,9 @@
         "privacy_note": "Der Punkt bezeichnet nur die öffentlich beschriebene Region und keine Haushalts-, Router- oder Funkstandorte.",
         "source_ids": [
           "sarantaporo-about"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "sarantaporo-household-nodes",
@@ -43,7 +45,9 @@
         "privacy_note": "Private Haushaltsknoten werden nicht aus Karten oder Projektinformationen rekonstruiert.",
         "source_ids": [
           "sarantaporo-network"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

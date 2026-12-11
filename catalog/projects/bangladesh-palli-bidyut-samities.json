@@ -23,7 +23,9 @@
         "source_ids": [
           "pbs-at-a-glance",
           "pbs-history-governance"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

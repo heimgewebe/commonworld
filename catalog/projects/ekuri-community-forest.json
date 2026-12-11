@@ -31,7 +31,9 @@
         "source_ids": [
           "ekuri-icca-registry",
           "cross-river-wikidata"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {
@@ -42,13 +44,13 @@
     }
   },
   "activity": {
-    "status": "active",
-    "observed_at": "2026-10-29",
+    "status": "unknown",
+    "observed_at": "2026-12-07",
     "source_ids": [
       "ekuri-icca-registry",
       "ekuri-partner-2026"
     ],
-    "note": "Die Projektpartnerorganisation Rainforest Rescue berichtet am 09.03.2026 über den Waldschutz und die Einigung der Gemeinde New Ekuri. Eine unabhängige Berichterstattung von Global Witness vom 08.09.2026 bestätigt weiterhin aktive Waldhüter; die Detailquelle und ihr Status als Drittbericht sind im redaktionellen Nachweis dokumentiert. Die Konflikte und lokale Gefährdung gelten nicht als erledigt."
+    "note": "Historisches gemeinschaftliches Eigentum, Governance und Widerstand bleiben belegt. Wegen fortdauernder Konflikte und fehlender zeitnaher Betriebsbeobachtung keine aktuell unveränderte Verwaltungs- oder Schutzfähigkeit behauptet."
   },
   "provenance": {
     "sources": [
@@ -83,9 +85,9 @@
     "state": "listed",
     "catalogued_at": "2026-07-19",
     "reviewed_by": "Commonworld editorial review",
-    "reviewed_at": "2026-10-29",
-    "next_review_at": "2026-11-29",
-    "notes": "Am 29.10.2026 vollständig neu geprüft: ICCA-Register, 2026-Bericht des offiziellen Förderpartners und unabhängige Reportage vom September 2026 bestätigen die fortdauernde Schutzpraxis. Trotz aufgenommener aktiver Gemeinschaftsverwaltung bleiben Gefahren für Wald und Waldhüter ausdrücklich offen; Wiedervorlage 29.11.2026."
+    "reviewed_at": "2026-12-07",
+    "next_review_at": "2027-01-07",
+    "notes": "Modellgestützte Quellenprüfung 07.12.2026: Historisches gemeinschaftliches Eigentum, Governance und Widerstand bleiben belegt. Wegen fortdauernder Konflikte und fehlender zeitnaher Betriebsbeobachtung keine aktuell unveränderte Verwaltungs- oder Schutzfähigkeit behauptet. Wiedervorlage 2027-01-07. Aktueller Betriebszustand nicht zeitnah verifiziert."
   },
   "links": [
     {

@@ -24,7 +24,8 @@
       "source_ids": [
         "librivox-about",
         "librivox-volunteer"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

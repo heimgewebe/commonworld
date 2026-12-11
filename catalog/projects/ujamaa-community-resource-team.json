@@ -26,7 +26,9 @@
         "source_ids": [
           "ujamaa-home",
           "ujamaa-work"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

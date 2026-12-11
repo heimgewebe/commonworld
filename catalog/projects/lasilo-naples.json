@@ -32,7 +32,9 @@
             14.2567408,
             40.8501812
           ]
-        }
+        },
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       }
     ],
     "digital": {
@@ -48,14 +50,15 @@
     }
   },
   "activity": {
-    "status": "active",
-    "observed_at": "2026-10-29",
+    "status": "unknown",
+    "observed_at": "2026-12-07",
     "source_ids": [
-      "lasilo-home",
       "lasilo-organism",
-      "lasilo-civic-use"
+      "lasilo-civic-use",
+      "lasilo-faq",
+      "lasilo-home"
     ],
-    "note": "Der offizielle Veranstaltungskalender bewirbt am 29.10.2026 Workshops vom 26./27. Oktober, eine Veranstaltung am 31. Oktober und ein Gartenangebot am 12. November. Das belegt einen aktuell organisierten Kulturbetrieb, aber nicht unabhängig die Durchführung jedes Programmpunkts."
+    "note": "Selbstverwaltung und gemeinschaftliche zivile Nutzung bleiben belegt; weder Eigentumsübertragung noch tatsächliche Durchführung der angekündigten Veranstaltungen nachgewiesen."
   },
   "provenance": {
     "sources": [
@@ -114,9 +117,9 @@
     "state": "listed",
     "catalogued_at": "2026-08-13",
     "reviewed_by": "Commonworld editorial review",
-    "reviewed_at": "2026-10-29",
-    "next_review_at": "2026-11-29",
-    "notes": "Am 29.10.2026 neu geprüft: offizielle Nutzungs-, Governance- und Kontaktdokumentation sowie mehrere aktuell angekündigte Veranstaltungen Ende Oktober/November 2026 stützen die offene selbstverwaltete kulturelle Nutzung. Veranstaltungshinweise sind keine Belege einzelner Durchführung; Wiedervorlage 29.11.2026."
+    "reviewed_at": "2026-12-07",
+    "next_review_at": "2027-01-07",
+    "notes": "Modellgestützte Quellenprüfung 07.12.2026: Selbstverwaltung und gemeinschaftliche zivile Nutzung bleiben belegt; weder Eigentumsübertragung noch tatsächliche Durchführung der angekündigten Veranstaltungen nachgewiesen. Wiedervorlage 2027-01-07. Aktueller Betriebszustand nicht zeitnah verifiziert."
   },
   "links": [
     {

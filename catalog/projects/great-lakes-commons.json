@@ -25,7 +25,9 @@
         "source_ids": [
           "great-lakes-home",
           "great-lakes-why"
-        ]
+        ],
+        "spatial_role": "bioregional_reference",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

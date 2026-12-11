@@ -31,7 +31,9 @@
         "source_ids": [
           "eigg-heritage-trust",
           "eigg-community-buyout"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

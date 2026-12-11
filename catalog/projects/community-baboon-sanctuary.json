@@ -28,7 +28,9 @@
         "source_ids": [
           "community-baboon-protected-planet",
           "belize-wikidata"
-        ]
+        ],
+        "spatial_role": "bioregional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "kind": "commonworld_commons_basis_source_recheck",
+  "checked_at_utc": "2026-12-07",
+  "source_base_commit": "c56d081da5700108cf6377479908ec57f6f831cf",
+  "reviewer_provenance": "model-assisted desk review of existing basis records and accessible public source text / explicitly labelled search-index excerpts; no claim of direct HTTP retrieval for indexed-only material, physical verification or independent human approval",
+  "scope": "Six overdue Commons identified by Main validation after PR253; includes carry-forward OFN review from retained spatial patch. No geometry changes from this editorial review.",
+  "outcomes": [
+    {
+      "project_id": "cano-martin-pena-clt",
+      "reviewed_at": "2026-12-07",
+      "next_review_at": "2027-01-07",
+      "basis_decision": "include",
+      "five_criteria": {
+        "shared_resource": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "cano-enlace-g8"
+          ]
+        },
+        "community": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "cano-enlace-g8",
+            "cano-trust-current-home"
+          ]
+        },
+        "commoning_practice": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "cano-enlace-g8"
+          ]
+        },
+        "rules_and_responsibility": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "cano-enlace-g8",
+            "cano-joint-board-2026"
+          ]
+        },
+        "common_benefit": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "cano-enlace-g8"
+          ]
+        }
+      },
+      "activity_status": "unknown",
+      "rechecked_sources": [
+        {
+          "url": "https://www.tandfonline.com/doi/full/10.1080/19463138.2022.2096616",
+          "checked_at": "2026-12-07",
+          "evidence_class": "peer-reviewed research; indexed excerpt"
+        },
+        {
+          "url": "https://www.mdpi.com/2073-445X/14/3/485",
+          "checked_at": "2026-12-07",
+          "evidence_class": "peer-reviewed research; indexed excerpt"
+        },
+        {
+          "url": "https://martinpena.pr.gov/reunion-ordinaria-de-la-junta-de-directores-20/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official announcement; indexed excerpt only; direct fetch unavailable"
+        },
+        {
+          "url": "https://es.linkedin.com/posts/proyecto-cano-martin-pena_solicitud-de-cualificaciones-el-fideicomiso-activity-7525648321194008576-Jcpb",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official organisation announcement; indexed excerpt only; direct fetch unavailable"
+        }
+      ],
+      "finding": "Die Fachstudien zum Land Trust (2022 und 2025) bestätigen gemeinschaftlich gehaltenen Boden, G-8-Beteiligung und die Trennung von Trust und ENLACE. Der öffentliche Suchindex der ENLACE-Körperschaft enthält eine Ankündigung der gemeinsamen Gremiensitzung vom 28.10.2026 sowie im offiziellen ENLACE-Kanal eine Ausschreibung des Trusts mit Frist 04.12.2026. Die verlinkten Originalseiten waren beim direkten Abruf nicht zugänglich. Die Ankündigungen belegen institutionelle Kommunikation, nicht Durchführung, Vergabe oder Tagesbetrieb.",
+      "limitations": [
+        "Der Community Land Trust ist in eine öffentliche und gesetzlich geregelte ENLACE-Struktur eingebettet; gemeinschaftliche Kontrolle besteht daher innerhalb eines breiteren institutionellen Rahmens.",
+        "Die einzelnen Wohngebäude bleiben nicht automatisch Gemeinschaftseigentum; das hier bewertete Common ist insbesondere der kollektiv gebundene Boden und seine gemeinschaftsorientierte Governance.",
+        "Die für den 15. Juli 2026 offiziell angekündigte gemeinsame Vorstandssitzung belegt eine geplante institutionelle Abstimmung, nicht ihre tatsächliche Durchführung, den täglichen Geschäftsbetrieb oder aktuelle Parzellenverhältnisse.",
+        "Die strukturelle Commons-Einstufung ist keine Aussage über den tagesaktuellen operativen Zustand am 07.12.2026."
+      ],
+      "automatic_publication_or_rejection": false
+    },
+    {
+      "project_id": "cooperative-home-care-associates",
+      "reviewed_at": "2026-12-07",
+      "next_review_at": "2027-01-07",
+      "basis_decision": "include",
+      "five_criteria": {
+        "shared_resource": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "chca-about",
+            "chca-worker-governance-research"
+          ]
+        },
+        "community": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "chca-about",
+            "chca-worker-governance-research"
+          ]
+        },
+        "commoning_practice": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "chca-about",
+            "chca-worker-governance-research",
+            "chca-union-2026"
+          ]
+        },
+        "rules_and_responsibility": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "chca-worker-governance-research",
+            "chca-about"
+          ]
+        },
+        "common_benefit": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "chca-about",
+            "chca-worker-governance-research"
+          ]
+        }
+      },
+      "activity_status": "active",
+      "rechecked_sources": [
+        {
+          "url": "https://chcany.org/about",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official; recent indexed excerpt only"
+        },
+        {
+          "url": "https://chcany.org/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official; current indexed excerpt"
+        },
+        {
+          "url": "https://www.1199seiu.org/magazine/work-we-do-cooperative-home-care-associates",
+          "checked_at": "2026-12-07",
+          "evidence_class": "union first-party, dated 2026-09-14; indexed excerpt"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11909589/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "2025 peer-reviewed study, indexed excerpt; direct browser check"
+        }
+      ],
+      "finding": "Die jüngst indexierten offiziellen CHCA-Seiten beschreiben weiter arbeitereigene Pflege, Ausbildung und gemeinsame Interessenvertretung. Der 1199SEIU-Bericht vom 14.09.2026 beschreibt tatsächlich beteiligte Mitgliedseigentümer. Die 2025 veröffentlichte Studie bestätigt eine Pflegekraft-Mehrheit im Leitungsgremium und Beteiligung an Lohn-, Leistungs- und Arbeitsschutzentscheidungen. Die direkten Abrufe der About-Seite und des Forschungsarchivs waren nicht verfügbar bzw. durch eine Browserprüfung begrenzt; die Re-Review beruht dort auf indexierten Textauszügen und vorhandenen früheren Belegen.",
+      "limitations": [
+        "CHCA verkauft entgeltliche Pflegedienstleistungen; die Commons-Qualität ist am kollektiv getragenen Arbeits- und Unternehmensgefüge zu prüfen, nicht mit unentgeltlicher Patientenversorgung gleichzusetzen.",
+        "Mitgliedschafts- und Teilhabechancen können sich zwischen Beschäftigtengruppen unterscheiden; nicht jede beschäftigte Person muss automatisch stimmberechtigter Eigentümer sein.",
+        "Aus den Quellen dürfen weder personenbezogene Patientendaten noch individuelle Gesundheitszustände abgeleitet werden."
+      ],
+      "automatic_publication_or_rejection": false
+    },
+    {
+      "project_id": "ekuri-community-forest",
+      "reviewed_at": "2026-12-07",
+      "next_review_at": "2027-01-07",
+      "basis_decision": "include",
+      "five_criteria": {
+        "shared_resource": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ekuri-icca-registry"
+          ]
+        },
+        "community": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ekuri-icca-registry",
+            "ekuri-partner-2026"
+          ]
+        },
+        "commoning_practice": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ekuri-icca-registry",
+            "ekuri-partner-2026"
+          ]
+        },
+        "rules_and_responsibility": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ekuri-icca-registry",
+            "ekuri-partner-2026"
+          ]
+        },
+        "common_benefit": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ekuri-icca-registry",
+            "ekuri-partner-2026"
+          ]
+        }
+      },
+      "activity_status": "unknown",
+      "rechecked_sources": [
+        {
+          "url": "https://www.iccaregistry.org/en/explore/nigeria/ekuri-icca",
+          "checked_at": "2026-12-07",
+          "evidence_class": "registry; retrieved page text, historical self-reported case"
+        },
+        {
+          "url": "https://www.rainforest-rescue.org/updates/15099/timber-company-to-pay-nearly-10-000-euros-for-environmental-restoration",
+          "checked_at": "2026-12-07",
+          "evidence_class": "partner publication, 2026-03-09; indexed excerpt"
+        },
+        {
+          "url": "https://globalwitness.org/en/campaigns/land-and-environmental-defenders/illegal-loggers-forced-to-leave-ekuri-forest-after-arrested-defenders-walk-free/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "independent advocacy report, 2026-09-08; indexed excerpt"
+        },
+        {
+          "url": "https://globalwitness.org/en/campaigns/land-and-environmental-defenders/collective-power/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "independent advocacy report, 2026-09-16; indexed excerpt"
+        }
+      ],
+      "finding": "Das abrufbare ICCA-Register bestätigt gemeinschaftliches Eigentum und dokumentierte lokale Waldverwaltung. Der Projektpartner Rainforest Rescue berichtet am 09.03.2026 von einem Vergleich; Global Witness berichtet am 08.09.2026 von der Freilassung festgenommener Waldhüter und dem Abzug von Holzfällern, am 16.09.2026 von fortdauernden Bedrohungen. Die letzten drei Dokumente wurden über indexierte Auszüge geprüft, nicht vollständig direkt abgerufen. Keine aktuelle Kontrolle des Waldes oder Ende aller Bedrohungen nachgewiesen.",
+      "limitations": [
+        "Der ICCA-Registry-Eintrag weist ausdrücklich darauf hin, dass die Fallangaben von den Hütern selbst bereitgestellt und nicht als unabhängige Peer-Review-Evaluation geprüft wurden.",
+        "Die dokumentierte Gemeinschaftsverwaltung steht unter externem ökonomischem und infrastrukturellem Druck; die formale Commons-Basis bedeutet nicht, dass alle Konflikte oder Bedrohungen gemeinschaftsintern kontrollierbar sind.",
+        "Das durch den offiziellen Projektpartner dokumentierte Abkommen vom Februar 2026 bedeutet keine Beendigung der illegalen Nutzung oder wirtschaftlichen Gefährdung; ein unabhängiger Bericht vom September 2026 bestätigt weiterhin Widerstand.",
+        "Die strukturelle Commons-Einstufung ist keine Aussage über den tagesaktuellen operativen Zustand am 07.12.2026."
+      ],
+      "automatic_publication_or_rejection": false
+    },
+    {
+      "project_id": "kawawana",
+      "reviewed_at": "2026-12-07",
+      "next_review_at": "2027-01-07",
+      "basis_decision": "include",
+      "five_criteria": {
+        "shared_resource": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "kawawana-icca-registry",
+            "kawawana-blue-parks-2026"
+          ]
+        },
+        "community": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "kawawana-icca-registry",
+            "kawawana-blue-parks-2026"
+          ]
+        },
+        "commoning_practice": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "kawawana-icca-registry",
+            "kawawana-blue-parks-2026"
+          ]
+        },
+        "rules_and_responsibility": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "kawawana-icca-registry",
+            "kawawana-blue-parks-2026"
+          ]
+        },
+        "common_benefit": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "kawawana-icca-registry",
+            "kawawana-blue-parks-2026"
+          ]
+        }
+      },
+      "activity_status": "unknown",
+      "rechecked_sources": [
+        {
+          "url": "https://www.iccaregistry.org/en/explore/Senegal/kawawana",
+          "checked_at": "2026-12-07",
+          "evidence_class": "historical registry; indexed excerpt"
+        },
+        {
+          "url": "https://marine-conservation.org/blueparks/awardees/kawawana/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "awarding organisation; 2026 award, indexed excerpt; direct fetch unavailable"
+        },
+        {
+          "url": "https://blueventures.org/who-we-are/senegal/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "partner description; indexed excerpt"
+        }
+      ],
+      "finding": "Der historische ICCA-Registerfall dokumentiert APCRM, Fischereiregeln und übertragene Verwaltungsrechte. Die auszeichnende Organisation Marine Conservation Institute bestätigt 2026 gemeinschaftlich getragenes Management und die Fischervereinigung aus acht Dörfern. Blue Ventures beschreibt die Partnerschaft für Mangroven und Fischereimonitoring. Die Dokumente wurden als indexierte Auszüge erneut geprüft; kein neuer datierter operativer Nachweis für Dezember 2026.",
+      "limitations": [
+        "Interne Wahl-, Sanktions- und Konfliktverfahren sind öffentlich nur teilweise dokumentiert.",
+        "Die lokal sensiblen Zonen, Dörfer und Fanggründe werden nicht kartiert.",
+        "Die 2026 vom Marine Conservation Institute vergebene Blue-Park-Auszeichnung bestätigt gemeinschaftlich getragenes Management, nicht jedes Ereignis vor Ort oder unverändert fortlaufende Schutzqualität.",
+        "Die strukturelle Commons-Einstufung ist keine Aussage über den tagesaktuellen operativen Zustand am 07.12.2026."
+      ],
+      "automatic_publication_or_rejection": false
+    },
+    {
+      "project_id": "lasilo-naples",
+      "reviewed_at": "2026-12-07",
+      "next_review_at": "2027-01-07",
+      "basis_decision": "include",
+      "five_criteria": {
+        "shared_resource": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "lasilo-organism",
+            "lasilo-civic-use"
+          ]
+        },
+        "community": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "lasilo-organism",
+            "lasilo-faq",
+            "lasilo-civic-use"
+          ]
+        },
+        "commoning_practice": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "lasilo-organism",
+            "lasilo-civic-use"
+          ]
+        },
+        "rules_and_responsibility": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "lasilo-civic-use",
+            "lasilo-faq"
+          ]
+        },
+        "common_benefit": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "lasilo-organism",
+            "lasilo-civic-use"
+          ]
+        }
+      },
+      "activity_status": "unknown",
+      "rechecked_sources": [
+        {
+          "url": "https://www.exasilofilangieri.it/organismo-asilo/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official; retrieved page text"
+        },
+        {
+          "url": "https://www.exasilofilangieri.it/dichiarazione-duso-civico/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official historical civic-use rules; indexed excerpt"
+        },
+        {
+          "url": "https://www.exasilofilangieri.it/faq/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official; indexed excerpt"
+        },
+        {
+          "url": "https://www.exasilofilangieri.it/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official; retrieved page text, older event announcements"
+        }
+      ],
+      "finding": "Abrufbarer Text der offiziellen Organismo-Seite beschreibt öffentliche Versammlung, offene thematische Arbeitsgruppen und gemeinschaftlich genutzte Kultur-, Werkstatt- und Gartenräume. Indexierte Gebrauchserklärung und FAQ stützen Selbstverwaltung und kollektive Nutzungsregeln. Die abrufbare Startseite enthält einen Workshop für den 12. November, aber keinen verifizierten Dezembertermin oder Durchführungsnachweis. Die Webkopie kann zeitlich zurückliegen.",
+      "limitations": [
+        "Das Gebäude ist kommunales Eigentum; die Commons-Eigenschaft beruht auf kollektivem zivilem Gebrauch und Selbstverwaltung, nicht auf Eigentumsübertragung.",
+        "Die am 29.10.2026 öffentlich beworbenen Kulturveranstaltungen belegen einen aktiven Veranstaltungskalender, nicht die unabhängige Durchführung jedes Termins.",
+        "Die strukturelle Commons-Einstufung ist keine Aussage über den tagesaktuellen operativen Zustand am 07.12.2026."
+      ],
+      "automatic_publication_or_rejection": false
+    },
+    {
+      "project_id": "open-food-network-australia",
+      "reviewed_at": "2026-12-07",
+      "next_review_at": "2027-02-23",
+      "basis_decision": "include",
+      "five_criteria": {
+        "shared_resource": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ofn-au-about",
+            "ofn-au-software-platform",
+            "ofn-au-community-pledge-v2"
+          ]
+        },
+        "community": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ofn-au-about",
+            "ofn-au-community-pledge-v2"
+          ]
+        },
+        "commoning_practice": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ofn-au-software-platform",
+            "ofn-au-community-pledge-v2"
+          ]
+        },
+        "rules_and_responsibility": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ofn-au-community-pledge-v2"
+          ]
+        },
+        "common_benefit": {
+          "verdict": "supported_on_existing_basis_with_rechecked_sources",
+          "cited_source_ids": [
+            "ofn-au-about",
+            "ofn-au-software-platform",
+            "ofn-au-community-pledge-v2"
+          ]
+        }
+      },
+      "activity_status": "active",
+      "rechecked_sources": [
+        {
+          "url": "https://community.openfoodnetwork.org/t/community-pledge-v2-january-2020/1847",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official governance; retrieved page text"
+        },
+        {
+          "url": "https://about.openfoodnetwork.org.au/open-food-network-community/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official community contribution description; recent indexed excerpt"
+        },
+        {
+          "url": "https://about.openfoodnetwork.org.au/software-platform/",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official; indexed excerpt"
+        },
+        {
+          "url": "https://community.openfoodnetwork.org/t/custom-content-in-ofn-instance-homepage-australian-pilot/4010",
+          "checked_at": "2026-12-07",
+          "evidence_class": "official community forum 2026-11-05; indexed excerpt only"
+        }
+      ],
+      "finding": "Die historische Patch-Re-Review vom 25.11.2026 wird durch den abrufbaren Pledge v2 (2019/2020) und jüngst indexierte australische Seiten zu Community-finanzierter Software, Beiträgen und Beteiligung gestützt. Der offizielle Community-Forum-Thread vom 05.11.2026 dokumentiert die Diskussion eines australischen Homepage-Piloten. Keine tatsächliche Durchführung oder Erfüllung von Mitgliedsbeiträgen abgeleitet. Die aktuelle About-Seite verweist auf den Pledge, die genaue heutige Fassung bleibt aufgrund der dokumentierten Drift nicht abschließend geklärt.",
+      "limitations": [
+        "Die australische Instanz wird von der Open Food Foundation mit Board-Aufsicht betrieben; zentrale Betreiber-, Marken- und Infrastrukturentscheidungen sind daher nicht vollständig gemeinschaftlich verteilt.",
+        "Die Plattform vermittelt reale Markttransaktionen und die Organisation umfasst mit Open Food Services auch eine Social-Enterprise-Beratung; kommerzielle Nutzung ist möglich und wird nur durch Lizenz-, Beitrags- und Governance-Regeln vom Commons-Kern abgegrenzt.",
+        "Die aktuelle australische About-Seite verlinkt weiterhin den Community-Pledge v1 von 2017, während im offiziellen Community-Forum eine neuere v2-Fassung von 2019/2020 vorliegt; diese Dokumentationsdrift begrenzt die Sicherheit über den heute maßgeblichen Detailprozess.",
+        "Der Community-Pledge v2 benennt ausdrücklich, dass Beiträge nicht durchgesetzt werden können. Öffentliche Selbstverpflichtung und Transparenz belegen die dokumentierte Governance, nicht die tatsächliche Erfüllung jeder einzelnen Zusage. Die erneute Prüfung bestätigt weiterhin den Verweis der australischen About-Seite auf v1; kein aktuellerer allgemein verbindlicher Detailprozess wurde nachgewiesen."
+      ],
+      "automatic_publication_or_rejection": false
+    }
+  ]
+}

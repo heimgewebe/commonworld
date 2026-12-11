@@ -1,0 +1,636 @@
+{
+  "schema_version": 2,
+  "kind": "commonworld.ui_locale_independent_language_review_receipt",
+  "status": "passed",
+  "reviewed_revision": "ed4138d7bac6a6d399605515b0f60bbe07365bf5",
+  "reviewed_source_pack_sha256": "d449f5b6a564c859be9142d737ad768020a8ee472f18026e3d3cbb092ec54648",
+  "locale_verdicts": {
+    "es": {
+      "status": "passed",
+      "blocking_findings": []
+    },
+    "fr": {
+      "status": "passed",
+      "blocking_findings": []
+    },
+    "pt-BR": {
+      "status": "passed",
+      "blocking_findings": []
+    },
+    "ar": {
+      "status": "passed",
+      "blocking_findings": []
+    },
+    "zh-Hans": {
+      "status": "passed",
+      "blocking_findings": []
+    },
+    "hi": {
+      "status": "passed",
+      "blocking_findings": []
+    }
+  },
+  "finding_history": {
+    "resolved": [
+      {
+        "locale": "es",
+        "severity": "major",
+        "section_key": "shell.shell_003",
+        "problem": "Inconsistent terminology: mixes 'Commons' and 'Comunes' throughout the interface. Here, 'Comunes' is used while other keys (like ui.commons_count) use 'Commons'.",
+        "exact_replacement": "<title>commonworld — Descubre Commons</title>"
+      },
+      {
+        "locale": "es",
+        "severity": "major",
+        "section_key": "shell.shell_008",
+        "problem": "Inconsistent terminology: uses 'Comunes'.",
+        "exact_replacement": ">Buscar Commons<"
+      },
+      {
+        "locale": "fr",
+        "severity": "major",
+        "section_key": "shell.shell_003",
+        "problem": "Inconsistent terminology: mixes 'Commons' and 'communs' throughout the interface. Here, 'Commons' is used while other keys (like ui.commons_count) use 'Communs'.",
+        "exact_replacement": "<title>commonworld — Découvrez les communs</title>"
+      },
+      {
+        "locale": "fr",
+        "severity": "major",
+        "section_key": "shell.shell_008",
+        "problem": "Inconsistent terminology: uses 'Commons'.",
+        "exact_replacement": ">Rechercher les communs<"
+      },
+      {
+        "locale": "fr",
+        "severity": "major",
+        "section_key": "method.method_014",
+        "problem": "Mixed terminology in a single paragraph (uses 'commun', 'Common', and 'communs').",
+        "exact_replacement": "Commonworld définit un commun comme une ressource, une infrastructure, une pratique ou un corpus de connaissances identifiable que plusieurs personnes utilisent, entretiennent ou développent ensemble. L'admission exige des preuves primaires ou proches de la source concernant une ressource partagée, une communauté, une pratique de mise en commun, des règles et des responsabilités ainsi qu'un bénéfice commun. L'open source, l'accès gratuit, le statut sans but lucratif, la décentralisation ou un grand nombre d'utilisateurs ne suffisent pas à eux seuls. Les formes restent ouvertes ; la justification est contraignante et lisible par machine dans le <a href=\"./contracts/commonworld/commons-definition.contract.json\">contrat de définition des communs</a>."
+      },
+      {
+        "locale": "ar",
+        "severity": "blocker",
+        "section_key": "static.candidate_notice",
+        "problem": "The Arabic translation contains an extraneous translator's note about needing RTL and mixed-script review ('وإلى مراجعة اتجاه RTL والنصوص المختلطة.') which was added to the public-facing string. This must be removed.",
+        "exact_replacement": "معاينة ترجمة. لم تُفعَّل هذه اللغة بعد؛ وما تزال تحتاج إلى مراجعة لغوية مستقلة."
+      },
+      {
+        "locale": "fr",
+        "severity": "major",
+        "section_key": "themes.care",
+        "problem": "Incremental care-theme review finding on Soins",
+        "resolution": "replaced; clinical/service-care narrowing removed"
+      },
+      {
+        "locale": "pt-BR",
+        "severity": "minor",
+        "section_key": "themes.care",
+        "problem": "Incremental care-theme review finding on Cuidado",
+        "resolution": "Cuidado e apoio; standalone caution ambiguity removed"
+      },
+      {
+        "locale": "zh-Hans",
+        "severity": "major",
+        "section_key": "themes.care",
+        "problem": "Incremental care-theme review finding on 照护",
+        "resolution": "关怀; nursing/long-term-care narrowing removed"
+      },
+      {
+        "locale": "fr",
+        "severity": "minor",
+        "section_key": "themes.care",
+        "problem": "Incremental care-theme review finding on Prendre soin",
+        "resolution": "replaced; verb-phrase/CTA taxonomy form removed"
+      },
+      {
+        "locale": "fr",
+        "severity": "minor",
+        "section_key": "themes.care",
+        "problem": "Incremental care-theme review finding on Attention et soin",
+        "resolution": "Soutien et bienveillance; attention ambiguity and soin/care-work overlap removed"
+      }
+    ],
+    "final_findings": []
+  },
+  "final_reviews": {
+    "es-fr": {
+      "review_class": "independent_language_review",
+      "reviewed_revision": "36583887e893bb1dea9b7242c6a4737c161ffd3a",
+      "source_pack_sha256": "316da43be8603cf0400dfa886bf244f953cd0dcb702c150f87e652fc260e9819",
+      "locale_verdicts": {
+        "es": "PASS",
+        "fr": "PASS"
+      },
+      "findings": [],
+      "limitations": "Model-assisted review; does not constitute native or human approval.",
+      "confidence": "high"
+    },
+    "pt-ar": {
+      "review_class": "model_assisted_independent_language_review",
+      "reviewed_revision": "36583887e893bb1dea9b7242c6a4737c161ffd3a",
+      "source_pack_sha256": "316da43be8603cf0400dfa886bf244f953cd0dcb702c150f87e652fc260e9819",
+      "locale_verdicts": {
+        "pt-BR": "PASS",
+        "ar": "PASS"
+      },
+      "findings": [],
+      "limitations": "This is a model-assisted review. It does not constitute native or human language approval.",
+      "confidence": "high"
+    },
+    "zh-Hans": {
+      "review_class": "model_assisted_independent_language_review",
+      "reviewed_revision": "1e7e9be4ca01d30a96f2516a36278e3dcd2c8a92",
+      "source_pack_sha256": "c2bc4c17138b29e9d45a4a8a082a95aaa59c7e925b17b4020ac74c3690f29274",
+      "locale_verdicts": {
+        "zh-Hans": "PASS"
+      },
+      "findings": [],
+      "resolved_findings": [
+        {
+          "severity": "P2",
+          "project": "open-food-network-australia",
+          "field": "summary",
+          "before": "简短…供应链",
+          "after": "一个澳大利亚非营利社区和开源平台，使生产者和食品倡议能够组织短供应链，并确保供应链透明且由社区控制。",
+          "resolution": "corrected short/local supply-chain terminology; post-fix review passed"
+        },
+        {
+          "severity": "P2",
+          "project": "the-things-network",
+          "field": "geographic_labels.the-things-network-global-communities",
+          "before": "门户",
+          "after": "当地社区和网关的全球网络",
+          "resolution": "corrected LoRaWAN gateway terminology; post-fix review passed"
+        }
+      ],
+      "limitations": "Model-assisted review; does not constitute native or human language approval.",
+      "confidence": "high"
+    },
+    "care-theme-2026-08-12": {
+      "review_class": "model_assisted_independent_language_review",
+      "reviewed_revision": "d41899d572426824174b8333547714e903526eaa",
+      "source_pack_sha256": "d449f5b6a564c859be9142d737ad768020a8ee472f18026e3d3cbb092ec54648",
+      "locale_verdicts": {
+        "es": "PASS",
+        "fr": "PASS",
+        "pt-BR": "PASS",
+        "ar": "PASS",
+        "zh-Hans": "PASS"
+      },
+      "findings": [],
+      "source_receipt": {
+        "path": "docs/evidence/locale-reviews/raw/care-theme-final-pass-2026-08-12.json",
+        "sha256": "6248ddd96923a0168e7723d51a468d90d0c903e09fc6bc546ee84ace97343d04"
+      },
+      "limitations": "Model-assisted review; does not constitute native or human approval.",
+      "confidence": "medium"
+    },
+    "hi": {
+      "review_class": "model_assisted_independent_language_review",
+      "reviewed_revision": "11464e83de5c2fdcb70dddd4c076ff54333cd9d7",
+      "locale_verdicts": {
+        "hi": "PASS"
+      },
+      "findings": [],
+      "carried_forward_review": {
+        "project_count": 91,
+        "path": "docs/evidence/locale-reviews/raw/hi-independent-final-pass-2026-08-13.json",
+        "sha256": "8fc4f18ea1be34b18e59e98ebe4a42e860b21bd9242b8e591878482e468c60b0"
+      },
+      "incremental_review": {
+        "project_count": 3,
+        "initial_findings": {
+          "path": "docs/evidence/locale-reviews/raw/hi-commons-increment-findings-2026-08-13.json",
+          "sha256": "5ac5de1b49a868c9347a40d20698a8aee96b59c6a928188cad8e2a9b8b4229c5"
+        },
+        "post_fix_pass": {
+          "path": "docs/evidence/locale-reviews/raw/hi-commons-increment-postfix-pass-2026-08-13.json",
+          "sha256": "435e91d943567a56310cdbd4c94c89f10b8c228bf6f1be591edecfa0c290ada9"
+        }
+      },
+      "limitations": "Model-assisted review; no native-speaker or human Hindi approval is claimed.",
+      "confidence": "medium"
+    },
+    "catalog-commons-batch2-2026-08-14": {
+      "review_class": "model_assisted_independent_language_review",
+      "reviewed_revision": "bae3229c2ff16305727650a21b64b791ab14a06e",
+      "reviewer": "Claude Opus 5 via Claude Code read-only review",
+      "writer": "GPT-5.6 Sol via ChatGPT",
+      "writer_independence": "independent_from_catalog_translation_writer",
+      "locale_verdicts": {
+        "es": "PASS",
+        "fr": "PASS",
+        "pt-BR": "PASS",
+        "ar": "PASS",
+        "zh-Hans": "PASS",
+        "hi": "PASS"
+      },
+      "counts": {
+        "blocker": 0,
+        "major": 0,
+        "minor": 0,
+        "note": 8
+      },
+      "findings": [],
+      "prior_entries_carried_forward_per_locale": 94,
+      "new_entries_reviewed_per_locale": 3,
+      "initial_findings": {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch2-opus-findings-2026-08-14.json",
+        "sha256": "c01ed42533cea956db9ea531f952de743f761c1d265a6540327f2089abbbbda7"
+      },
+      "post_fix_pass": {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch2-opus-postfix-pass-2026-08-14.json",
+        "sha256": "4d1beaf4b3ce312466ebb4e5cfea4d5db6ba5d1276e91ae53339983811c22662"
+      },
+      "limitations": "Model-assisted review only; no native-speaker or human language approval is claimed."
+    },
+    "catalog-commons-batch3-2026-08-14": {
+      "review_class": "model_assisted_independent_language_review",
+      "reviewed_revision": "ed4138d7bac6a6d399605515b0f60bbe07365bf5",
+      "reviewer": "Claude Opus 5 via Claude CLI read-only review (Claude Pro subscription)",
+      "writer": "GPT-5.6 Sol via ChatGPT",
+      "writer_independence": "independent_from_catalog_translation_writer",
+      "locale_verdicts": {
+        "es": "PASS",
+        "fr": "PASS",
+        "pt-BR": "PASS",
+        "ar": "PASS",
+        "zh-Hans": "PASS",
+        "hi": "PASS"
+      },
+      "counts": {
+        "blocker": 0,
+        "major": 0,
+        "minor": 0,
+        "note": 15
+      },
+      "findings": [],
+      "prior_entries_carried_forward_per_locale": 97,
+      "new_entries_reviewed_per_locale": 3,
+      "initial_findings": {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-opus-findings-2026-08-14.json",
+        "sha256": "0c9dd867396a007aaa83654d87a4ed788537037646b7c2f47f36ea775fdf93de",
+        "role": "batch3_initial_findings"
+      },
+      "post_fix_findings": {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-opus-postfix-findings-2026-08-14.json",
+        "sha256": "106d53e74a839d7d3b5413033386d0a156807aac549807c4890303e5a92bfe1b",
+        "role": "batch3_postfix_findings"
+      },
+      "final_pass": {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-opus-final-pass-2026-08-14.json",
+        "sha256": "dbe72cff6401945c96c475f251bfde7d47979f91d19373302fb58fd93757b0f4",
+        "role": "batch3_final_pass"
+      },
+      "limitations": "Model-assisted review only; no native-speaker or human language approval is claimed."
+    }
+  },
+  "raw_sources": [
+    {
+      "label": "initial-es-fr-findings",
+      "path": "docs/evidence/locale-reviews/raw/initial-es-fr-findings.txt",
+      "sha256": "b4959506759d0249b00f8a7c27ecf63e88f21c12debffd8c537222e0e64eda1a"
+    },
+    {
+      "label": "initial-pt-ar-findings",
+      "path": "docs/evidence/locale-reviews/raw/initial-pt-ar-findings.txt",
+      "sha256": "3bf95cd9afa9981ca354455b62f0c3a1922fd871a9f6c03ea48380d3a8469dfa"
+    },
+    {
+      "label": "final-es-fr-pass",
+      "path": "docs/evidence/locale-reviews/raw/final-es-fr-pass.txt",
+      "sha256": "9fc5115f4071d2a015cd75ffe4f8676664a71973579ab020fcc423ca83bdd7df"
+    },
+    {
+      "label": "final-pt-ar-pass",
+      "path": "docs/evidence/locale-reviews/raw/final-pt-ar-pass.txt",
+      "sha256": "caa7abec3cbd1930cb6791957fbb3885449cd57efbbc03485d6a163ee116756b"
+    }
+  ],
+  "review_class": {
+    "machine_translation_only": false,
+    "independent_of_writer": true,
+    "model_assisted_editorial_review": true,
+    "claims_native_or_human_review": false,
+    "digest_bound": true,
+    "findings_based": true,
+    "post_fix_review_required": true
+  },
+  "limitations": [
+    "No native-speaker or human approval.",
+    "No full WCAG or manual assistive-technology acceptance."
+  ],
+  "catalog_review": {
+    "review_kind": "model_assisted_independent_language_review",
+    "reviewer": "Claude Opus 5 via Claude CLI read-only review (Claude Pro subscription)",
+    "writer": "GPT-5.6 Sol via ChatGPT",
+    "writer_independence": "independent_from_catalog_translation_writer",
+    "reviewed_revision": "ed4138d7bac6a6d399605515b0f60bbe07365bf5",
+    "input_digests": {
+      "es": "f2aaa30377639a180d709fc180e5feefbee5fb67afbb5f249efadfaf8407d27e",
+      "fr": "91a128b7736af4fd67272950ee4cfcdedd32fa8b408d774adb71a97de261bab1",
+      "pt-BR": "e5c548f9ede7a44ba9181c5b6cd0c7e4f9e9083c73e4279902d27fe04ef9e6df",
+      "ar": "48feb693350e1800588c2376b9179ed5c27ead85948044dc05549436a5ddd15a",
+      "zh-Hans": "4268fc42da9cf80af9f8e6e4e9e04eddc6a0a970573197255f657c48d7e318ae",
+      "hi": "63731132bbce7bdd171ac7955d7a16c01edbf4217573a6e83e2b4619db5eb688"
+    },
+    "coverage": {
+      "locales": [
+        "es",
+        "fr",
+        "pt-BR",
+        "ar",
+        "zh-Hans",
+        "hi"
+      ],
+      "project_count_per_locale": 100,
+      "all_entries_reviewed": true,
+      "basis": "The previously reviewed 97 project objects were proven unchanged in each released non-baseline locale relative to the PR #210 base. Exactly three batch-3 objects were added per locale. Independent findings review identified and remediated 14 minor findings; a post-fix review found and remediated 2 further minor grammar findings; the final digest-bound review passed with 0 blocker, 0 major and 0 minor findings."
+    },
+    "verdict": "pass",
+    "counts": {
+      "blocker": 0,
+      "major": 0,
+      "minor": 0,
+      "note": 15
+    },
+    "findings": [],
+    "review_notes": [
+      "All six target overlays contain 100 projects; digest/object comparison proved the prior 97 project objects unchanged, exactly three batch-3 ids added, and no removals.",
+      "Claude Opus 5 independently reviewed the 18 new translation objects across es, fr, pt-BR, ar, zh-Hans and hi. Fourteen initial minor findings and two post-fix minor findings were remediated.",
+      "The final digest-bound review passed with 0 blocker, 0 major, 0 minor and 15 non-blocking terminology/readability notes.",
+      "Model-assisted review only; native-speaker/human approval, manual screen-reader acceptance, manual visual acceptance and full WCAG conformance are not claimed."
+    ],
+    "source_receipts": [
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch-independent-final-pass-2026-08-13.json",
+        "sha256": "cf52d12e889ba2495f9598e5ae89718e5cdeda2d1b68bcf2e77e0cb9e898b8ca",
+        "role": "five_locale_94_entry_review"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/hi-independent-final-pass-2026-08-13.json",
+        "sha256": "8fc4f18ea1be34b18e59e98ebe4a42e860b21bd9242b8e591878482e468c60b0",
+        "role": "hindi_prior_91_entry_review"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/hi-commons-increment-findings-2026-08-13.json",
+        "sha256": "5ac5de1b49a868c9347a40d20698a8aee96b59c6a928188cad8e2a9b8b4229c5",
+        "role": "hindi_three_entry_findings"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/hi-commons-increment-postfix-pass-2026-08-13.json",
+        "sha256": "435e91d943567a56310cdbd4c94c89f10b8c228bf6f1be591edecfa0c290ada9",
+        "role": "hindi_three_entry_post_fix_pass"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch2-review-input-2026-08-14.json",
+        "sha256": "56fc6f8baf7ae6642b10bf9fbf07a0654aa0e58a217528e07e92145ae2381e96",
+        "role": "batch2_initial_review_input"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch2-opus-findings-2026-08-14.json",
+        "sha256": "c01ed42533cea956db9ea531f952de743f761c1d265a6540327f2089abbbbda7",
+        "role": "batch2_initial_findings"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch2-postfix-review-input-2026-08-14.json",
+        "sha256": "d545aba8f8fdcb8d8fb3cedfd345d4754329630c839b52d22148080939e6d63b",
+        "role": "batch2_postfix_review_input"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch2-opus-postfix-pass-2026-08-14.json",
+        "sha256": "4d1beaf4b3ce312466ebb4e5cfea4d5db6ba5d1276e91ae53339983811c22662",
+        "role": "batch2_postfix_pass"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-review-input-2026-08-14.json",
+        "sha256": "3bc44882534ec84df747a2eb891b5bb14fd94e0280ddf859fa4068dcee1874eb",
+        "role": "batch3_initial_review_input"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-opus-findings-2026-08-14.json",
+        "sha256": "0c9dd867396a007aaa83654d87a4ed788537037646b7c2f47f36ea775fdf93de",
+        "role": "batch3_initial_findings"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-postfix-review-input-2026-08-14.json",
+        "sha256": "f391f624aa3aaf17ce75ffa049654d568dcebed4fe362166452123abdc9abc72",
+        "role": "batch3_postfix_review_input"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-opus-postfix-findings-2026-08-14.json",
+        "sha256": "106d53e74a839d7d3b5413033386d0a156807aac549807c4890303e5a92bfe1b",
+        "role": "batch3_postfix_findings"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-final-review-input-2026-08-14.json",
+        "sha256": "38e3753d72544a228b69b129c234472bf06298b93b7c28aa38ac799ccd32d747",
+        "role": "batch3_final_review_input"
+      },
+      {
+        "path": "docs/evidence/locale-reviews/raw/catalog-commons-batch3-opus-final-pass-2026-08-14.json",
+        "sha256": "dbe72cff6401945c96c475f251bfde7d47979f91d19373302fb58fd93757b0f4",
+        "role": "batch3_final_pass"
+      }
+    ],
+    "resolved_findings": [
+      {
+        "locale": "zh-Hans",
+        "project": "bangladesh-palli-bidyut-samities",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "cooperative board terminology corrected from 董事会 to 理事会 and post-fix review passed"
+      },
+      {
+        "locale": "zh-Hans",
+        "project": "samoa-community-based-fisheries-management-program",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "fish-reserve clause received its own compatible verb phrase and post-fix review passed"
+      },
+      {
+        "locale": "pt-BR",
+        "project": "samoa-community-based-fisheries-management-program",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "fish reserves separated from executar coordination; final pt-BR re-review passed"
+      },
+      {
+        "locale": "es",
+        "project": "orangi-low-cost-sanitation",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "lane-sewer terminology corrected from alcantarillas de calle to alcantarillas de callejón; separate-model post-fix review passed"
+      },
+      {
+        "locale": "hi",
+        "project": "gbif",
+        "severity": "material",
+        "field": "summary",
+        "resolution": "restored explicit biodiversity-data scope and passed post-fix review"
+      },
+      {
+        "locale": "es",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "digital_label",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "es",
+        "project": "kyrgyzstan-water-users-associations-union",
+        "severity": "minor",
+        "field": "geographic_labels.kyrgyzstan-wua-network",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "es",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "fr",
+        "project": "lebanon-hima-network",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "pt-BR",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "digital_label",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "pt-BR",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "ar",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "digital_label",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "ar",
+        "project": "lebanon-hima-network",
+        "severity": "minor",
+        "field": "digital_label",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "ar",
+        "project": "kyrgyzstan-water-users-associations-union",
+        "severity": "minor",
+        "field": "geographic_labels.kyrgyzstan-wua-network",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "ar",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "geographic_labels.flmma-fiji-community-areas",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "zh-Hans",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "digital_label",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "zh-Hans",
+        "project": "lebanon-hima-network",
+        "severity": "minor",
+        "field": "digital_label",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "zh-Hans",
+        "project": "lebanon-hima-network",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "hi",
+        "project": "fiji-locally-managed-marine-area-network",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      },
+      {
+        "locale": "pt-BR",
+        "project": "lebanon-hima-network",
+        "severity": "minor",
+        "field": "summary",
+        "resolution": "review finding corrected and final independent post-fix review passed"
+      }
+    ],
+    "limitations": [
+      "Model-assisted independent review; no native-speaker or human language approval is claimed.",
+      "Previously reviewed entries were carried forward by digest/object identity rather than re-reviewed in this batch."
+    ]
+  },
+  "incremental_ui_review": {
+    "key": "themes.care",
+    "verdict": "pass",
+    "reviewed_revision": "d41899d572426824174b8333547714e903526eaa",
+    "review_binding_revision": "2907c13f1a4854c9b7f3960984dc7f27ec90ed84",
+    "reviewed_source_pack_sha256": "d449f5b6a564c859be9142d737ad768020a8ee472f18026e3d3cbb092ec54648",
+    "source_receipt": {
+      "path": "docs/evidence/locale-reviews/raw/care-theme-final-pass-2026-08-12.json",
+      "sha256": "6248ddd96923a0168e7723d51a468d90d0c903e09fc6bc546ee84ace97343d04"
+    },
+    "final_review_receipt_sha256": "6c450ab8a95beb0b69c17ef4ea100fd714fb31a1fd2b7624bc9e2a58fdae6add",
+    "claims_native_or_human_review": false
+  },
+  "spatial_delta_review": {
+    "source": "docs/evidence/locale-reviews/raw/spatial-language-delta-2026-11-25.json",
+    "sha256": "62a5f3e998db4d44191fffdf0850fd1f965ce61edb6cab73375691725c30e3ad",
+    "source_pack_sha256": "d243d6d1f6e16522eca3e08242e1c1673f665021279c65bb1d2f1599bf7e081c",
+    "reviewed_source_pack_sha256": "fe38f5a9998cf7d867dff1cef673d2f6f1a6a53dfbf792eed31e7020234d693f",
+    "source_revision": "3c1a721b8da8692b49acae7cd7691dd54701f02d",
+    "baseline_identical": true,
+    "verdicts": {
+      "es": "PASS",
+      "fr": "PASS",
+      "pt-BR": "PASS",
+      "ar": "PASS",
+      "hi": "PASS",
+      "zh-Hans": "PASS"
+    },
+    "resolved_findings_count": 21,
+    "scope": "Existing independent model-assisted review of precisely the source-pack delta, no new review; earlier catalog review and historical receipts unchanged."
+  },
+  "prior_receipt": {
+    "source": "docs/evidence/locale-releases/receipts/shared/independent-language-review.json",
+    "sha256": "aa732e504c34d3673ec1b8633627c18fab912c5ec1302a5c6a59117e1247d036"
+  },
+  "map_choice_delta_review": {
+    "source": "docs/evidence/locale-reviews/raw/map-choice-language-delta-2026-12-07.json",
+    "sha256": "ef2d5d5592afdbf8ffd86a7979bb1d628a9c364f44f35a8834a68b0b3d164704",
+    "baseline_source_pack_sha256": "d243d6d1f6e16522eca3e08242e1c1673f665021279c65bb1d2f1599bf7e081c",
+    "source_pack_sha256": "f55df10f0ae58c54f56142c8ede9654f06f30e006fd9cf330bcfaadc801f87d2",
+    "reviewed_source_pack_sha256": "7584f2349c8b09717cd0851babefb6866a9e76f7c300d6fc32332d65a57c92c9",
+    "scope": "Independent model-assisted review of two newly added UI keys in eight locales; all previous reviews retain historical scope; no new native/human/physical device/production approval.",
+    "verdicts": {
+      "en": "PASS",
+      "de": "PASS",
+      "es": "PASS",
+      "fr": "PASS",
+      "pt-BR": "PASS",
+      "ar": "PASS",
+      "zh-Hans": "PASS",
+      "hi": "PASS"
+    }
+  }
+}

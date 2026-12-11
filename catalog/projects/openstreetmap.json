@@ -21,7 +21,8 @@
       "label": "Weltweite offene Kartendaten und gemeinschaftliche Bearbeitung",
       "source_ids": [
         "openstreetmap-about"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

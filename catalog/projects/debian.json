@@ -21,7 +21,8 @@
       "label": "Freies Betriebssystem und weltweite Projektinfrastruktur",
       "source_ids": [
         "debian-about"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

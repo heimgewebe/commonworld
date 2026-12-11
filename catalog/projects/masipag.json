@@ -34,7 +34,9 @@
         "source_ids": [
           "masipag-home",
           "los-banos-registry"
-        ]
+        ],
+        "spatial_role": "organization_site",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

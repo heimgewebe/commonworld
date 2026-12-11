@@ -23,7 +23,9 @@
         "privacy_note": "Keine künstliche Projektgeometrie: Der öffentlich belegte Länderbezug bleibt ohne Punkt; Felder, Betriebe und Wohnorte werden nicht rekonstruiert.",
         "source_ids": [
           "bioleft-home"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

@@ -24,7 +24,9 @@
         "source_ids": [
           "flmma-spc-2026",
           "flmma-spc-exchange"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

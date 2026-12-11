@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash, webcrypto } from 'node:crypto';
 import test from 'node:test';
 import {
+  catalogShadowMatches,
   createCatalogLoadCache,
   loadCatalogAggregate,
   loadCatalogAggregateSegment,
@@ -89,6 +90,79 @@ function platformForShard(shard, { entryCount = shard.records.length, descriptor
   const shardEntry = { key: descriptorKey, entry_count: entryCount, ...descriptor(shard, url) };
   return { manifest: manifestForShard(shardEntry, { entryCount, activeGeneration }), documentRoot };
 }
+
+test('bootstrap shadow rejects spatial semantics drift in both compact and detail records', () => {
+  const canonical = detailRecord();
+  const site = {
+    mode: 'approximate',
+    geometry: { type: 'Point', coordinates: [1, 2] },
+    spatial_role: 'practice_site',
+    geometry_status: 'site_anchor',
+    uncertainty_meters_min: 500,
+  };
+  const hidden = { mode: 'hidden', spatial_role: 'regional_reference', geometry_status: 'reference_only' };
+  canonical.presence.geographic = [site, hidden];
+  canonical.presence.digital.spatial_role = 'distributed_network';
+  const compact = compactRecord();
+  compact.presence = {
+    digital: true,
+    digital_spatial_role: 'distributed_network',
+    geographic: [structuredClone(site)],
+    non_geometric: [{ spatial_role: hidden.spatial_role, geometry_status: hidden.geometry_status }],
+  };
+  assert.equal(catalogShadowMatches(canonical, compact, { compact: true }), true);
+  assert.equal(catalogShadowMatches(canonical, structuredClone(canonical)), true);
+
+  const changedSites = [
+    { spatial_role: 'organization_site' },
+    { geometry_status: 'orientation_only' },
+    { uncertainty_meters_min: 5000 },
+  ];
+  for (const change of changedSites) {
+    const changedCompact = structuredClone(compact);
+    const changedDetail = structuredClone(canonical);
+    Object.assign(changedCompact.presence.geographic[0], change);
+    Object.assign(changedDetail.presence.geographic[0], change);
+    assert.equal(catalogShadowMatches(canonical, changedCompact, { compact: true }), false);
+    assert.equal(catalogShadowMatches(canonical, changedDetail), false);
+  }
+  const changedCompact = structuredClone(compact);
+  const changedDetail = structuredClone(canonical);
+  changedCompact.presence.non_geometric[0].geometry_status = 'withheld';
+  changedDetail.presence.geographic[1].geometry_status = 'withheld';
+  assert.equal(catalogShadowMatches(canonical, changedCompact, { compact: true }), false);
+  assert.equal(catalogShadowMatches(canonical, changedDetail), false);
+  changedCompact.presence.non_geometric = structuredClone(compact.presence.non_geometric);
+  changedDetail.presence.geographic[1] = structuredClone(hidden);
+  changedCompact.presence.digital_spatial_role = 'location_independent_digital';
+  changedDetail.presence.digital.spatial_role = 'location_independent_digital';
+  assert.equal(catalogShadowMatches(canonical, changedCompact, { compact: true }), false);
+  assert.equal(catalogShadowMatches(canonical, changedDetail), false);
+});
+
+test('bootstrap shadow preserves order-independent collection parity', () => {
+  const canonical = detailRecord();
+  canonical.themes = ['software', 'education'];
+  canonical.languages.codes = ['en', 'de'];
+  canonical.presence.geographic = [
+    { mode: 'exact', geometry: { type: 'Point', coordinates: [1, 2] }, spatial_role: 'practice_site', geometry_status: 'site_anchor' },
+    { mode: 'exact', geometry: { type: 'Point', coordinates: [3, 4] }, spatial_role: 'organization_site', geometry_status: 'site_anchor' },
+    { mode: 'hidden', spatial_role: 'regional_reference', geometry_status: 'reference_only' },
+    { mode: 'hidden', spatial_role: 'practice_site', geometry_status: 'withheld' },
+  ];
+  const reversed = structuredClone(canonical);
+  reversed.themes.reverse();
+  reversed.languages.codes.reverse();
+  reversed.presence.geographic.reverse();
+  assert.equal(catalogShadowMatches(canonical, reversed), true);
+  const compact = compactRecord();
+  compact.themes = reversed.themes;
+  compact.languages = reversed.languages.codes;
+  compact.presence.geographic = reversed.presence.geographic.filter(location => location.mode !== 'hidden');
+  compact.presence.non_geometric = reversed.presence.geographic.filter(location => location.mode === 'hidden')
+    .map(({ spatial_role, geometry_status }) => ({ spatial_role, geometry_status }));
+  assert.equal(catalogShadowMatches(canonical, compact, { compact: true }), true);
+});
 
 test('integrity verification rejects changed catalog bytes', async () => {
   const payload = bytes({ ok: true });

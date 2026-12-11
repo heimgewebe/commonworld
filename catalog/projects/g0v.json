@@ -22,7 +22,8 @@
       "source_ids": [
         "g0v-manifesto",
         "g0v-home"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

@@ -24,7 +24,8 @@
         "gbif-network",
         "gbif-nodes",
         "gbif-data-publishing"
-      ]
+      ],
+      "spatial_role": "distributed_network"
     }
   },
   "activity": {

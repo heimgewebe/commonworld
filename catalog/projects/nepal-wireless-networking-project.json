@@ -23,7 +23,9 @@
         "privacy_note": "Keine künstliche Projektgeometrie: Der Länderbezug bleibt ohne Punkt; Funkabdeckung, Router-, Dach- und Haushaltsstandorte werden nicht rekonstruiert.",
         "source_ids": [
           "enrd-home"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "reference_only"
       },
       {
         "id": "nepal-wireless-nodes",
@@ -32,7 +34,9 @@
         "privacy_note": "Private und sicherheitsrelevante Netzstandorte werden nicht aus Projektkarten, Fotos oder Kontaktangaben rekonstruiert.",
         "source_ids": [
           "enrd-home"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

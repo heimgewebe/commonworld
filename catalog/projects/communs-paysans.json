@@ -31,7 +31,9 @@
             45.3251415
           ]
         },
-        "uncertainty_meters_min": 400
+        "uncertainty_meters_min": 400,
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       }
     ],
     "digital": {

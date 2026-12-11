@@ -23,7 +23,8 @@
     "one_primary_meaning_per_visual_channel": true,
     "family_pattern_forbidden_to_reserve_texture_for_coverage": true,
     "red_green_good_bad_semantics_forbidden": true,
-    "moral_quality_or_rank_forbidden": true
+    "moral_quality_or_rank_forbidden": true,
+    "spatial_role_shape": "practice_circle_organization_square_reference_text"
   },
   "classification_profiles": {
     "active_public_geographic_profile": "exclusive_commons_type_v1",
@@ -108,7 +109,7 @@
         "minimum_non_text_contrast_ratio": 3.0,
         "map_abbreviation_rendering": "forbidden",
         "accessible_text_equivalent_required": true,
-        "country_composition_rule": "preserve_discrete_hues_as_proportional_stripes_without_blending"
+        "country_composition_rule": "navigation_only_no_country_fill"
       },
       {
         "id": "commons_family_v1",
@@ -327,9 +328,9 @@
       },
       {
         "id": "approximate",
-        "boundary_role": "dashed_boundary",
-        "halo_role": "graduated_uncertainty_halo",
-        "halo_minimum_radius_source": "uncertainty_meters_min"
+        "boundary_role": "hollow_or_dashed_point_marker",
+        "halo_role": "none",
+        "precision_text_source": "uncertainty_meters_min"
       },
       {
         "id": "hidden",
@@ -340,7 +341,8 @@
     ],
     "coverage_uses_interior_uncertainty_uses_boundary": true,
     "approximate_geometry_must_not_be_sharpened": true,
-    "hidden_location_has_no_map_substitute": true
+    "hidden_location_has_no_map_substitute": true,
+    "minimum_uncertainty_must_not_define_area": true
   },
   "privacy_release": {
     "policy_version": 2,

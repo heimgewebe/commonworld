@@ -35,7 +35,9 @@
         "source_ids": [
           "chca-about",
           "bronx-wikidata"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "chca-private-care-sites",
@@ -44,7 +46,9 @@
         "privacy_note": "Private Pflegeorte, Gesundheitsdaten und Beschäftigtenadressen werden niemals aus Dienstleistungs- oder Bewerbungsangaben rekonstruiert.",
         "source_ids": [
           "chca-care"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {
@@ -56,12 +60,13 @@
   },
   "activity": {
     "status": "active",
-    "observed_at": "2026-10-30",
+    "observed_at": "2026-12-07",
     "source_ids": [
       "chca-about",
-      "chca-union-2026"
+      "chca-union-2026",
+      "chca-worker-governance-research"
     ],
-    "note": "Die offizielle CHCA-Seite beschreibt 2026 laufende Pflege- und Ausbildungsleistungen; die Gewerkschaft 1199SEIU dokumentierte am 14.09.2026 arbeitende Mitgliedseigentümer. Dieser Nachweis betrifft die Organisation und enthält keine privaten Gesundheitsdaten."
+    "note": "Die fortgesetzte öffentliche Pflege- und Ausbildungsorganisation und der datierte Gewerkschaftsbericht stützen active; keine einzelne Pflegeleistung oder aktuelle Board-Zusammensetzung unabhängig erhoben."
   },
   "provenance": {
     "sources": [
@@ -120,9 +125,9 @@
     "state": "listed",
     "catalogued_at": "2026-07-30",
     "reviewed_by": "Commonworld editorial review",
-    "reviewed_at": "2026-10-30",
-    "next_review_at": "2026-11-30",
-    "notes": "Am 30.10.2026 fünf Commons-Kriterien anhand offizieller und unabhängiger Quellen neu geprüft: gemeinsames Arbeitereigentum, Mitgliedervertretung in einem mehrheitlich von Pflegekräften besetzten Board, Mitwirkung an Regeln, Ausbildungsangebote und geteilter wirtschaftlicher Nutzen. Bezahlte Pflege bleibt eine kommerzielle Spannung, die Mitbestimmung nicht aufhebt. Wiedervorlage 30.11.2026."
+    "reviewed_at": "2026-12-07",
+    "next_review_at": "2027-01-07",
+    "notes": "Modellgestützte Quellenprüfung 07.12.2026: Die fortgesetzte öffentliche Pflege- und Ausbildungsorganisation und der datierte Gewerkschaftsbericht stützen active; keine einzelne Pflegeleistung oder aktuelle Board-Zusammensetzung unabhängig erhoben. Wiedervorlage 2027-01-07."
   },
   "links": [
     {

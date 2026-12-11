@@ -33,7 +33,9 @@
           "mikoko-pamoja-home",
           "mikoko-pamoja-plan-vivo",
           "mikoko-pamoja-registry"
-        ]
+        ],
+        "spatial_role": "bioregional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

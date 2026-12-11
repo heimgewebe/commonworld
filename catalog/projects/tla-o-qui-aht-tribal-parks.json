@@ -34,7 +34,9 @@
         "source_ids": [
           "source-tribal-parks-official",
           "source-tofino-geonames"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

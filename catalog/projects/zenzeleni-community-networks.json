@@ -33,7 +33,9 @@
         "privacy_note": "Der Punkt bezeichnet nur die öffentlich benannte ländliche Wirkungsregion und keine Haushalte, Hotspots oder Funkstandorte.",
         "source_ids": [
           "zenzeleni-home"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "zenzeleni-private-links",
@@ -42,7 +44,9 @@
         "privacy_note": "Private Anschlussorte und Funkstrecken werden nicht aus Kontakt- oder Netzinformationen abgeleitet.",
         "source_ids": [
           "zenzeleni-model"
-        ]
+        ],
+        "spatial_role": "distributed_network",
+        "geometry_status": "withheld"
       }
     ],
     "digital": {

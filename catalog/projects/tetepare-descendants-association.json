@@ -32,7 +32,9 @@
         "source_ids": [
           "source-tetepare-tda",
           "source-tetepare-geonames"
-        ]
+        ],
+        "spatial_role": "bioregional_reference",
+        "geometry_status": "orientation_only"
       }
     ],
     "digital": {

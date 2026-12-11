@@ -25,7 +25,9 @@
         "source_ids": [
           "berkshares-about",
           "berkshares-using"
-        ]
+        ],
+        "spatial_role": "regional_reference",
+        "geometry_status": "reference_only"
       }
     ],
     "digital": {

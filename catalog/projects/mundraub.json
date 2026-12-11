@@ -29,7 +29,8 @@
         "mundraub-home",
         "mundraub-map",
         "mundraub-rules"
-      ]
+      ],
+      "spatial_role": "regional_reference"
     }
   },
   "activity": {

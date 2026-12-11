@@ -33,7 +33,9 @@
         "privacy_note": "Der Punkt bezeichnet nur den öffentlich beschriebenen Gartenbereich in Berlin-Neukölln und keine privaten Flächen oder Aufenthaltsorte.",
         "source_ids": [
           "prinzessinnengarten-about"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "site_anchor"
       }
     ],
     "digital": {

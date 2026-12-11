@@ -22,7 +22,8 @@
       "label": "Freie medizinische Software, Dokumentation und weltweite Zusammenarbeit",
       "source_ids": [
         "openmrs-home"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

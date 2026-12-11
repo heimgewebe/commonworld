@@ -33,7 +33,9 @@
         "source_ids": [
           "tbs-rivers",
           "alwar-wikidata"
-        ]
+        ],
+        "spatial_role": "bioregional_reference",
+        "geometry_status": "orientation_only"
       },
       {
         "id": "arvari-water-infrastructure",
@@ -42,7 +44,9 @@
         "privacy_note": "Konkrete Wasserinfrastruktur und lokale Nutzungsorte werden ohne einzeln geprüfte öffentliche Geometrie nicht veröffentlicht.",
         "source_ids": [
           "tbs-rivers"
-        ]
+        ],
+        "spatial_role": "practice_site",
+        "geometry_status": "unverified_geometry"
       }
     ],
     "digital": {

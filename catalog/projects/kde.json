@@ -18,7 +18,8 @@
         "kde-home"
       ],
       "reach": "network",
-      "label": "Gemeinschaftlich entwickelte freie Desktop-Software und Entwicklungsinfrastruktur"
+      "label": "Gemeinschaftlich entwickelte freie Desktop-Software und Entwicklungsinfrastruktur",
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {

@@ -21,7 +21,8 @@
       "label": "Föderierte soziale Kommunikation über unabhängige Server",
       "source_ids": [
         "mastodon-home"
-      ]
+      ],
+      "spatial_role": "location_independent_digital"
     }
   },
   "activity": {
