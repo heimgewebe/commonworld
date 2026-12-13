@@ -3089,7 +3089,9 @@ function selectProject(identifier, { historyMode = 'push', focus = true, trigger
   runtime.state.project = identifier;
   renderDiscoveryState();
   void observeCatalogRecordShadow(identifier);
-  if (navigateSpatial) performSpatialNavigation(identifier);
+  // Selecting a project in the linear view must not initialize a map.
+  // Explicit map-reference actions still call performSpatialNavigation directly.
+  if (navigateSpatial && runtime.state.surface !== 'text') performSpatialNavigation(identifier);
   if (historyMode) writeHistory(historyMode);
   if (focus) elements.focus.focus({ preventScroll: true });
 }
