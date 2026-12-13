@@ -5024,11 +5024,66 @@ async function mapChoiceLocaleScenario() {
   results.push({ id: scenarioId, verdict: 'PASS', locales: observed });
 }
 
+async function noWebglTextSelectionScenario() {
+  const textBrowser = await chromium.launch({ headless: true, executablePath, args: ['--disable-webgl', '--disable-webgl2'] });
+  const observations = [];
+  try {
+    for (const [profile, viewport, touch] of [
+      ['desktop', { width: 1280, height: 800 }, false],
+      ['mobile', { width: 390, height: 844 }, true],
+    ]) {
+      const context = await textBrowser.newContext({ locale: 'en-US', viewport, hasTouch: touch, isMobile: touch });
+      try {
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        await page.goto(`${baseUrl}/?surface=text`, { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('html.runtime-ready');
+        assert(await page.evaluate(() => { const canvas = document.createElement('canvas'); return !canvas.getContext('webgl') && !canvas.getContext('webgl2'); }), 'text without WebGL: WebGL unexpectedly available');
+        const activate = async (button) => { if (touch) await button.tap(); else { await button.focus(); await button.press('Enter'); } };
+        const search = page.locator('#commons-search');
+        const find = async (query) => {
+          if (!await search.isVisible()) await page.locator('#filter-toggle').click();
+          await search.fill(query);
+        };
+        await find('Le Nid');
+        if (await page.locator('#discovery-panel').isVisible()) await page.locator('#discovery-close').click();
+        const card = page.locator('#project-cltb-le-nid');
+        await card.waitFor({ state: 'visible' });
+        await activate(card.locator('.catalog-select'));
+        await page.waitForFunction(() => document.querySelector('#focus-title')?.textContent === 'Le Nid');
+        assert(await page.locator('#project-focus').isVisible(), 'text without WebGL: catalog detail hidden');
+        const locations = await page.locator('#focus-locations').textContent();
+        assert(locations.includes('exact public point') && locations.includes('public area'), 'text without WebGL: point or area truth missing');
+        assert(await page.locator('body').getAttribute('data-presentation') === 'text' && await page.locator('#text-view').isVisible(), 'text without WebGL: opening a catalog card left text mode');
+        assert(await card.getAttribute('data-selected') !== null, 'text without WebGL: selected catalog identity missing');
+        await activate(page.locator('#focus-close'));
+        await find('foodsharing');
+        const result = page.locator('.discovery-result[data-commonproject-id="foodsharing"] .discovery-result-main');
+        await result.waitFor({ state: 'visible' });
+        await activate(result);
+        await page.waitForFunction(() => document.querySelector('#focus-title')?.textContent === 'foodsharing');
+        assert(await page.locator('#project-focus').isVisible(), 'text without WebGL: search detail hidden');
+        assert((await page.locator('#focus-locations').textContent()).includes('Orientation anchor, not a verified site'), 'text without WebGL: organization orientation truth missing');
+        assert(await page.locator('body').getAttribute('data-presentation') === 'text' && await page.locator('#text-view').isVisible(), 'text without WebGL: search selection left text mode');
+        assert(errors.length === 0, 'text without WebGL: ' + errors.join(' | '));
+        observations.push({ profile, catalogSelection: true, searchSelection: true, pointAndArea: true, orientationOnly: true, webgl: false });
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    await textBrowser.close();
+  }
+  results.push({ id: 'text-selection-without-webgl', verdict: 'PASS', profiles: observations });
+}
+
 let scenarioFailure = null;
 try {
   if (process.argv.includes('--map-choice-locales-only')) {
     await mapChoiceLocaleScenario();
   } else {
+  await noWebglTextSelectionScenario();
   await startupAndRingOrbitScenario();
   await lowMemoryMapCachePolicyScenario();
   await syntheticCrossRingCollisionAccessibilityScenario();
