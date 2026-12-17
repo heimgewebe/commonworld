@@ -1,5 +1,5 @@
 import { PUBLIC_REGIONAL_CONTEXTS } from './commonworld-regional-contexts.mjs?v=08b88be317db';
-import { BOOTSTRAP_RECORDS } from './commonworld-bootstrap-catalog.mjs?v=db7d45adf63b';
+import { BOOTSTRAP_RECORDS } from './commonworld-bootstrap-catalog.mjs?v=bcf2d8ab79f8';
 import { catalogShadowMatches, createCatalogLoadCache, loadCatalogAggregate, loadCatalogDetail, loadCatalogShard, shardKeyForIdentity } from './commonworld-catalog-runtime.mjs?v=05ef1d09d3d6';
 import { actionLabel, documentDirection, documentLocale, localizeCatalogRecords, text as i18nText, themeLabel, wave1LocalePackReady } from './commonworld-i18n.mjs?v=553d390f1045';
 import {
@@ -68,7 +68,7 @@ import {
   sortRecords,
   stateFromSearch,
   visibleDigitalNodes,
-} from './commonworld-core.mjs?v=4d9c06ca15f2';
+} from './commonworld-core.mjs?v=8e78b890b06b';
 
 const LOCALE = documentLocale();
 const DOCUMENT_DIRECTION = documentDirection(LOCALE);

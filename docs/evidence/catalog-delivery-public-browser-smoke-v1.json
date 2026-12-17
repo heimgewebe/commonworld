@@ -266,15 +266,15 @@
         "representativePrimaryLabels": [
           {
             "text": "Knowledge, Learning and Culture · 15    LibriVox  MusicBrainz  Open Library  OpenRefine  Peer 2 Peer Unive…  Safecast",
-            "width": 367.94219970703125,
-            "height": 352.0279846191406,
+            "width": 371.1199951171875,
+            "height": 355.3556213378906,
             "fontSize": 25.26,
             "visible": true
           },
           {
             "text": "Cooperation and Self-Organization · 7    Bologna Urban Com…  Enspiral  g0v  Green Coop  l’Asilo  National Communal…",
-            "width": 439.76263427734375,
-            "height": 405.572998046875,
+            "width": 438.64202880859375,
+            "height": 403.4154968261719,
             "fontSize": 25.26,
             "visible": true
           }
@@ -387,7 +387,7 @@
     {
       "id": "layer-journey-moveend-return",
       "verdict": "PASS",
-      "elapsedMs": 1709
+      "elapsedMs": 2533
     },
     {
       "id": "layer-journey-missing-moveend-fallback",
@@ -495,8 +495,8 @@
       "verdict": "PASS",
       "blockedCatalogRequests": 0,
       "observedCatalogRequests": [
-        "/releases/2279772daf966c353b8e/catalog/runtime/aggregate.v1.json",
-        "/releases/2279772daf966c353b8e/catalog/runtime/manifest.v1.json"
+        "/releases/3259c3a304280d85fd8a/catalog/runtime/aggregate.v1.json",
+        "/releases/3259c3a304280d85fd8a/catalog/runtime/manifest.v1.json"
       ]
     },
     {
@@ -632,7 +632,7 @@
     }
   ],
   "binding": {
-    "first_party_surface_sha256": "05c9eb1c6b9fe92564d74865e7234005f5ec319701994cc5393d1ac905b80cf2",
+    "first_party_surface_sha256": "fdce62a0ded0b062b869c638af3d0ff8a34c5563dc359a12c1b7c56b9646e520",
     "scenario_ids": [
       "text-selection-without-webgl",
       "startup-and-ring-orbits",
