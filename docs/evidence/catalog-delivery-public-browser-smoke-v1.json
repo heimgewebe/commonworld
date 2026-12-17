@@ -52,15 +52,15 @@
       "paintedPrimaryLabels": [
         {
           "layer": "knowledge_learning_culture",
-          "changedPixels": 2417
+          "changedPixels": 2587
         },
         {
           "layer": "communication_networks",
-          "changedPixels": 3118
+          "changedPixels": 3177
         },
         {
           "layer": "cooperation_self_organization",
-          "changedPixels": 3654
+          "changedPixels": 3661
         }
       ],
       "subordinateLinesIndependentlyStatic": true,
@@ -246,11 +246,11 @@
       "portraitPaintedPrimaryLabels": [
         {
           "layer": "knowledge_learning_culture",
-          "changedPixels": 2514
+          "changedPixels": 2512
         },
         {
           "layer": "communication_networks",
-          "changedPixels": 3096
+          "changedPixels": 3093
         },
         {
           "layer": "cooperation_self_organization",
@@ -266,15 +266,15 @@
         "representativePrimaryLabels": [
           {
             "text": "Knowledge, Learning and Culture · 15    LibriVox  MusicBrainz  Open Library  OpenRefine  Peer 2 Peer Unive…  Safecast",
-            "width": 367.94219970703125,
-            "height": 352.0279846191406,
+            "width": 368.922607421875,
+            "height": 353.0544128417969,
             "fontSize": 25.26,
             "visible": true
           },
           {
             "text": "Cooperation and Self-Organization · 7    Bologna Urban Com…  Enspiral  g0v  Green Coop  l’Asilo  National Communal…",
-            "width": 439.76263427734375,
-            "height": 405.572998046875,
+            "width": 439.42352294921875,
+            "height": 404.91461181640625,
             "fontSize": 25.26,
             "visible": true
           }
@@ -387,7 +387,7 @@
     {
       "id": "layer-journey-moveend-return",
       "verdict": "PASS",
-      "elapsedMs": 1709
+      "elapsedMs": 1348
     },
     {
       "id": "layer-journey-missing-moveend-fallback",
@@ -396,9 +396,9 @@
       "movementDiagnostics": [
         {
           "index": 0,
-          "geometryEvaluationDelta": 12,
+          "geometryEvaluationDelta": 14,
           "diagnosticPublishDelta": 3,
-          "sampledEvaluationCount": 11,
+          "sampledEvaluationCount": 13,
           "maxDiagnosticPublishes": 3
         },
         {
@@ -495,8 +495,8 @@
       "verdict": "PASS",
       "blockedCatalogRequests": 0,
       "observedCatalogRequests": [
-        "/releases/2279772daf966c353b8e/catalog/runtime/aggregate.v1.json",
-        "/releases/2279772daf966c353b8e/catalog/runtime/manifest.v1.json"
+        "/releases/4667e979004412278215/catalog/runtime/aggregate.v1.json",
+        "/releases/4667e979004412278215/catalog/runtime/manifest.v1.json"
       ]
     },
     {
@@ -632,7 +632,7 @@
     }
   ],
   "binding": {
-    "first_party_surface_sha256": "05c9eb1c6b9fe92564d74865e7234005f5ec319701994cc5393d1ac905b80cf2",
+    "first_party_surface_sha256": "9965e0c77e230d042e6728815c2527eeb620a120668b66445469ea08c41191ed",
     "scenario_ids": [
       "text-selection-without-webgl",
       "startup-and-ring-orbits",
@@ -677,7 +677,7 @@
       "method-mobile-text-200",
       "localized-map-project-choices"
     ],
-    "smoke_script_sha256": "17d69ca2e3861e2b1f502ab6031c0dcbd4720496e6ba9bff63a4288eec763ddf",
+    "smoke_script_sha256": "c77958835f585bbfec4edc0239ba965ff194090c5bf3bc948cd72d61835c2474",
     "smoke_runner_sha256": "522b99b70b1d0064b1d0a31a3a67fdc9a2e73b7408f37d1a4bb303bc360b7556",
     "smoke_plan_sha256": "8a068c3b573eb2ab95ed7c3f8477f607cba6de9353ab5250ba9abc09345b23a7"
   }

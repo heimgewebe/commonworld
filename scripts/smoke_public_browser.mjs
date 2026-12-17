@@ -3206,6 +3206,9 @@ async function androidGlobeUiScenario() {
     const label = plane.querySelector('.sphere-ring-text');
     const ring = plane.querySelector(':scope > use.sphere-bundle-main-ring');
     const textPath = label?.querySelector('textPath');
+    const visibleNames = [...textPath.querySelectorAll('.sphere-ring-name')]
+      .filter((name) => getComputedStyle(name).display !== 'none')
+      .map((name) => name.dataset.commonprojectId);
     const planeStyle = getComputedStyle(plane);
     const planeAnimation = plane.getAnimations().find((candidate) => candidate.animationName === 'sphere-ring-orbit') ?? null;
     const labelStyle = label ? getComputedStyle(label) : null;
@@ -3214,6 +3217,7 @@ async function androidGlobeUiScenario() {
     const labelRect = label?.getBoundingClientRect();
     const ringRect = ring?.getBoundingClientRect();
     return {
+      visibleNames,
       planeAnimationName: planeStyle.animationName,
       planeAnimationPlayState: planeStyle.animationPlayState,
       planeAnimationPlaybackRate: planeAnimation?.playbackRate ?? null,
@@ -3357,11 +3361,15 @@ async function androidGlobeUiScenario() {
   const mapPausedBefore = await waitForTouchAnimationSettlement('paused', 0);
   await run.page.waitForTimeout(freezeObservationMs);
   const mapPausedAfter = await touchRingState();
+  const namesAtRest = wideTouchMotionAfter.map(({ visibleNames }) => visibleNames);
+  assert(namesAtRest.some((names) => names.length > 1), scenarioId + ': missing multi-project ring before camera movement');
+  assert(mapPausedAfter.every(({ visibleNames }, i) => JSON.stringify(visibleNames) === JSON.stringify(namesAtRest[i].slice(0, 1))), scenarioId + ': moving rings must retain their leading project only');
   assert(mapPausedAfter.every(({ planeAnimationName, planeAnimationPlayState, planeAnimationPlaybackRate, planeAnimationApiPlayState, planeAnimationPending }) => planeAnimationName === 'sphere-ring-orbit' && planeAnimationPlayState === 'paused' && planeAnimationPlaybackRate === 0 && planeAnimationApiPlayState === 'paused' && planeAnimationPending === false), scenarioId + ': data-map-moving did not deterministically freeze each shared ring plane ' + JSON.stringify(mapPausedAfter));
   assert(movingMatricesBetween(mapPausedBefore, mapPausedAfter).length === 0 && movingBoxesBetween(mapPausedBefore, mapPausedAfter, 'ringBox').length === 0 && movingBoxesBetween(mapPausedBefore, mapPausedAfter, 'labelBox').length === 0 && advancingAnimationTimesBetween(mapPausedBefore, mapPausedAfter).length === 0, scenarioId + ': line, label or WAAPI time moved while data-map-moving paused the shared orbit ' + JSON.stringify({ before: mapPausedBefore, after: mapPausedAfter }));
   await run.page.evaluate(() => { delete document.querySelector('.globe-stage').dataset.mapMoving; });
   await run.page.waitForTimeout(180);
   const mapResumeGraceBeforeChurn = await touchRingState();
+  assert(JSON.stringify(mapResumeGraceBeforeChurn.map(({ visibleNames }) => visibleNames)) === JSON.stringify(namesAtRest), scenarioId + ': project names did not return during the post-move grace period');
   assert(mapResumeGraceBeforeChurn.every(({ planeAnimationPlayState, planeAnimationPlaybackRate }) => planeAnimationPlayState === 'paused' && planeAnimationPlaybackRate === 0), scenarioId + ': shared ring planes resumed before the post-move idle grace elapsed ' + JSON.stringify(mapResumeGraceBeforeChurn));
   await run.page.evaluate(() => { document.querySelector('.globe-stage').dataset.mapMoving = 'true'; });
   await run.page.waitForTimeout(80);
@@ -3386,6 +3394,40 @@ async function androidGlobeUiScenario() {
   const focusResumedAfter = await waitForCoherentTouchMotion(focusResumedBefore);
   assert(focusResumedAfter.every(({ planeAnimationName, planeAnimationPlayState, planeAnimationPlaybackRate, planeAnimationApiPlayState, planeAnimationPending }) => planeAnimationName === 'sphere-ring-orbit' && planeAnimationPlayState === 'running' && planeAnimationPlaybackRate === 1 && planeAnimationApiPlayState === 'running' && planeAnimationPending === false), scenarioId + ': shared ring planes did not resume at normal playback after sphere-edge focus ended ' + JSON.stringify(focusResumedAfter));
   assert(coherentMovingIndices(focusResumedBefore, focusResumedAfter).length >= 2 && advancingAnimationTimesBetween(focusResumedBefore, focusResumedAfter).length >= 2, scenarioId + ': line, label and WAAPI time did not resume together after sphere-edge focus ended ' + JSON.stringify({ before: focusResumedBefore, after: focusResumedAfter }));
+
+  // Real two-finger input must move the map without repeatedly repainting
+  // the SVG. Check the actual style during motion and the horizon after release.
+  const pinchClient = await run.context.newCDPSession(run.page);
+  const pinchState = () => run.page.evaluate(() => ({
+    zoom: window.__commonworldTestMap.getZoom(),
+    size: document.querySelector('.globe-stage').style.getPropertyValue('--sphere-size'),
+    scale: document.querySelector('#digital-sphere').style.scale,
+  }));
+  const pinch = (type, radius) => pinchClient.send('Input.dispatchTouchEvent', {
+    type,
+    touchPoints: radius ? [-1, 1].map((sign, id) => ({ id, x: 422 + sign * radius, y: 195 })) : [],
+  });
+  const start = await pinchState();
+  await pinch('touchStart', 32);
+  try {
+    for (const radius of [40, 48, 56, 64]) {
+      await pinch('touchMove', radius);
+      await run.page.waitForTimeout(110);
+    }
+    const moving = await pinchState();
+    assert(moving.zoom > start.zoom + 0.25 && moving.size === start.size && !moving.scale,
+      scenarioId + ': pinch must zoom with a stable ring layout ' + JSON.stringify({ start, moving }));
+  } finally {
+    await pinch('touchEnd', 0);
+    await pinchClient.detach();
+  }
+  await waitForSphereHorizonCoupling(run.page, scenarioId + ': pinch release');
+  // The paths already leave the center clear. A mask on the entire SVG
+  // group caused large stalls when the rings reappeared after a pinch.
+  const ringMask = await run.page.locator('#sphere-rings').evaluate((node) => getComputedStyle(node).maskImage);
+  assert(ringMask === 'none', scenarioId + ': unexpected group mask after pinch release: ' + ringMask);
+  const released = await pinchState();
+  assert(released.size !== start.size && !released.scale, scenarioId + ': stale ring layout after pinch');
 
   await run.page.setViewportSize({ width: 390, height: 844 });
   await run.page.waitForTimeout(100);

@@ -630,18 +630,11 @@ def render_shell(root: Path = ROOT, locale: str = FALLBACK_LOCALE) -> str:
           <svg id="digital-sphere" class="digital-sphere" viewBox="0 0 640 640" role="group" aria-labelledby="sphere-title" aria-describedby="sphere-ring-accessible-summary">
             <title id="sphere-title">Digitale Commons-Sphäre aus Namen und Kategorien</title>
             <defs>
-              <radialGradient id="sphere-center-fade">
-                <stop offset="0%" stop-color="black" />
-                <stop offset="58%" stop-color="black" />
-                <stop offset="78%" stop-color="white" />
-                <stop offset="100%" stop-color="white" />
-              </radialGradient>
-              <mask id="sphere-mask"><rect width="640" height="640" fill="url(#sphere-center-fade)" /></mask>
               <g id="sphere-paths" fill="none">
 {paths}
               </g>
             </defs>
-            <g id="sphere-rings" mask="url(#sphere-mask)" aria-hidden="true"></g>
+            <g id="sphere-rings" aria-hidden="true"></g>
             <circle id="sphere-edge-control" class="sphere-edge-control" cx="320" cy="320" r="309" fill="none" stroke="transparent" stroke-width="44" pointer-events="stroke" role="button" tabindex="0" aria-label="Digitale Ringbündel öffnen. Antippen oder Eingabetaste drücken."></circle>
             <circle class="sphere-edge-focus" cx="320" cy="320" r="309" aria-hidden="true"></circle>
           </svg>
