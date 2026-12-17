@@ -3422,6 +3422,10 @@ async function androidGlobeUiScenario() {
     await pinchClient.detach();
   }
   await waitForSphereHorizonCoupling(run.page, scenarioId + ': pinch release');
+  // The paths already leave the center clear. A mask on the entire SVG
+  // group caused large stalls when the rings reappeared after a pinch.
+  const ringMask = await run.page.locator('#sphere-rings').evaluate((node) => getComputedStyle(node).maskImage);
+  assert(ringMask === 'none', scenarioId + ': unexpected group mask after pinch release: ' + ringMask);
   const released = await pinchState();
   assert(released.size !== start.size && !released.scale, scenarioId + ': stale ring layout after pinch');
 

@@ -277,7 +277,7 @@
     "receipt_sources_must_exist_and_match_sha256": true,
     "generator": "scripts/generate_locale_release_evidence.py",
     "ui_source_sha256": {
-      "scripts/render_public_shell.py": "f1f32ae68015650b03ae6cee0923955e756e0630e06539f14c024ca4dbda0072",
+      "scripts/render_public_shell.py": "623e68cb71a36f253bf6fd1b4e0fe7cfc0c9d08ac01823cd21a3d419dd81069d",
       "scripts/render_proposal_page.py": "e41a14c721fc6c32cf47d63942cac7a885f351b38db74c26097b2499c6ba2d51",
       "scripts/commonworld_i18n.py": "64ff1ae0af9bb6319d4f78bdc37c8a37006759dbc8460e00856aee65161e823e",
       "scripts/proposal_i18n.py": "5d7261e8f84f33afb5ac0bbb7dee05642d3b8ade9bba16ce1ef35180257d49a3",
