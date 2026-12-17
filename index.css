@@ -1813,9 +1813,10 @@ input[type="search"]::placeholder {
   font-weight: 720;
 }
 
-/* At the compact globe overview, show one concrete project example per ring.
-   Six titles per orbit overlap one another on phone-width screens; the full
-   project inventory remains in the accessible summary and digital drill-down. */
+/* Limit textPath layout and paint while the globe changes size. Keep the
+   leading example and ring labels just as in the compact overview. The full
+   inventory remains in the accessible summary and digital drill-down. */
+.globe-stage[data-map-moving="true"] #sphere-rings .sphere-ring-name ~ .sphere-ring-name,
 .globe-stage[data-digital-path="sphere"]
   .digital-sphere[data-ring-detail-level="compact"]
   .sphere-ring-name ~ .sphere-ring-name {

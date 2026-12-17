@@ -3206,6 +3206,9 @@ async function androidGlobeUiScenario() {
     const label = plane.querySelector('.sphere-ring-text');
     const ring = plane.querySelector(':scope > use.sphere-bundle-main-ring');
     const textPath = label?.querySelector('textPath');
+    const visibleNames = [...textPath.querySelectorAll('.sphere-ring-name')]
+      .filter((name) => getComputedStyle(name).display !== 'none')
+      .map((name) => name.dataset.commonprojectId);
     const planeStyle = getComputedStyle(plane);
     const planeAnimation = plane.getAnimations().find((candidate) => candidate.animationName === 'sphere-ring-orbit') ?? null;
     const labelStyle = label ? getComputedStyle(label) : null;
@@ -3214,6 +3217,7 @@ async function androidGlobeUiScenario() {
     const labelRect = label?.getBoundingClientRect();
     const ringRect = ring?.getBoundingClientRect();
     return {
+      visibleNames,
       planeAnimationName: planeStyle.animationName,
       planeAnimationPlayState: planeStyle.animationPlayState,
       planeAnimationPlaybackRate: planeAnimation?.playbackRate ?? null,
@@ -3357,11 +3361,15 @@ async function androidGlobeUiScenario() {
   const mapPausedBefore = await waitForTouchAnimationSettlement('paused', 0);
   await run.page.waitForTimeout(freezeObservationMs);
   const mapPausedAfter = await touchRingState();
+  const namesAtRest = wideTouchMotionAfter.map(({ visibleNames }) => visibleNames);
+  assert(namesAtRest.some((names) => names.length > 1), scenarioId + ': missing multi-project ring before camera movement');
+  assert(mapPausedAfter.every(({ visibleNames }, i) => JSON.stringify(visibleNames) === JSON.stringify(namesAtRest[i].slice(0, 1))), scenarioId + ': moving rings must retain their leading project only');
   assert(mapPausedAfter.every(({ planeAnimationName, planeAnimationPlayState, planeAnimationPlaybackRate, planeAnimationApiPlayState, planeAnimationPending }) => planeAnimationName === 'sphere-ring-orbit' && planeAnimationPlayState === 'paused' && planeAnimationPlaybackRate === 0 && planeAnimationApiPlayState === 'paused' && planeAnimationPending === false), scenarioId + ': data-map-moving did not deterministically freeze each shared ring plane ' + JSON.stringify(mapPausedAfter));
   assert(movingMatricesBetween(mapPausedBefore, mapPausedAfter).length === 0 && movingBoxesBetween(mapPausedBefore, mapPausedAfter, 'ringBox').length === 0 && movingBoxesBetween(mapPausedBefore, mapPausedAfter, 'labelBox').length === 0 && advancingAnimationTimesBetween(mapPausedBefore, mapPausedAfter).length === 0, scenarioId + ': line, label or WAAPI time moved while data-map-moving paused the shared orbit ' + JSON.stringify({ before: mapPausedBefore, after: mapPausedAfter }));
   await run.page.evaluate(() => { delete document.querySelector('.globe-stage').dataset.mapMoving; });
   await run.page.waitForTimeout(180);
   const mapResumeGraceBeforeChurn = await touchRingState();
+  assert(JSON.stringify(mapResumeGraceBeforeChurn.map(({ visibleNames }) => visibleNames)) === JSON.stringify(namesAtRest), scenarioId + ': project names did not return during the post-move grace period');
   assert(mapResumeGraceBeforeChurn.every(({ planeAnimationPlayState, planeAnimationPlaybackRate }) => planeAnimationPlayState === 'paused' && planeAnimationPlaybackRate === 0), scenarioId + ': shared ring planes resumed before the post-move idle grace elapsed ' + JSON.stringify(mapResumeGraceBeforeChurn));
   await run.page.evaluate(() => { document.querySelector('.globe-stage').dataset.mapMoving = 'true'; });
   await run.page.waitForTimeout(80);
