@@ -506,6 +506,7 @@ const runtime = {
   mapReady: false,
   mapRenderCount: 0,
   mapMoving: false,
+  pinchZoomActive: false,
   sphereRingPlaybackObserver: null,
   sphereRingResumeTimer: null,
   sphereRingResumeNotBefore: 0,
@@ -3376,7 +3377,9 @@ function updateSphereGeometry({ publishDiagnostics = true } = {}) {
 }
 
 function sampleSphereGeometry(timestamp = performance.now()) {
-  if (!runtime.mapReady) return;
+  // Avoid both SVG relayout and scaling a growing filtered surface. The
+  // moveend flush still projects the final horizon before orbit playback.
+  if (!runtime.mapReady || runtime.pinchZoomActive) return;
   const delta = timestamp - runtime.mapGeometryLastAt;
   if (delta < MAP_GEOMETRY_SAMPLE_INTERVAL_MS) return;
   runtime.mapGeometryLastAt = timestamp;
@@ -4328,6 +4331,13 @@ function createMap() {
     runtime.mapRenderCount += 1;
     if (runtime.mapMoving) sampleSphereGeometry();
   });
+  runtime.map.on('zoomstart', (event) => {
+    // A drag can turn into a pinch after movestart. Keep the last complete
+    // ring layout through the pinch and its inertia, including finger lifts.
+    if (event.originalEvent?.touches?.length >= 2 && runtime.viewPhase === 'overview') {
+      runtime.pinchZoomActive = true;
+    }
+  });
   runtime.map.on('movestart', () => {
     runtime.mapMoving = true;
     elements.stage.dataset.mapMoving = 'true';
@@ -4340,6 +4350,7 @@ function createMap() {
   runtime.map.on('moveend', () => {
     updateRegionalContextLabels();
     runtime.mapMoving = false;
+    runtime.pinchZoomActive = false;
     deferSphereRingOrbitResume();
     delete elements.stage.dataset.mapMoving;
     flushSphereGeometry();

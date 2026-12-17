@@ -266,15 +266,15 @@
         "representativePrimaryLabels": [
           {
             "text": "Knowledge, Learning and Culture · 15    LibriVox  MusicBrainz  Open Library  OpenRefine  Peer 2 Peer Unive…  Safecast",
-            "width": 369.65753173828125,
-            "height": 353.8238525390625,
+            "width": 366.70965576171875,
+            "height": 350.73822021484375,
             "fontSize": 25.26,
             "visible": true
           },
           {
             "text": "Cooperation and Self-Organization · 7    Bologna Urban Com…  Enspiral  g0v  Green Coop  l’Asilo  National Communal…",
-            "width": 439.16546630859375,
-            "height": 404.4169006347656,
+            "width": 440.1806945800781,
+            "height": 406.3915100097656,
             "fontSize": 25.26,
             "visible": true
           }
@@ -387,7 +387,7 @@
     {
       "id": "layer-journey-moveend-return",
       "verdict": "PASS",
-      "elapsedMs": 1747
+      "elapsedMs": 947
     },
     {
       "id": "layer-journey-missing-moveend-fallback",
@@ -396,9 +396,9 @@
       "movementDiagnostics": [
         {
           "index": 0,
-          "geometryEvaluationDelta": 13,
+          "geometryEvaluationDelta": 12,
           "diagnosticPublishDelta": 3,
-          "sampledEvaluationCount": 12,
+          "sampledEvaluationCount": 11,
           "maxDiagnosticPublishes": 3
         },
         {
@@ -495,8 +495,8 @@
       "verdict": "PASS",
       "blockedCatalogRequests": 0,
       "observedCatalogRequests": [
-        "/releases/e73b0a477181cf1438ea/catalog/runtime/aggregate.v1.json",
-        "/releases/e73b0a477181cf1438ea/catalog/runtime/manifest.v1.json"
+        "/releases/7c61d58f0b980c0feaf9/catalog/runtime/aggregate.v1.json",
+        "/releases/7c61d58f0b980c0feaf9/catalog/runtime/manifest.v1.json"
       ]
     },
     {
@@ -632,7 +632,7 @@
     }
   ],
   "binding": {
-    "first_party_surface_sha256": "c4795a354948c3c6ed372c523b5443ff5590d7670594f0eb131a97eb1d54a821",
+    "first_party_surface_sha256": "43d2ce5be9c10857cc72905f29a9ad5583ca868aec2b505da3026f0bd981e819",
     "scenario_ids": [
       "text-selection-without-webgl",
       "startup-and-ring-orbits",
@@ -677,7 +677,7 @@
       "method-mobile-text-200",
       "localized-map-project-choices"
     ],
-    "smoke_script_sha256": "8a6fc96326c7fff7b53548044b0a1874c7993189e4c1e48f056acf75e403813e",
+    "smoke_script_sha256": "ee366da081a8be73742048a7f0ceef4161559492b3f13c8857a0259cc369f959",
     "smoke_runner_sha256": "522b99b70b1d0064b1d0a31a3a67fdc9a2e73b7408f37d1a4bb303bc360b7556",
     "smoke_plan_sha256": "8a068c3b573eb2ab95ed7c3f8477f607cba6de9353ab5250ba9abc09345b23a7"
   }

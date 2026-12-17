@@ -3395,6 +3395,36 @@ async function androidGlobeUiScenario() {
   assert(focusResumedAfter.every(({ planeAnimationName, planeAnimationPlayState, planeAnimationPlaybackRate, planeAnimationApiPlayState, planeAnimationPending }) => planeAnimationName === 'sphere-ring-orbit' && planeAnimationPlayState === 'running' && planeAnimationPlaybackRate === 1 && planeAnimationApiPlayState === 'running' && planeAnimationPending === false), scenarioId + ': shared ring planes did not resume at normal playback after sphere-edge focus ended ' + JSON.stringify(focusResumedAfter));
   assert(coherentMovingIndices(focusResumedBefore, focusResumedAfter).length >= 2 && advancingAnimationTimesBetween(focusResumedBefore, focusResumedAfter).length >= 2, scenarioId + ': line, label and WAAPI time did not resume together after sphere-edge focus ended ' + JSON.stringify({ before: focusResumedBefore, after: focusResumedAfter }));
 
+  // Real two-finger input must move the map without repeatedly repainting
+  // the SVG. Check the actual style during motion and the horizon after release.
+  const pinchClient = await run.context.newCDPSession(run.page);
+  const pinchState = () => run.page.evaluate(() => ({
+    zoom: window.__commonworldTestMap.getZoom(),
+    size: document.querySelector('.globe-stage').style.getPropertyValue('--sphere-size'),
+    scale: document.querySelector('#digital-sphere').style.scale,
+  }));
+  const pinch = (type, radius) => pinchClient.send('Input.dispatchTouchEvent', {
+    type,
+    touchPoints: radius ? [-1, 1].map((sign, id) => ({ id, x: 422 + sign * radius, y: 195 })) : [],
+  });
+  const start = await pinchState();
+  await pinch('touchStart', 32);
+  try {
+    for (const radius of [40, 48, 56, 64]) {
+      await pinch('touchMove', radius);
+      await run.page.waitForTimeout(110);
+    }
+    const moving = await pinchState();
+    assert(moving.zoom > start.zoom + 0.25 && moving.size === start.size && !moving.scale,
+      scenarioId + ': pinch must zoom with a stable ring layout ' + JSON.stringify({ start, moving }));
+  } finally {
+    await pinch('touchEnd', 0);
+    await pinchClient.detach();
+  }
+  await waitForSphereHorizonCoupling(run.page, scenarioId + ': pinch release');
+  const released = await pinchState();
+  assert(released.size !== start.size && !released.scale, scenarioId + ': stale ring layout after pinch');
+
   await run.page.setViewportSize({ width: 390, height: 844 });
   await run.page.waitForTimeout(100);
 
