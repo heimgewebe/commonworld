@@ -117,8 +117,18 @@ function renderRegionalContextLegend(records) {
   const locale = regionalContextLocale();
   applyContentLanguage(container, locale);
   container.textContent = locale === 'de'
-    ? 'Umrandete Schriftfelder: regionaler Bezug; bei ausgewählten Netzwerken auch öffentliche Beispiele. Die Beschriftung bezeichnet einen Referenzraum, keinen Standort und keine Gebietsgrenze.'
-    : 'Outlined text labels: regional context; public examples for a selected network. The label identifies a reference area, not a site or territory boundary.';
+    ? 'Nach Auswahl zeigen Beschriftungen regionale Bezüge oder Netzwerkbeispiele. Sie markieren weder Standorte noch Gebietsgrenzen.'
+    : 'After selection, labels show regional context or network examples. They do not mark sites or boundaries.'
+}
+
+// MapLibre changes opacity on the far side of the globe. Transparent
+// controls must also leave the hit-testing and keyboard focus order.
+function createReferenceMarker(button) {
+  const observer = new MutationObserver(() => {
+    button.inert = button.classList.contains('maplibregl-marker-covered');
+  });
+  observer.observe(button, { attributes: true, attributeFilter: ['class'] });
+  return new window.maplibregl.Marker({ element: button, anchor: 'center', opacityWhenCovered: '0' });
 }
 
 // Reference labels are a separate visual layer. Their screen anchor is only
@@ -128,21 +138,12 @@ function updateRegionalContextLabels(records = visibleRecords()) {
   if (!runtime.mapReady || !window.maplibregl?.Marker) return;
   const locale = regionalContextLocale();
   const selected = runtime.state.project;
-  const zoom = runtime.map.getZoom();
-  const minimumZoom = { planet: 0, macroregion: 1.8, region: 3.4, local: 5.5 };
-  const byId = new Map(records.map(record => [record.id, record]));
   const wanted = new Set();
-  if (runtime.state.surface === 'globe' && runtime.state.view === 'globe') {
+  const record = selected && records.find(item => item.id === selected);
+  if (record && runtime.state.surface === 'globe' && runtime.state.view === 'globe') {
     for (const context of PUBLIC_REGIONAL_CONTEXTS) {
-      const record = byId.get(context.project_id);
-      if (!record) continue;
+      if (context.project_id !== record.id) continue;
       const network = context.reference.kind === 'distributed_network';
-      const threshold = network ? Math.max(4, minimumZoom[context.minimum_semantic_level] ?? 4)
-        : minimumZoom[context.minimum_semantic_level] ?? 3.4;
-      // Network examples appear with an explicit network selection. Otherwise
-      // large city-reference labels can cover the actual local Commons targets.
-      // Region labels in the overview yield to local geometry at detailed zoom.
-      if (selected !== record.id && (network || zoom < threshold || zoom >= 5.5)) continue;
       for (const view of context.navigation_views ?? []) {
         if (view.purpose !== 'camera_only') continue;
         const key = context.id + ':' + view.id;
@@ -151,7 +152,8 @@ function updateRegionalContextLabels(records = visibleRecords()) {
         if (!entry) {
           const button = document.createElement('button');
           button.type = 'button';
-          button.className = 'regional-reference-label';
+          button.className = 'regional-reference-label is-selected';
+          button.setAttribute('aria-pressed', 'true');
           button.dataset.regionalProjectId = record.id;
           button.dataset.regionalMapViewId = view.id;
           button.dataset.referenceKind = network ? 'network-example' : 'region';
@@ -177,31 +179,25 @@ function updateRegionalContextLabels(records = visibleRecords()) {
             writeHistory('push');
           });
           const [west, south, east, north] = view.view_bounds;
-          const marker = new window.maplibregl.Marker({ element: button, anchor: 'center' })
+          const marker = createReferenceMarker(button)
             .setLngLat([(west + east) / 2, (south + north) / 2])
             .addTo(runtime.map);
           entry = { marker, button };
           runtime.regionalLabels.set(key, entry);
         }
-        entry.button.classList.toggle('is-selected', selected === record.id);
-        entry.button.setAttribute('aria-pressed', String(selected === record.id));
       }
     }
-    for (const record of records) {
-      if (regionalContexts(record.id).length) continue;
+    if (!regionalContexts(record.id).length) {
       for (const location of publicGeographicLocations(record)) {
         if (location.geometry_status !== 'orientation_only' || location.geometry.type !== 'Point') continue;
-        // Do not create a generic midpoint for a distributed network.
-        // Show a selected explicit reference, or regional/organizational
-        // orientation labels at useful detail levels.
-        if (selected !== record.id && (location.spatial_role === 'distributed_network' || zoom < 3.4 || zoom >= 5.5)) continue;
         const key = 'typed-reference:' + record.id + ':' + location.id;
         wanted.add(key);
         let entry = runtime.regionalLabels.get(key);
         if (!entry) {
           const button = document.createElement('button');
           button.type = 'button';
-          button.className = 'regional-reference-label';
+          button.className = 'regional-reference-label is-selected';
+          button.setAttribute('aria-pressed', 'true');
           button.dataset.regionalProjectId = record.id;
           button.dataset.referenceKind = location.spatial_role;
           const caption = document.createElement('span');
@@ -216,13 +212,11 @@ function updateRegionalContextLabels(records = visibleRecords()) {
             event.stopPropagation();
             selectProject(record.id, { trigger: button });
           });
-          const marker = new window.maplibregl.Marker({ element: button, anchor: 'center' })
+          const marker = createReferenceMarker(button)
             .setLngLat(location.geometry.coordinates).addTo(runtime.map);
           entry = { marker, button };
           runtime.regionalLabels.set(key, entry);
         }
-        entry.button.classList.toggle('is-selected', selected === record.id);
-        entry.button.setAttribute('aria-pressed', String(selected === record.id));
       }
     }
   }
