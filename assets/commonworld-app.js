@@ -170,7 +170,7 @@ function updateRegionalContextLabels(records = visibleRecords()) {
             writeHistory('push');
           });
           const [west, south, east, north] = view.view_bounds;
-          const marker = new window.maplibregl.Marker({ element: button, anchor: 'center' })
+          const marker = new window.maplibregl.Marker({ element: button, anchor: 'center', opacityWhenCovered: '0' })
             .setLngLat([(west + east) / 2, (south + north) / 2])
             .addTo(runtime.map);
           entry = { marker, button };
@@ -205,7 +205,7 @@ function updateRegionalContextLabels(records = visibleRecords()) {
             event.stopPropagation();
             selectProject(record.id, { trigger: button });
           });
-          const marker = new window.maplibregl.Marker({ element: button, anchor: 'center' })
+          const marker = new window.maplibregl.Marker({ element: button, anchor: 'center', opacityWhenCovered: '0' })
             .setLngLat(location.geometry.coordinates).addTo(runtime.map);
           entry = { marker, button };
           runtime.regionalLabels.set(key, entry);
