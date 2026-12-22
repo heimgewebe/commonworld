@@ -5054,17 +5054,29 @@ async function mapChoiceLocaleScenario() {
       await dialog.waitFor();
       await page.keyboard.press('Escape');
       await page.locator('#map-project-choices').waitFor({ state: 'detached' });
-      assert(run.pageErrors.length === 0 && run.consoleErrors.length === 0, scenarioId + ': browser errors ' + locale + ': ' + [...run.pageErrors, ...run.consoleErrors].join(' | '));
-
       await page.locator('#commons-search').fill('foodsharing');
       await page.locator('.discovery-result[data-commonproject-id="foodsharing"] .discovery-result-main').click();
       const tooltip = page.locator('.regional-reference-label[data-regional-project-id="foodsharing"][data-reference-kind="organization_site"]');
       await tooltip.waitFor({ state: 'visible' });
       const expectedTooltip = localeText(locale, 'spatial_orientation_only', 'Orientierungsanker, kein belegter Standort');
       assert(await tooltip.getAttribute('title') === expectedTooltip, scenarioId + ': incorrect orientation tooltip ' + locale);
+      if (locale === 'de') {
+        await page.evaluate(() => window.__commonworldTestMap.jumpTo({ center: [-173, -51], zoom: 1 }));
+        await page.waitForFunction(() => {
+          const label = document.querySelector('.regional-reference-label[data-regional-project-id="foodsharing"]');
+          return label?.inert && getComputedStyle(label).opacity === '0';
+        });
+        await page.evaluate(() => window.__commonworldTestMap.jumpTo({ center: [7, 51], zoom: 4.2 }));
+        await page.waitForFunction(() => {
+          const label = document.querySelector('.regional-reference-label[data-regional-project-id="foodsharing"]');
+          return label && !label.inert && getComputedStyle(label).opacity === '1';
+        });
+      }
       await page.locator('#focus-close').click();
       await page.locator('#commons-search').fill('');
       await tooltip.waitFor({ state: 'detached' });
+      assert(run.httpErrors.length === 0, scenarioId + ': ' + run.httpErrors.join(' | '));
+      assert(run.pageErrors.length === 0 && run.consoleErrors.length === 0, scenarioId + ': browser errors ' + locale + ': ' + [...run.pageErrors, ...run.consoleErrors].join(' | '));
       observed.push({ locale, title, close, orientationTooltip: expectedTooltip, direction: locale === 'ar' ? 'rtl' : 'ltr', focusRestored: true, escapeCloses: true });
     } finally {
       await run.context.close();
