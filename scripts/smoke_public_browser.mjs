@@ -5027,10 +5027,16 @@ async function mapChoiceLocaleScenario() {
       await page.waitForFunction(() => window.__commonworldTestMap?.getLayer('commonworld-site-anchor-hit-targets'));
       await page.evaluate(values => window.__commonworldInstallSyntheticRecordsForTest(values), synthetic);
       await page.evaluate(() => window.__commonworldTestMap.jumpTo({ center: [6.959974, 50.938361], zoom: 4.2, bearing: 0, pitch: 0 }));
+      assert(await page.locator('.regional-reference-label').count() === 0, scenarioId + ': unsolicited reference labels');
+      await page.locator('#commons-search').fill('foodsharing');
+      await page.locator('.discovery-result[data-commonproject-id="foodsharing"] .discovery-result-main').click();
       const tooltip = page.locator('.regional-reference-label[data-regional-project-id="foodsharing"][data-reference-kind="organization_site"]');
       await tooltip.waitFor({ state: 'visible' });
       const expectedTooltip = localeText(locale, 'spatial_orientation_only', 'Orientierungsanker, kein belegter Standort');
       assert(await tooltip.getAttribute('title') === expectedTooltip, scenarioId + ': incorrect orientation tooltip ' + locale);
+      await page.locator('#focus-close').click();
+      await page.locator('#commons-search').fill('');
+      await tooltip.waitFor({ state: 'detached' });
       await page.evaluate(() => window.__commonworldTestMap.jumpTo({ center: [10, 50], zoom: 10, bearing: 0, pitch: 0 }));
       await page.waitForFunction(() => {
         const map = window.__commonworldTestMap;

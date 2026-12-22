@@ -117,8 +117,8 @@ function renderRegionalContextLegend(records) {
   const locale = regionalContextLocale();
   applyContentLanguage(container, locale);
   container.textContent = locale === 'de'
-    ? 'Umrandete Schriftfelder: regionaler Bezug; bei ausgewählten Netzwerken auch öffentliche Beispiele. Die Beschriftung bezeichnet einen Referenzraum, keinen Standort und keine Gebietsgrenze.'
-    : 'Outlined text labels: regional context; public examples for a selected network. The label identifies a reference area, not a site or territory boundary.';
+    ? 'Nach Auswahl zeigen Beschriftungen regionale Bezüge oder Netzwerkbeispiele. Sie markieren weder Standorte noch Gebietsgrenzen.'
+    : 'After selection, labels show regional context or network examples. They do not mark sites or boundaries.'
 }
 
 // Reference labels are a separate visual layer. Their screen anchor is only
@@ -128,21 +128,14 @@ function updateRegionalContextLabels(records = visibleRecords()) {
   if (!runtime.mapReady || !window.maplibregl?.Marker) return;
   const locale = regionalContextLocale();
   const selected = runtime.state.project;
-  const zoom = runtime.map.getZoom();
-  const minimumZoom = { planet: 0, macroregion: 1.8, region: 3.4, local: 5.5 };
   const byId = new Map(records.map(record => [record.id, record]));
   const wanted = new Set();
-  if (runtime.state.surface === 'globe' && runtime.state.view === 'globe') {
+  if (selected && runtime.state.surface === 'globe' && runtime.state.view === 'globe') {
     for (const context of PUBLIC_REGIONAL_CONTEXTS) {
       const record = byId.get(context.project_id);
       if (!record) continue;
+      if (selected !== record.id) continue;
       const network = context.reference.kind === 'distributed_network';
-      const threshold = network ? Math.max(4, minimumZoom[context.minimum_semantic_level] ?? 4)
-        : minimumZoom[context.minimum_semantic_level] ?? 3.4;
-      // Network examples appear with an explicit network selection. Otherwise
-      // large city-reference labels can cover the actual local Commons targets.
-      // Region labels in the overview yield to local geometry at detailed zoom.
-      if (selected !== record.id && (network || zoom < threshold || zoom >= 5.5)) continue;
       for (const view of context.navigation_views ?? []) {
         if (view.purpose !== 'camera_only') continue;
         const key = context.id + ':' + view.id;
@@ -188,13 +181,9 @@ function updateRegionalContextLabels(records = visibleRecords()) {
       }
     }
     for (const record of records) {
-      if (regionalContexts(record.id).length) continue;
+      if (selected !== record.id || regionalContexts(record.id).length) continue;
       for (const location of publicGeographicLocations(record)) {
         if (location.geometry_status !== 'orientation_only' || location.geometry.type !== 'Point') continue;
-        // Do not create a generic midpoint for a distributed network.
-        // Show a selected explicit reference, or regional/organizational
-        // orientation labels at useful detail levels.
-        if (selected !== record.id && (location.spatial_role === 'distributed_network' || zoom < 3.4 || zoom >= 5.5)) continue;
         const key = 'typed-reference:' + record.id + ':' + location.id;
         wanted.add(key);
         let entry = runtime.regionalLabels.get(key);

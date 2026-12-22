@@ -3661,6 +3661,7 @@ html[dir="rtl"] .secondary-back-link {
 }
 
 /* Reference labels carry no site dot or territory footprint. */
+.regional-reference-label.maplibregl-marker-covered { visibility: hidden; }
 .regional-reference-label {
   display: grid;
   gap: .12rem;
